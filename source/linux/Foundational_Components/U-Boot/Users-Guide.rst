@@ -32,5 +32,9 @@ User's Guide
    UG-Thermal
    UG-Splash-Screen
    UG-Key-Writer-Lite
+   UG-Secure-Boot
+   UG-ECDSA-Signing
+   UG-Keywriter-Lite
+   UG-Keywriter
    UG-Programming-OTPs
    UG-Falcon-Mode
