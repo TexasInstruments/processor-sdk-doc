@@ -196,7 +196,7 @@ Build Android
 
       $ cd ${YOUR_PATH}/ti-aosp-17
       $ source build/envsetup.sh
-      $ lunch am62p-bp2a-user
+      $ lunch am62p-cp2a-user
 
       $ export FACTORY_BUILD=true
       $ m -j$(nproc)                # OR nice -n19 build/soong/soong_ui.bash --make-mode -j$(nproc)
@@ -207,7 +207,7 @@ Build Android
 
       $ cd ${YOUR_PATH}/ti-aosp-17
       $ source build/envsetup.sh
-      $ lunch am67a-bp2a-user
+      $ lunch am67a-cp2a-user
 
       $ export FACTORY_BUILD=true
       $ m -j$(nproc)                # OR nice -n19 build/soong/soong_ui.bash --make-mode -j$(nproc)

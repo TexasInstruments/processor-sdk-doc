@@ -77,26 +77,26 @@ Where ``<BUILD_TARGET>`` is listed in the table below :
     ============================= ============================
     Android Build type            Build target
     ============================= ============================
-    AM62PX-SK Tablet userdebug       ``am62p-bp2a-userdebug``
-    AM62PX-SK Tablet user            ``am62p-bp2a-user``
-    AM62PX-SK Car userdebug          ``am62p_car-bp2a-userdebug``
-    AM62PX-SK Car user               ``am62p_car-bp2a-user``
+    AM62PX-SK Tablet userdebug       ``am62p-cp2a-userdebug``
+    AM62PX-SK Tablet user            ``am62p-cp2a-user``
+    AM62PX-SK Car userdebug          ``am62p_car-cp2a-userdebug``
+    AM62PX-SK Car user               ``am62p_car-cp2a-user``
     ============================= ============================
 
-    The recommended ``<BUILD_TARGET>`` is ``am62p-bp2a-userdebug``.
+    The recommended ``<BUILD_TARGET>`` is ``am62p-cp2a-userdebug``.
 
 .. ifconfig:: CONFIG_part_variant in ('AM67A')
 
     ============================= ============================
     Android Build type            Build target
     ============================= ============================
-    AM67A-EVM Tablet userdebug       ``am67a-bp2a-userdebug``
-    AM67A-EVM Tablet user            ``am67a-bp2a-user``
-    AM67A-EVM Car userdebug          ``am67a_car-bp2a-userdebug``
-    AM67A-EVM Car user               ``am67a_car-bp2a-user``
+    AM67A-EVM Tablet userdebug       ``am67a-cp2a-userdebug``
+    AM67A-EVM Tablet user            ``am67a-cp2a-user``
+    AM67A-EVM Car userdebug          ``am67a_car-cp2a-userdebug``
+    AM67A-EVM Car user               ``am67a_car-cp2a-user``
     ============================= ============================
 
-    The recommended ``<BUILD_TARGET>`` is ``am67a-bp2a-userdebug``.
+    The recommended ``<BUILD_TARGET>`` is ``am67a-cp2a-userdebug``.
 
 It's possible to customize the standard build (``m``), by passing build flags.
 For example, the following enables ADB on user builds:
