@@ -7,7 +7,7 @@ Android is built around a Linux kernel. By default, Android's
 
 .. code-block:: text
 
-   ${YOUR_PATH}/ti-aosp-17/device/ti/am62x-kernel/kernel/6.12
+   ${YOUR_PATH}/ti-aosp-17/device/ti/am62x-kernel/kernel/6.18
 
 This guide describes how to rebuild and customize a Linux kernel for
 Android.
@@ -53,7 +53,7 @@ Building everything from scratch
 .. code-block:: console
 
    $ cd ${YOUR_PATH}/ti-kernel-aosp/
-   $ export DIST_DIR=${YOUR_PATH}/ti-aosp-17/device/ti/am62x-kernel/kernel/6.12
+   $ export DIST_DIR=${YOUR_PATH}/ti-aosp-17/device/ti/am62x-kernel/kernel/6.18
    $ ./tools/bazel run --config=ti //private/devices/ti/am6x:ti_dist -- --destdir=$DIST_DIR
 
 Re-running this command will rebuild incrementally.
@@ -61,12 +61,6 @@ Re-running this command will rebuild incrementally.
 Android uses Kleaf, a Bazel-based build system to build the kernel.
 AOSP documentation can be found `here <https://source.android.com/docs/setup/build/building-kernels?hl=fr>`__ and
 Kleaf documentation `here  <https://android.googlesource.com/kernel/build/+/refs/heads/main/kleaf/README.md>`__
-
-.. attention::
-
-   Kernel builds hangs when using the ``btrfs`` file system.
-   This is a known issue according to the `kleaf documentation <https://android.googlesource.com/kernel/build/+/refs/heads/main/kleaf/docs/errors.md#build-hangs-on-btrfs>`_
-   Make sure to pass the ``--workaround_btrfs_b292212788`` flag to bazel when using ``btrfs``.
 
 
 Defconfig/menuconfig changes
@@ -132,7 +126,6 @@ To enable new modules:
 
          TI_IN_TREE_MODULES = [
              # keep sorted
-             "crypto/crc64_iso3309_generic.ko",
              "drivers/char/hw_random/optee-rng.ko",
              "drivers/clk/keystone/sci-clk.ko",
              ...

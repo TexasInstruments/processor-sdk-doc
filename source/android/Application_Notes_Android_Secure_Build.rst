@@ -71,13 +71,13 @@ That will generate ``avb.key`` and  ``avb_pub.key`` under ``build/.keys``.
    **Dependency on avbtool**:
 
    The ``./secure.sh generate_avb_keys`` command has a dependency on the ``avbtool`` binary.
-   The tool is present in the kernel repository at ``prebuilts/kernel-build-tools/linux-x86/bin/avbtool``.
+   The tool is present in the kernel repository at ``prebuilts/kernel-build-tools/linux_musl-x86/bin/avbtool``.
    If the command fails with the message: ``avbtool: command not found``, update your ``PATH``
    environment variable to include the avbtool path:
 
    .. code-block:: console
 
-      $ export PATH=$PATH:${YOUR_PATH}/ti-kernel-aosp/prebuilts/kernel-build-tools/linux-x86/bin
+      $ export PATH=$PATH:${YOUR_PATH}/ti-kernel-aosp/prebuilts/kernel-build-tools/linux_musl-x86/bin
 
 The bootloaders scripts will detect that ``avb_pub.key`` is present and will include it into U-Boot.
 
@@ -183,7 +183,7 @@ Update symbol list and build kernel:
    $ cd ${YOUR_PATH}/ti-kernel-aosp/common
    $ git am RPMB_enabling.patch
    $ cd ${YOUR_PATH}/ti-kernel-aosp/
-   $ export DIST_DIR=${YOUR_PATH}/ti-aosp-17/device/ti/am62x-kernel/kernel/6.12
+   $ export DIST_DIR=${YOUR_PATH}/ti-aosp-17/device/ti/am62x-kernel/kernel/6.18
    $ ./update_symbol_list.sh -d ti -b private/devices/ti/am6x
    $ ./tools/bazel run --config=ti //private/devices/ti/am6x:ti_dist -- --destdir=$DIST_DIR
 
