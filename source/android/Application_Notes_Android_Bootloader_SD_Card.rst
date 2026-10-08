@@ -11,7 +11,7 @@ from SD Card instead of using snagboot.
 SD Card Creation
 ****************
 
-In order to flash the AM62x board's eMMC the fist time, a SD card containing the required bootloaders will have to be used
+To flash the |__PART_FAMILY_NAME__| board's eMMC the first time, use an SD card that holds the required boot loaders
 to boot into U-Boot and use fastboot.
 
 .. warning::

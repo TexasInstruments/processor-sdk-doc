@@ -7,12 +7,10 @@ Flashing Instruction
 .. ifconfig:: CONFIG_part_variant in ('AM62X')
 
    These instructions are for the AM62x SK EVM.
-   For flashing the Beagle Play, see the :ref:`beagleplay-app-note`.
 
 .. ifconfig:: CONFIG_part_variant in ('AM67A')
 
    These instructions are for the AM67A EVM.
-   For flashing the BeagleY-AI, see the :ref:`beagley-ai-app-note`.
 
 
 ************
