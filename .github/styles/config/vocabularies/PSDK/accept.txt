@@ -5,6 +5,7 @@ Debian
 GStreamer
 Jacinto
 Khronos
+Microtips
 NXP
 ONNX
 OpenCL

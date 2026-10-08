@@ -38,13 +38,15 @@ The following Device-Tree Overlays are supported:
      - Digilent PCam 5C OV5640 Camera
    * - 2
      - TEVI-OV5640C-S84-IR-RPI Camera
+   * - 3
+     - Enable the Main and micro controller unit (MCU) domain general-purpose input/output (GPIO) and
+       CANUART wakeup sources (disables the display subsystem: no High-Definition Multimedia
+       Interface (HDMI) output)
    * - 4
-     - Enable MAIN and MCU GPIO + CANUART wakeup source
-   * - 9
      - 4x MCAN interfaces (requires external CAN transceivers)
-   * - 10
+   * - 5
      - Microtips Technology USA 10.1" WUXGA (1920x1200) OLDI panel
-   * - 12
+   * - 6
      - M.2-CC3351 WiFi board on the M.2 connector
-   * - 14
+   * - 7
      - RPi 7inch touchscreen DSI panel

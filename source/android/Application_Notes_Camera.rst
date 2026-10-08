@@ -67,7 +67,7 @@ After flashing, make sure to halt in the U-Boot shell and run
 
    .. code-block:: console
 
-      => env set adtbo_idx 16
+      => env set adtbo_idx 9
       => saveenv
       => reset
 

@@ -165,7 +165,7 @@ As listed in :ref:`android-dtbo`, we can configure an overlay to be applied
 from U-Boot by setting the ``adtbo_idx`` variable.
 
 To view how the ``adtbo_idx`` maps with the dtbo file, we can inspect the :file:`BUILD.bazel`
-from the `kernel source code <https://git.ti.com/cgit/android/kernel-ti-device/tree/BUILD.bazel?h=ti-android-linux-6.12.y>`__.
+from the `kernel source code <https://git.ti.com/cgit/android/kernel-ti-device/tree/BUILD.bazel?h=ti-android-linux-6.18.y>`__.
 Looking at the ``TI_DTBOS`` array, we can see:
 
 .. code-block:: bazel
@@ -174,22 +174,18 @@ Looking at the ``TI_DTBOS`` array, we can see:
        "k3-am62x-sk-hdmi-audio.dtbo",
        "k3-am62x-sk-csi2-ov5640.dtbo",
        "k3-am62x-sk-csi2-tevi-ov5640.dtbo",
-       "k3-am625-sk-microtips-mf101hie-panel.dtbo",
        "k3-am62x-sk-lpm-wkup-sources.dtbo",
-       "k3-am62-lp-sk-microtips-mf101hie-panel.dtbo",
-       "k3-am625-beagleplay-csi2-ov5640.dtbo",
-       "k3-am625-beagleplay-csi2-tevi-ov5640.dtbo",
-       "k3-am625-beagleplay-lincolntech-lcd185-panel.dtbo",
        "k3-am62p5-sk-mcan.dtbo",
        "k3-am62p5-sk-microtips-mf101hie-panel.dtbo",
-       "k3-am625-sk-m2-cc3351.dtbo",
        "k3-am62p5-sk-m2-cc3351.dtbo",
-       "k3-am625-sk-wl1837.dtbo",
        "k3-am62p5-sk-dsi-rpi-7inch-panel.dtbo",
        "k3-j722s-evm-csi2-quad-rpi-cam-imx219.dtbo",
        "k3-j722s-evm-csi2-quad-tevi-ov5640.dtbo",
        "k3-j722s-evm-dsi-rpi-7inch-panel.dtbo",
        "k3-j722s-evm-fpdlink-fusion.dtbo",
+       "k3-j722s-evm-microtips-mf101hie-panel.dtbo",
+       "k3-j722s-evm-v3link-fusion.dtbo",
+       "k3-j722s-evm-pwm.dtbo",
    ]
 
 The ``TI_DTBOS`` array order dictates the index. For example:
@@ -209,11 +205,11 @@ The ``TI_DTBOS`` array order dictates the index. For example:
    * - :file:`k3-am62x-sk-csi2-tevi-ov5640.dtbo`
      - 2
 
-   * - :file:`k3-am625-sk-microtips-mf101hie-panel.dtbo`
+   * - :file:`k3-am62x-sk-lpm-wkup-sources.dtbo`
      - 3
 
-   * - :file:`k3-am62x-sk-lpm-wkup-sources.dtbo`
-     - 4
+   * - :file:`k3-j722s-evm-csi2-quad-rpi-cam-imx219.dtbo`
+     - 8
 
 
 Adding more :file:`.dtbo` files to the :file:`dtbo.img`
