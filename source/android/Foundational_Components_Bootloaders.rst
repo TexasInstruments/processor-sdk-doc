@@ -65,7 +65,7 @@ Build Instructions
           └── u-boot-release.img
 
    These binaries are valid for an AM62X SoC.
-   To build for other boards, look at :file:`build/config/boards`.
+   To build for other boards, check the ``build/config/boards`` folder.
    We can see the following valid combinations:
 
    .. ifconfig:: CONFIG_part_variant in ('AM62X')
@@ -108,7 +108,7 @@ Build Instructions
          * - am62p-sk.yaml
            - AM62Px board (regular eMMC boot)
 
-#. From :file:`out/am62x-sk/release`, copy the :file:`tiboot3.bin`, :file:`tispl.bin`
+#. From :file:`out/<board>/release`, copy the :file:`tiboot3.bin`, :file:`tispl.bin`
    and :file:`u-boot.img` generated to
    :file:`${YOUR_PATH}/ti-aosp-16/vendor/ti/am62x/bootloader`.
 

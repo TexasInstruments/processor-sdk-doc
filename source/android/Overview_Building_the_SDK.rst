@@ -4,13 +4,6 @@
 Building the SDK
 ################
 
-.. ifconfig:: CONFIG_part_variant in ('AM67A')
-
-   .. note::
-
-      The android images generated for the AM67A-EVM are not compatible with the BeagleY-AI board.
-      For building and flashing the BeagleY-AI, see the :ref:`beagley-ai-app-note`.
-
 **************
 Build PC setup
 **************
@@ -157,8 +150,3 @@ To proceed to flash Android, see :ref:`android-flashing`.
 
    - See :ref:`android-build-kernel` for the kernel
    - See :ref:`android-build-bootloaders` for the bootloaders
-
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-    The android images generated for the AM62X-SK EVM are compatible with the Beagle Play board.
-    For flashing the Beagle Play, see the :ref:`beagleplay-app-note`.
