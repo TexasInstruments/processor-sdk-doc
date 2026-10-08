@@ -153,20 +153,23 @@ To filter logs from logcat, use:
    $ adb logcat | grep -i -e libcamera -e 'F DEBUG';
 
 To change the log level for libcamera, edit the HAL's :file:`init.rc`
+(``external/libcamera/src/android/hal/provider/provider-libcamera.rc``), packaged
+in the ``com.android.hardware.camera.libcamera`` vendor module (APEX):
 
 .. code-block:: diff
 
-   diff --git a/camera/android.hardware.camera.provider@2.5-service_64_am62x.rc b/camera/android.hardware.camera.provider@2.5-service_64_am62x.rc
-   index 4808aea8dcee..f4637d7213a8 100644
-   --- a/camera/android.hardware.camera.provider@2.5-service_64_am62x.rc
-   +++ b/camera/android.hardware.camera.provider@2.5-service_64_am62x.rc
-   @@ -16,5 +16,5 @@ service vendor.camera-provider-2-5 /vendor/bin/hw/android.hardware.camera.provid
+   diff --git a/src/android/hal/provider/provider-libcamera.rc b/src/android/hal/provider/provider-libcamera.rc
+   --- a/src/android/hal/provider/provider-libcamera.rc
+   +++ b/src/android/hal/provider/provider-libcamera.rc
+   @@ -6,5 +6,5 @@ service vendor.camera.provider-libcamera /apex/com.android.hardware.camera.libcamera/bin/hw/android.hardware.camera.provider-V1-libcamera-service
+        ioprio rt 4
         capabilities SYS_NICE
         task_profiles CameraServiceCapacity MaxPerformance
-        override
-   -    setenv LIBCAMERA_LOG_LEVELS *:INFO
+   -    setenv LIBCAMERA_LOG_LEVELS *:WARN
    +    setenv LIBCAMERA_LOG_LEVELS *:DEBUG
         setenv LIBCAMERA_LOG_FILE syslog
+
+Then rebuild Android (see :ref:`android-build-aosp`) and flash it (see :ref:`android-flashing`).
 
 The Camera app disappears after booting Android
 -----------------------------------------------
