@@ -32,12 +32,6 @@ OTA via ``adb sideload``
 
    #. Reboot to recovery and apply OTA
 
-      .. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-         .. code-block:: console
-
-            $ BOARD=am62x
-
       .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
          .. code-block:: console
@@ -87,12 +81,6 @@ OTA via Update Engine
          $ export PYTHONPATH
 
    #. Update the ota config file. Feel free to change ``$DIST_DIR`` to match your developer environment.
-
-      .. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-         .. code-block:: console
-
-            $ BOARD=am62x
 
       .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 

@@ -50,10 +50,6 @@ tree which has been fully build and is located in:
 Building everything from scratch
 ================================
 
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-    The kernel is compatible with all AM62x boards, such as the SK EVM and the Beagle Play.
-
 .. code-block:: console
 
    $ cd ${YOUR_PATH}/ti-kernel-aosp/

@@ -45,54 +45,49 @@ Build Instructions
 
 #. Build bootloaders images using:
 
-   .. code-block:: console
+   .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
-      $ cd ${YOUR_PATH}/ti-bootloader-aosp/
-      $ ./build/build_all.sh --config=build/config/boards/am62x-sk.yaml
+      .. code-block:: console
 
-   This will generate all the required bootloaders in :file:`out/am62x-sk/release`:
+         $ cd ${YOUR_PATH}/ti-bootloader-aosp/
+         $ ./build/build_all.sh --config=build/config/boards/am62p-sk.yaml
 
-   .. code-block:: console
+      This will generate all the required bootloaders in :file:`out/am62p-sk/release`:
 
-      $ tree out
-      out/am62x-sk/
-      └── release
-          ├── bl31-release.bin
-          ├── tee-release.bin
-          ├── tiboot3-release-gp.bin
-          ├── tiboot3-release-hsfs.bin
-          ├── tispl-release.bin
-          └── u-boot-release.img
+      .. code-block:: console
 
-   These binaries are valid for an AM62X SoC.
-   To build for other boards, look at :file:`build/config/boards`.
+         $ tree out
+         out/am62p-sk/
+         └── release
+             ├── bl31-release.bin
+             ├── tee-release.bin
+             ├── tiboot3-release-hsfs.bin
+             ├── tispl-release.bin
+             └── u-boot-release.img
+
+   .. ifconfig:: CONFIG_part_variant in ('AM67A')
+
+      .. code-block:: console
+
+         $ cd ${YOUR_PATH}/ti-bootloader-aosp/
+         $ ./build/build_all.sh --config=build/config/boards/am67a-evm.yaml
+
+      This will generate all the required bootloaders in :file:`out/am67a-evm/release`:
+
+      .. code-block:: console
+
+         $ tree out
+         out/am67a-evm/
+         └── release
+             ├── bl31-release.bin
+             ├── tee-release.bin
+             ├── tiboot3-release-hsfs.bin
+             ├── tispl-release.bin
+             └── u-boot-release.img
+
+   These binaries are valid for an |__PART_FAMILY_NAME__| SoC.
+   To build for other boards, check the ``build/config/boards`` folder.
    We can see the following valid combinations:
-
-   .. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-      .. list-table::
-         :header-rows: 1
-
-         * - Name
-           - Description
-
-         * - am625-beagleplay-dfu.yaml
-           - BeaglePlay board with DFU boot enabled (usage with snagboot)
-
-         * - am625-beagleplay.yaml
-           - BeaglePlay board (regular eMMC boot)
-
-         * - am62x-lp-sk-dfu.yaml
-           - AM62x LP board with DFU boot enabled (usage with snagboot)
-
-         * - am62x-lp-sk.yaml
-           - AM62x LP board (regular eMMC boot)
-
-         * - am62x-sk-dfu.yaml
-           - AM62x board with DFU boot enabled (usage with snagboot)
-
-         * - am62x-sk.yaml
-           - AM62x board (regular eMMC boot)
 
    .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
@@ -108,16 +103,12 @@ Build Instructions
          * - am62p-sk.yaml
            - AM62Px board (regular eMMC boot)
 
-#. From :file:`out/am62x-sk/release`, copy the :file:`tiboot3.bin`, :file:`tispl.bin`
+#. From :file:`out/<board>/release`, copy the :file:`tiboot3.bin`, :file:`tispl.bin`
    and :file:`u-boot.img` generated to
    :file:`${YOUR_PATH}/ti-aosp-16/vendor/ti/am62x/bootloader`.
 
    If not copied, the prebuilt bootloader binaries already present
    in :file:`vendor/ti/am62x/bootloader` will get used by :file:`flashall.sh` flashing script.
-
-   .. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-      For picking the correct filenames, refer to the `upstream documentation <https://docs.u-boot.org/en/latest/board/ti/am62x_sk.html#target-images>`__.
 
    .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 

@@ -52,10 +52,6 @@ Build U-Boot
 
 Follow this link to build the :ref:`android-build-bootloaders`.
 
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-   Rebuild U-Boot then copy :file:`u-boot.img` in Android build system environment : :file:`vendor/ti/am62x/bootloader/am62-sk`
-
 .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
    Rebuild U-Boot then copy :file:`u-boot.img` in Android build system environment : :file:`vendor/ti/am62x/bootloader/am62px-sk`
@@ -82,20 +78,6 @@ Flashing SD Card
     Minimal size for SD card is ``16GB``
 
 - Change the boot mode DIP switches to SD card boot mode:
-
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-   .. list-table::
-      :widths: 16 16 16
-      :header-rows: 1
-
-      * - Switch Label
-        - SW2: 12345678
-        - SW3: 12345678
-
-      * - SD
-        - 01000000
-        - 11000010
 
 .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 

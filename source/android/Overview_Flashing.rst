@@ -4,15 +4,9 @@
 Flashing Instruction
 ####################
 
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-   These instructions are for the AM62x SK EVM.
-   For flashing the Beagle Play, see the :ref:`beagleplay-app-note`.
-
 .. ifconfig:: CONFIG_part_variant in ('AM67A')
 
    These instructions are for the AM67A EVM.
-   For flashing the BeagleY-AI, see the :ref:`beagley-ai-app-note`.
 
 
 ************
@@ -51,10 +45,6 @@ Flashing instructions
 
 Once the build is complete, follow the steps below to flash the images to eMMC.
 
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-   .. Image:: ../images/am62x_sk_evm_setup.jpg
-
 .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
    .. Image:: ../images/am62px_sk_evm_setup.png
@@ -64,20 +54,6 @@ Once the build is complete, follow the steps below to flash the images to eMMC.
    .. Image:: ../images/am67a_evm_setup.jpg
 
 1. Change the boot mode DIP switches to DFU mode:
-
-   .. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-      .. list-table::
-         :widths: 16 16 16
-         :header-rows: 1
-
-         * - Switch Label
-           - SW2: 12345678
-           - SW3: 12345678
-
-         * - USB DFU
-           - 00000000
-           - 11001010
 
    .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
@@ -126,30 +102,6 @@ Once the build is complete, follow the steps below to flash the images to eMMC.
       * - PC
         - Device
       * - run ``snagrecover``:
-
-          .. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-             .. code-block:: console
-
-                # If you are using binaries built locally
-                $ cd out/target/product/am62x
-
-                (OR)
-
-                # If you are using pre-built binaries from SDK download page
-                $ cd AM62x_11.00.01_emmc
-
-                # for AM62x SK EVM (GP)
-                $ snagrecover -s am625 -f ./am62x-sk-evm.yaml
-
-                # for AM62x SK EVM (HS-FS)
-                $ snagrecover -s am625 -f ./am62x-sk-evm-hsfs.yaml
-
-                # for AM62x LP SK EVM (GP)
-                $ snagrecover -s am625 -f ./am62x-lp-sk-evm.yaml
-
-                # for AM62x LP SK EVM (HS-FS)
-                $ snagrecover -s am625 -f ./am62x-lp-sk-evm-hsfs.yaml
 
           .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
@@ -281,38 +233,6 @@ Once the build is complete, follow the steps below to flash the images to eMMC.
 
       * - Run the the :file:`flashall.sh` script to start flashing the binaries to eMMC:
 
-          .. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-             .. code-block:: console
-
-                # If you are using binaries built locally
-                $ cd out/target/product/am62x
-
-                (OR)
-
-                # If you are using pre-built binaries from SDK download page
-                $ cd AM62x_11.00.01_emmc
-
-                # for AM62x SK EVM (GP)
-                $ sudo ./flashall.sh --board am62x-sk
-
-                # for AM62x SK EVM (HS-FS)
-                $ sudo ./flashall.sh --board am62x-sk --hsfs
-
-                # for AM62x LP SK EVM (GP)
-                $ sudo ./flashall.sh --board am62x-lp-sk
-
-                # for AM62x LP SK EVM (HS-FS)
-                $ sudo ./flashall.sh --board am62x-lp-sk --hsfs
-
-                board: am62x-sk
-                Fastboot: ./fastboot
-                Generating boot loader image ...
-                mkfs.fat 4.2 (2021-01-31)
-                Generating boot loader image: DONE
-                Create GPT partition table
-                OKAY [  0.032s]
-
           .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
              .. code-block:: console
@@ -393,20 +313,6 @@ Once the build is complete, follow the steps below to flash the images to eMMC.
 #. Once the flashing is complete, power off the board
 
 #. Change boot mode DIP switches to boot from eMMC user partitions and power cycle the board:
-
-   .. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-      .. list-table::
-         :widths: 16 16 16
-         :header-rows: 1
-
-         * - Switch Label
-           - SW2: 12345678
-           - SW3: 12345678
-
-         * - EMMC (with UDA)
-           - 00000000
-           - 11000010
 
    .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 

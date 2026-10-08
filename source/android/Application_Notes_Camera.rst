@@ -27,30 +27,6 @@ The following hardware is required to use the CSI-2 camera:
     :width: 300
     :alt: alinx_ov5640
 
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-   - 15 pin FPC ribbon
-
-   .. image:: /images/15_pin_fpc_ribbon.jpg
-      :width: 600
-      :alt: 15_pin_fpc_ribbon.jpg
-
-   - AM62x SK EVM board
-
-   .. image:: /images/am62x_sk_evm_front.jpg
-      :width: 600
-      :alt: am62x_sk_evm_front.jpg
-
-   .. image:: /images/am62x_sk_evm_back.jpg
-      :width: 600
-      :alt: am62x_sk_evm_back.jpg
-
-   Plug the 15 pin FPC ribbon in ``J19`` and on the camera module as following:
-
-   .. image:: /images/am62x_sk_evm_with_ov5640.jpg
-      :width: 600
-      :alt: am62x_sk_evm_with_ov5640.jpg
-
 .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
    - 21 pin raspberry pi CSI ribbon
@@ -77,7 +53,7 @@ Software configuration
 
 After flashing, make sure to halt in the U-Boot shell and run
 
-.. ifconfig:: CONFIG_part_variant in ('AM62X','AM62PX')
+.. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
    .. code-block:: console
 

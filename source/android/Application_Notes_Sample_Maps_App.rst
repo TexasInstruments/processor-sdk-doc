@@ -27,10 +27,6 @@ placeholder.
 Launching the app
 *****************
 
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-      * Boot the EVM with binaries built using ``am62x_car-bp2a-userdebug`` lunch target
-
 .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
       * Boot the EVM with binaries built using ``am62p_car-bp2a-userdebug`` lunch target

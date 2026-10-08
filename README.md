@@ -47,9 +47,9 @@ Example build commands:
      ```
      make DEVFAMILY=AM335X OS=linux
      ```
-   - Build Android documentation for AM62X
+   - Build Android documentation for AM62PX
      ```
-     make DEVFAMILY=AM62X OS=android
+     make DEVFAMILY=AM62PX OS=android
      ```
    - Build Debian documentation for AM62PX
      ```

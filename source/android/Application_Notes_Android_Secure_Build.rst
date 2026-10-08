@@ -81,10 +81,6 @@ That will generate ``avb.key`` and  ``avb_pub.key`` under ``build/.keys``.
 
 The bootloaders scripts will detect that ``avb_pub.key`` is present and will include it into U-Boot.
 
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-   The user can also specify the absolute path of the avb_pub key in yaml config (``build/config/boards/am62x-sk.yaml``):
-
 .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
    The user can also specify the absolute path of the avb_pub key in yaml config (``build/config/boards/am62p-sk.yaml``):
@@ -194,17 +190,6 @@ Update symbol list and build kernel:
 Build Android
 -------------
 
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-   .. code-block:: console
-
-      $ cd ${YOUR_PATH}/ti-aosp-16
-      $ source build/envsetup.sh
-      $ lunch am62x-bp2a-user
-
-      $ export FACTORY_BUILD=true
-      $ m -j$(nproc)                # OR nice -n19 build/soong/soong_ui.bash --make-mode -j$(nproc)
-
 .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
    .. code-block:: console
@@ -239,18 +224,6 @@ Reboot to U-Boot
    $ adb reboot bootloader
 
 Flash using the script: in a different terminal,
-
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-   change directory to ``out/target/product/am62x`` and run the ``flashall.sh`` script:
-
-   .. code-block:: console
-
-      # for AM62x SK EVM (GP)
-      $ sudo ./flashall.sh --board am62x-sk
-
-      # for AM62x SK EVM (HS-FS)
-      $ sudo ./flashall.sh --board am62x-sk --hsfs
 
 .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
