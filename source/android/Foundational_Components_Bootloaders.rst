@@ -31,7 +31,7 @@ Fetch the code using ``repo``:
 .. code-block:: console
 
    $ mkdir ${YOUR_PATH}/ti-bootloader-aosp/ && cd $_
-   $ repo init -u https://git.ti.com/git/android/manifest.git -b android16-release -m releases/RLS_11_00_01_Bootloader.xml
+   $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00_Bootloader.xml
    $ repo sync
 
 For more information about ``repo``, visit `Android's official
@@ -105,7 +105,7 @@ Build Instructions
 
 #. From :file:`out/<board>/release`, copy the :file:`tiboot3.bin`, :file:`tispl.bin`
    and :file:`u-boot.img` generated to
-   :file:`${YOUR_PATH}/ti-aosp-16/vendor/ti/am62x/bootloader`.
+   ``${YOUR_PATH}/ti-aosp-17/vendor/ti/am62x/bootloader``.
 
    If not copied, the prebuilt bootloader binaries already present
    in :file:`vendor/ti/am62x/bootloader` will get used by :file:`flashall.sh` flashing script.
@@ -125,7 +125,7 @@ Build Instructions
 Release Instructions
 ********************
 
-In addition to building and copying manually to :file:`${YOUR_PATH}/ti-aosp-16`,
+In addition to building and copying manually to :file:`${YOUR_PATH}/ti-aosp-17`,
 it's also possible to automatically build **all supported variants** and copy them to Android.
 
 Assuming Android has already been downloaded following
@@ -134,7 +134,7 @@ Assuming Android has already been downloaded following
 .. code-block:: console
 
    $ cd ${YOUR_PATH}/ti-bootloader-aosp/
-   $ ./build/release_android.sh --aosp=${YOUR_PATH}/ti-aosp-16 --commit
+   $ ./build/release_android.sh --aosp=${YOUR_PATH}/ti-aosp-17 --commit
    # [...] lots of build logs later
 
 After that, rebuild Android by following :ref:`android-build-aosp` to use the new bootloaders.

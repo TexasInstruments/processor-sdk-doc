@@ -7,7 +7,7 @@ Android is built around a Linux kernel. By default, Android's
 
 .. code-block:: text
 
-   ${YOUR_PATH}/ti-aosp-16/device/ti/am62x-kernel/kernel/6.12
+   ${YOUR_PATH}/ti-aosp-17/device/ti/am62x-kernel/kernel/6.12
 
 This guide describes how to rebuild and customize a Linux kernel for
 Android.
@@ -23,7 +23,7 @@ Fetch the code using ``repo``:
 .. code-block:: console
 
    $ mkdir ${YOUR_PATH}/ti-kernel-aosp/ && cd $_
-   $ repo init -u https://git.ti.com/git/android/manifest.git -b android16-release -m releases/RLS_11_00_01_Kernel.xml
+   $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00_Kernel.xml
    $ repo sync
 
 .. tip::
@@ -32,7 +32,7 @@ Fetch the code using ``repo``:
 
    .. code-block:: console
 
-      $ repo init -u https://git.ti.com/git/android/manifest.git -b android16-release -m releases/RLS_11_00_01_Kernel.xml --depth=1
+      $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00_Kernel.xml --depth=1
 
 .. _android-build-kernel:
 
@@ -45,7 +45,7 @@ tree which has been fully build and is located in:
 
 .. code-block:: text
 
-   ${YOUR_PATH}/ti-aosp-16/
+   ${YOUR_PATH}/ti-aosp-17/
 
 Building everything from scratch
 ================================
@@ -53,7 +53,7 @@ Building everything from scratch
 .. code-block:: console
 
    $ cd ${YOUR_PATH}/ti-kernel-aosp/
-   $ export DIST_DIR=${YOUR_PATH}/ti-aosp-16/device/ti/am62x-kernel/kernel/6.12
+   $ export DIST_DIR=${YOUR_PATH}/ti-aosp-17/device/ti/am62x-kernel/kernel/6.12
    $ ./tools/bazel run --config=ti //private/devices/ti/am6x:ti_dist -- --destdir=$DIST_DIR
 
 Re-running this command will rebuild incrementally.

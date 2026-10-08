@@ -39,8 +39,8 @@ Fetch the code using ``repo``:
 
 .. code-block:: console
 
-   $ mkdir ${YOUR_PATH}/ti-aosp-16 && cd $_
-   $ repo init -u https://git.ti.com/git/android/manifest.git -b android16-release -m releases/RLS_11_00_01.xml
+   $ mkdir ${YOUR_PATH}/ti-aosp-17 && cd $_
+   $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00.xml
    $ repo sync
 
 .. tip::
@@ -63,7 +63,7 @@ Build Instructions
 
 .. code-block:: console
 
-   $ cd ${YOUR_PATH}/ti-aosp-16
+   $ cd ${YOUR_PATH}/ti-aosp-17
    $ source build/envsetup.sh
    $ lunch <BUILD_TARGET>
    $ m
@@ -124,7 +124,7 @@ The following build flags are available. **Default** values are **highlighted**.
      - Enable factory build (TA AVB, OEMLock HAL, RPMB support, device lock/unlock support, some security features in keymint). See :ref:`Application_Notes_Android_Secure_Build` for more details.
 
 After building is complete, the necessary images will be available in
-:file:`${YOUR_PATH}/ti-aosp-16/out/target/product/am62*/`.
+``${YOUR_PATH}/ti-aosp-17/out/target/product/am62*/``.
 
 To proceed to flash Android, see :ref:`android-flashing`.
 

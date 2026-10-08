@@ -47,7 +47,7 @@ Copy the firmware files to the appropriate directory:
 .. code-block:: console
 
    $ cp <firmware_file> \
-       ${YOUR_PATH}/ti-aosp-16/vendor/ti/am62x/wifi/vendor/firmware/<vendor_dir>/
+       ${YOUR_PATH}/ti-aosp-17/vendor/ti/am62x/wifi/vendor/firmware/<vendor_dir>/
 
 Common vendor directories:
 
@@ -224,7 +224,7 @@ Rebuild the Android image
 
 .. code-block:: console
 
-   $ cd ${YOUR_PATH}/ti-aosp-16
+   $ cd ${YOUR_PATH}/ti-aosp-17
    $ source build/envsetup.sh
    $ lunch <BUILD_TARGET>
    $ m

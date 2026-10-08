@@ -21,7 +21,7 @@ Fetching Bootloader, Kernel, and Android
 
       $ export YOUR_PATH=~/src/
       $ mkdir ${YOUR_PATH}/ti-bootloader-aosp/ && cd $_
-      $ repo init -u https://git.ti.com/git/android/manifest.git -b android16-release -m releases/RLS_11_00_01_Bootloader.xml
+      $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00_Bootloader.xml
       $ repo sync
 
 - Kernel:
@@ -29,7 +29,7 @@ Fetching Bootloader, Kernel, and Android
    .. code-block:: console
 
       $ mkdir ${YOUR_PATH}/ti-kernel-aosp/ && cd $_
-      $ repo init -u https://git.ti.com/git/android/manifest.git -b android16-release -m releases/RLS_11_00_01_Kernel.xml
+      $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00_Kernel.xml
       $ repo sync
 
 - Android:
@@ -37,8 +37,8 @@ Fetching Bootloader, Kernel, and Android
    .. code-block:: console
 
       $ export YOUR_PATH=~/src/
-      $ mkdir ${YOUR_PATH}/ti-aosp-16 && cd $_
-      $ repo init -u https://git.ti.com/git/android/manifest.git -b android16-release -m releases/RLS_11_00_01.xml
+      $ mkdir ${YOUR_PATH}/ti-aosp-17 && cd $_
+      $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00.xml
       $ repo sync
 
 Build Secure Bootloaders
@@ -113,7 +113,7 @@ Build and copy secure images to Android:
 
 .. code-block:: console
 
-   $ ./build/release_android.sh --aosp=~${YOUR_PATH}/ti-aosp-16 --mode=factory
+   $ ./build/release_android.sh --aosp=~${YOUR_PATH}/ti-aosp-17 --mode=factory
 
 .. warning::
 
@@ -149,7 +149,7 @@ Copy ``avb.key`` in Android:
 .. code-block:: console
 
    $ cd ${YOUR_PATH}/ti-bootloader-aosp/build
-   $ cp .keys/avb.key "${YOUR_PATH}/ti-aosp-16/device/ti/am62x/"
+   $ cp .keys/avb.key "${YOUR_PATH}/ti-aosp-17/device/ti/am62x/"
 
 Replace the following configs in ``device/ti/am62x/BoardConfigCommon.mk``::
 
@@ -165,7 +165,7 @@ Check images generated in Android:
 
 .. code-block:: console
 
-   $ cd ~${YOUR_PATH}/ti-aosp-16
+   $ cd ~${YOUR_PATH}/ti-aosp-17
    $ git status
 
 
@@ -183,7 +183,7 @@ Update symbol list and build kernel:
    $ cd ${YOUR_PATH}/ti-kernel-aosp/common
    $ git am RPMB_enabling.patch
    $ cd ${YOUR_PATH}/ti-kernel-aosp/
-   $ export DIST_DIR=${YOUR_PATH}/ti-aosp-16/device/ti/am62x-kernel/kernel/6.12
+   $ export DIST_DIR=${YOUR_PATH}/ti-aosp-17/device/ti/am62x-kernel/kernel/6.12
    $ ./update_symbol_list.sh -d ti -b private/devices/ti/am6x
    $ ./tools/bazel run --config=ti //private/devices/ti/am6x:ti_dist -- --destdir=$DIST_DIR
 
@@ -194,7 +194,7 @@ Build Android
 
    .. code-block:: console
 
-      $ cd ${YOUR_PATH}/ti-aosp-16
+      $ cd ${YOUR_PATH}/ti-aosp-17
       $ source build/envsetup.sh
       $ lunch am62p-bp2a-user
 
@@ -205,7 +205,7 @@ Build Android
 
    .. code-block:: console
 
-      $ cd ${YOUR_PATH}/ti-aosp-16
+      $ cd ${YOUR_PATH}/ti-aosp-17
       $ source build/envsetup.sh
       $ lunch am67a-bp2a-user
 
