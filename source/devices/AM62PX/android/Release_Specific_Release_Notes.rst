@@ -24,19 +24,19 @@ status for all packages included in this release. The manifest can be
 found on the SDK download page.
 
 ****************
-Release 11.00.01
+Release 12.00.00
 ****************
 
-Released on February 2026
+Released on TBD
 
 What's new
 ==========
 
-This is a refresh release of Android 16 11.00.00 release addressing below issues:
-* Fix for LPM DeepSleep regression
-* Fix for Cpufreq regression
-* Fix RPI display support
-* Fix getrootoftrust security features in factory build mode
+This is the first release based on Android 17:
+
+* Android 17 and Android 17 Car
+* Linux kernel 6.18.32
+* U-Boot 2026.01
 
 Release Features
 ================
@@ -62,17 +62,17 @@ SDK Components and Versions
 +------------------------------------+-------------------------------------------------------------------------------+
 | **Component**                      |  **Version**                                                                  |
 +====================================+===============================================================================+
-| **Android**                        | Android 16 / Android 16 Car                                                   |
+| **Android**                        | Android 17 / Android 17 Car                                                   |
 +------------------------------------+-------------------------------------------------------------------------------+
-| **Linux Kernel**                   | Linux 6.12.23                                                                 |
+| **Linux kernel**                   | Linux 6.18.32                                                                 |
 +------------------------------------+-------------------------------------------------------------------------------+
-| **Linux Kernel Toolchain**         | clang-r530567                                                                 |
+| **Linux kernel toolchain**         | clang-r584948c                                                                |
 +------------------------------------+-------------------------------------------------------------------------------+
-| **U-boot**                         | 2025.01                                                                       |
+| **U-boot**                         | 2026.01                                                                       |
 +------------------------------------+-------------------------------------------------------------------------------+
 | **GCC Toolchain**                  | GNU Toolchain for the A-profile Architecture 13.3 (rel1)                      |
 +------------------------------------+-------------------------------------------------------------------------------+
-| **Base Linux SDK**                 | PROCESSOR-SDK-LINUX-AM62PX 11.00.00                                           |
+| **Base Linux SDK**                 | Processor SDK Linux AM62Px 12.02.00.07                                        |
 +------------------------------------+-------------------------------------------------------------------------------+
 | **Hardware Supported**             | AM62PX-SK                                                                     |
 +------------------------------------+-------------------------------------------------------------------------------+

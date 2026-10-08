@@ -32,7 +32,7 @@ Create a folder for downloading all sources
 
 .. code-block:: console
 
-   $ mkdir ~/11_00_01 && cd $_
+   $ mkdir ~/12_00_00 && cd $_
    $ export YOUR_PATH=$PWD
 
 Fetch the code using ``repo``:

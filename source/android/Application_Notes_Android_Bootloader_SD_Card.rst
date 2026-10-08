@@ -17,7 +17,7 @@ to boot into U-Boot and use fastboot.
 .. warning::
 
    Make sure to use the same bootloaders as the release you are flashing.
-   The latest release is ``11.00.01``.
+   The latest release is ``12.00.00``.
 
 Identify the SD Card
 ====================
@@ -48,7 +48,7 @@ Then, run:
       (OR)
 
       # If you are using pre-built binaries from SDK download page
-      $ cd AM62Px_11.00.01_emmc
+      $ cd AM62Px_12.00.00_emmc
 
       $ sudo ./flashall.sh --board am62px-sk --bootloader --sdcard /dev/mmcblk0
 
@@ -62,7 +62,7 @@ Then, run:
       (OR)
 
       # If you are using pre-built binaries from SDK download page
-      $ cd AM67A_11.00.01_emmc
+      $ cd AM67A_12.00.00_emmc
 
       # for AM67a EVM (HS-FS only)
       $ sudo ./flashall.sh --board am67a-evm --bootloader --sdcard /dev/mmcblk0
