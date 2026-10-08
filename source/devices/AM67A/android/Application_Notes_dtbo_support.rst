@@ -16,7 +16,7 @@ For example:
 
 .. code-block:: console
 
-   => env set adtbo_idx 1
+   => env set adtbo_idx 9
    => saveenv
    => reset
 
@@ -32,11 +32,15 @@ The following Device-Tree Overlays are supported:
 
    * - Index
      - Description
-   * - 15
+   * - 8
      - CSI2 Quad RPi Camera IMX219
-   * - 16
+   * - 9
      - CSI2 Quad TEVI-OV5640 Camera
-   * - 17
+   * - 10
      - RPi 7inch touchscreen DSI panel
-   * - 18
+   * - 11
      - FPDLink Fusion display
+   * - 12
+     - Microtips Technology 10.1" (1920x1200) panel on the display interface (OLDI)
+   * - 14
+     - Enable pulse-width modulation (PWM) output on the user expansion header
