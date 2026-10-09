@@ -7,6 +7,12 @@ Android Bootloader on SD Card
 This application note contains steps to flash initial bootloaders
 from SD Card instead of using snagboot.
 
+The SD card only holds the boot loaders (:file:`tiboot3.bin`, :file:`tispl.bin`
+and :file:`u-boot.img`). The board boots U-Boot from the SD card, and U-Boot
+then flashes the boot loaders and Android to the **eMMC** over ``fastboot``. Android
+is not installed on the SD card. To run Android from the SD card instead, see
+:ref:`android-sdcard-boot`.
+
 ****************
 SD Card Creation
 ****************
@@ -18,6 +24,10 @@ to boot into U-Boot and use fastboot.
 
    Make sure to use the same bootloaders as the release you are flashing.
    The latest release is ``12.00.00``.
+
+   Use the default eMMC boot loaders, built **without** the U-Boot changes from
+   :ref:`android-sdcard-boot`. Those changes make ``fastboot`` write to the SD card
+   instead of the eMMC.
 
 Identify the SD Card
 ====================
