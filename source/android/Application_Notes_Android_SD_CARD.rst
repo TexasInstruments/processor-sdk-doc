@@ -1,3 +1,5 @@
+.. _android-sdcard-boot:
+
 ##################
 Android on SD Card
 ##################
