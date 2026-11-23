@@ -23,6 +23,7 @@ The SDK supports the following Out-Of-Box demo-applications
    AM62D_2DFFT_User_Guide
    AM62D_Cascade_Biquad_Parametric_EQ_User_Guide
    AM62D_EdgeAI_User_Guide
+   OOB_WiFi_User_Guide
 
 .. ifconfig:: CONFIG_sdk in ('j7_foundational')
 
