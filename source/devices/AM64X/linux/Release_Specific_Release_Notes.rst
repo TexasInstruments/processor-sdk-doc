@@ -82,6 +82,7 @@ What's new
 
   - RT Kernel : Real-Time Linux Interrupt Latency numbers here - :ref:`RT Interrupt Latencies <RT-linux-performance>`
   - Snagfactory Support - :ref:`Snagfactory Tool <Flash-via-Fastboot>`
+  - :ref:`Simultaneous Wi‑Fi Access Point and Station mode support <OOB-WiFi-User-Guide-label>` out‑of‑the‑box on the AM64x demo for building‑automation.
 
 **Component version:**
 
