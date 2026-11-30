@@ -17,7 +17,7 @@ This is the workflow for *any* audio model, not just the reference models. The
 reference models below are worked examples. To bring your own model you
 point the same ``tidlrunner-cli`` at your ONNX graph and a per-model YAML config,
 using a reference config as a starting template. TIDL determines which operators
-it accelerates; TVM generates C7x DSP code for the rest - see the `Supported
+it accelerates; TVM generates C7\ |trade| DSP code for the rest - see the `Supported
 Operators
 <https://software-dl.ti.com/codegen/docs/tvm/tvm_tidl_users_guide/supported-operators.html>`__
 chapter of the TI TVM User's Guide for the authoritative list.
