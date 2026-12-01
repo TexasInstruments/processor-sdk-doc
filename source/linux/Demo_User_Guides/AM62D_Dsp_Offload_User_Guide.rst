@@ -105,7 +105,7 @@ Software and Tools
 
 - `C7000-CGT <https://www.ti.com/tool/C7000-CGT#downloads>`__ compiler
 
-- `Code Composer Studio <https://software-dl.ti.com/mcu-plus-sdk/esd/AM62DX/12_00_00_22/exports/docs/api_guide_am62dx/CCS_PROJECTS_PAGE.html>`__
+- `Code Composer Studio <https://software-dl.ti.com/mcu-plus-sdk/esd/AM62DX/12_02_00_13/exports/docs/api_guide_am62dx/developer_guides/ccs_projects.html>`__
 
 - `TI Clang Compiler Toolchain <https://www.ti.com/tool/download/ARM-CGT-CLANG>`__
 
@@ -327,5 +327,5 @@ Building the Linux demo binary from sources
 Building the c7 firmware from sources
 =====================================
 
-- Refer to the `MCU+ SDK Documentation  <https://software-dl.ti.com/mcu-plus-sdk/esd/AM62DX/12_00_00_22/exports/docs/api_guide_am62dx/GETTING_STARTED_BUILD.html>`__
-- Refer to the `C7 Demo Firmware <https://software-dl.ti.com/mcu-plus-sdk/esd/AM62DX/12_00_00_22/exports/docs/api_guide_am62dx/EXAMPLES_DRIVERS_IPC_RPMESSAGE_LINUX_AUDIO_FILTER_OFFLOAD.html>`__
+- Refer to the `MCU+ SDK Documentation  <https://software-dl.ti.com/mcu-plus-sdk/esd/AM62DX/12_02_00_13/exports/docs/api_guide_am62dx/getting_started/getting_started_build.html>`__
+- Refer to the `C7 Demo Firmware <https://software-dl.ti.com/mcu-plus-sdk/esd/AM62DX/12_02_00_13/exports/docs/api_guide_am62dx/examples/tisp/fft2d_linux_dsp_offload.html>`__

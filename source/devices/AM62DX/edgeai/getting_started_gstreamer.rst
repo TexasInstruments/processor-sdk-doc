@@ -106,8 +106,8 @@ Execute the following command to verify the ``tidspkernel`` GStreamer plugin is 
    Filename                 /usr/lib/gstreamer-1.0/libgstti.so
    Version                  0.7.0
    License                  Proprietary
-   Source module            GstTIOVX
-   Binary package           GstTIOVX source release
+   Source module            GstTI
+   Binary package           GstTI source release
    Origin URL               http://ti.com
 
    GObject
@@ -135,8 +135,8 @@ Execute the following command to verify the ``titvm`` GStreamer plugin is instal
    Filename                 /usr/lib/gstreamer-1.0/libgstti.so
    Version                  0.7.0
    License                  Proprietary
-   Source module            GstTIOVX
-   Binary package           GstTIOVX source release
+   Source module            GstTI
+   Binary package           GstTI source release
    Origin URL               http://ti.com
 
    GObject
@@ -332,6 +332,7 @@ Execute the following command to run GStreamer based VGGish audio classification
        model-path=/usr/share/tvm_inference/artifacts/vggish \
        hop-size=512 window-frames=126 batch-size=64 ! \
      titvm model-path=/usr/share/tvm_inference/artifacts/vggish \
+       window-frames=126 model-elems=64 \
        class-map-path=/usr/share/tvm_inference/labels/vggish_label_list.txt \
        top-k=3 ! \
      fakesink
@@ -343,27 +344,19 @@ VGGish Command Output
 
    Setting pipeline to PAUSED ...
    [TVM] Live top-3 prediction printing enabled (10 classes from /usr/share/tvm_inference/labels/vggish_label_list.txt)
-   eptdev = rpmsg-char-8-1295
-   Created endpt device rpmsg-char-8-1295, fd = 7 port = 1027
+   eptdev = rpmsg-char-8-7228
+   Created endpt device rpmsg-char-8-7228, fd = 7 port = 1028
    Pipeline is PREROLLING ...
-   /GstPipeline:pipeline0/GstWavParse:wavparse0.GstPad:src: caps = audio/x-raw, format=(string)S16LE, layout=(string)interleaved, channels=(int)1, rate=(int)16000
-   /GstPipeline:pipeline0/GstCapsFilter:capsfilter0.GstPad:src: caps = audio/x-raw, format=(string)S16LE, layout=(string)interleaved, channels=(int)1, rate=(int)16000
-   /GstPipeline:pipeline0/GstDspKernel:stft.GstPad:src: caps = application/octet-stream
-   /GstPipeline:pipeline0/GstTiTvm:titvm0.GstPad:src: caps = application/octet-stream
-   /GstPipeline:pipeline0/GstFakeSink:fakesink0.GstPad:sink: caps = application/octet-stream
-   /GstPipeline:pipeline0/GstTiTvm:titvm0.GstPad:sink: caps = application/octet-stream
-   /GstPipeline:pipeline0/GstDspKernel:stft.GstPad:sink: caps = audio/x-raw, format=(string)S16LE, layout=(string)interleaved, channels=(int)1, rate=(int)16000
-   /GstPipeline:pipeline0/GstCapsFilter:capsfilter0.GstPad:sink: caps = audio/x-raw, format=(string)S16LE, layout=(string)interleaved, channels=(int)1, rate=(int)16000
    Pipeline is PREROLLED ...
    Setting pipeline to PLAYING ...
    Redistribute latency...
    New clock: GstSystemClock
    Top-3 predictions for window 1:
-      1. Street music: 8.411190
-      2. Children playing: 8.206039
-      3. Air conditioner: -4.513321
+      1. Street music: 14.976024
+      2. Children playing: 2.256661
+      3. Air conditioner: -4.308171
    Got EOS from element "pipeline0".
-   Execution ended after 0:00:00.082239915
+   Execution ended after 0:00:00.022387088
    Setting pipeline to NULL ...
    Freeing pipeline ...
 

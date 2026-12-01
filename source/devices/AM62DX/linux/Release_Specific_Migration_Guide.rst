@@ -11,7 +11,7 @@ of the Processor SDK Linux AM62D.
 Processor SDK Linux AM62D 12.xx Releases
 ****************************************
 
-Processor SDK 12.02.00.07.04
+Processor SDK 12.02.00.07.05
 ============================
 - This is the second reference release on the 2026 LTS stream with 6.18 Kernel, 2026.01 U-Boot. Please see :ref:`release-specific-build-information`.
 - Kernel 6.18.63

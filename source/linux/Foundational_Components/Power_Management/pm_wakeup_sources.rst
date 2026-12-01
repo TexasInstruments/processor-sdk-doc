@@ -1038,7 +1038,7 @@ MCU IPC based Wakeup
 
    .. ifconfig:: CONFIG_part_variant in ('AM62DX')
 
-      `MCU+ SDK for AM62Dx <https://software-dl.ti.com/mcu-plus-sdk/esd/AM62DX/12_00_00_22/exports/docs/api_guide_am62dx/index.html>`__
+      `MCU+ SDK for AM62Dx <https://software-dl.ti.com/mcu-plus-sdk/esd/AM62DX/12_02_00_13/exports/docs/api_guide_am62dx/device/am62dx/main_page.html>`__
 
    To use MCU IPC based wakeup, system should be placed into MCU Only mode
    as shown in the :ref:`LPM section<pm_mcu_only>`.
