@@ -35,7 +35,7 @@ Processor SDK releases follow the 5-duplet versioning scheme ``YY.RR.EE.CC.SS``,
 - ``RR`` - Release index within the yearly baseline. Each yearly baseline includes many stable releases.
 - ``EE`` - Extended release index within a stable baseline.
 - ``CC`` - Release Candidate for common foundational BSP components such as Linux, U-Boot, ATF, OPTEE, Firmware and OE manifest including meta-ti, meta-arago.
-- ``SS`` - SDK Release identifier for Distro layers (Yocto meta-tisdk, Armbian, Buildroot) with OOB Demos and Installers.
+- ``SS`` - SDK Release identifier for Distro layers (Yocto meta-tisdk, meta-edgeai) with OOB Demos and Installers.
 
 Licensing
 =========
@@ -53,7 +53,7 @@ Software Bill of Materials (SBOM)
 format for Yocto. SBOM for released artifacts be found on the |__SDK_DOWNLOAD_URL__|.
 For more refer :ref:`Working with SBOM <how-to-work-with-sbom>`.
 
-Release 12.02.00.07.04
+Release 12.02.00.07.05
 ======================
 
 Released on December 2026
@@ -63,6 +63,12 @@ What's new
 
 **Processor SDK Linux AM62DX Release has following new features:**
 
+  - Yocto Wrynose baseline integration including RT-linux, expanding platform support to the latest Yocto LTS cycle.
+  - Streamlined Yocto build workflow for :file:`tisdk-edgeai-image`: simplifying the SDK compilation process - refer :ref:`Building the SDK with Yocto <building-the-sdk-with-yocto>`
+  - EdgeAI C7x™ DSP firmware (:file:`dsp_edgeai_c7x_1_release_strip.out`) with dedicated memory carveout pre-configured for audio AI inference workloads, enabling seamless offload of model execution to the C7x™ DSP.
+  - Support for deploying custom inference models and signal processing algorithms on the C7x™ DSP, via the `Bring Your Own Model (BYOM) <https://software-dl.ti.com/processor-sdk-linux/esd/AM62DX/12_02_00_07_05/exports/docs/devices/AM62DX/edgeai/integrating_new_model.html>`__ for Audio AI and C7x™ DSP.
+  - Ready-to-use examples demonstrating GCRN-based speech enhancement and YAMNet-based sound event classification using `C++ inference application <https://software-dl.ti.com/processor-sdk-linux/esd/AM62DX/12_02_00_07_05/exports/docs/devices/AM62DX/edgeai/linux_audio_inference_app.html>`__ and `GStreamer pipelines <https://software-dl.ti.com/processor-sdk-linux/esd/AM62DX/12_02_00_07_05/exports/docs/devices/AM62DX/edgeai/getting_started_gstreamer.html>`__.
+  - PipeWire audio routing and mixing: Route and mix audio streams across Linux applications and audio devices for simultaneous playback and recording.
   - Second 2026 LTS Reference Release Including RT combined branch model
   - Important Bug Fixes on top of Processor SDK 12.00.00.07.04 Release.
   - Review Issue Tracker Section for the new fixes.
@@ -72,10 +78,17 @@ What's included
 
 **Key Release References:**
 
+  - `Out-of-Box Web GUI Demo <https://software-dl.ti.com/processor-sdk-linux/esd/AM62DX/12_02_00_07_05/exports/docs/devices/AM62DX/edgeai/out_of_box_demo.html>`__ for running audio AI directly from a browser
+  - Bring Your Own Model (BYOM) support for `integrating custom deep learning models <https://software-dl.ti.com/processor-sdk-linux/esd/AM62DX/12_02_00_07_05/exports/docs/devices/AM62DX/edgeai/integrating_new_model.html>`__
+  - `C++ Inference Application <https://software-dl.ti.com/processor-sdk-linux/esd/AM62DX/12_02_00_07_05/exports/docs/devices/AM62DX/edgeai/linux_audio_inference_app.html>`__ for audio AI pipelines
+  - `GStreamer Audio Pipelines <https://software-dl.ti.com/processor-sdk-linux/esd/AM62DX/12_02_00_07_05/exports/docs/devices/AM62DX/edgeai/getting_started_gstreamer.html>`__ development for speech enhancement and audio classification
+  - `Edgeai performance benchmarking <https://software-dl.ti.com/processor-sdk-linux/esd/AM62DX/12_02_00_07_05/exports/docs/devices/AM62DX/edgeai/performance.html>`__ for audio AI workloads
+  - `EdgeAI Model Zoo <https://software-dl.ti.com/processor-sdk-linux/esd/AM62DX/12_02_00_07_05/exports/docs/devices/AM62DX/edgeai/model_zoo.html>`__ with pre-trained, pre-compiled models for audio AI
+  - `Model Compile and Evaluate <https://software-dl.ti.com/processor-sdk-linux/esd/AM62DX/12_02_00_07_05/exports/docs/devices/AM62DX/edgeai/model_compile_evaluate.html>`__ workflow for custom models
+  - `Model Inspector <https://software-dl.ti.com/processor-sdk-linux/esd/AM62DX/12_02_00_07_05/exports/docs/devices/AM62DX/edgeai/model_inspector.html>`__ for visualizing C7x™ DSP offload and model structure
   - Signal Chain OOB example :ref:`Cascade Biquad Parametric EQ Demo <AM62D-cascade-biquad-parametric-eq-from-linux-user-guide>`
   - 8-channel recording support :ref:`Audio User Guide <Audio_User_Guide>`
   - Security: Post Quantum Cryptography using Module Lattice (ML) Key Encapsulation Mechanism (KEM) or ML-KEM, ML Digital Signature Algorithm (DSA) or ML-DSA, and Stateless Hash-Based (SLH) DSA or SLH-DSA - :ref:`Post Quantum Cryptography <post_quantum_cryptography>`
-  - ARM only Analytics support :ref:`Machine Learning <foundational-components-machine-learning>`
   - Snagfactory Support - :ref:`Snagfactory Tool <Flash-via-Fastboot>`
   - LPM support :ref:`Power-Management <Power-Management>`
   - TAS67CD-AEC audio daughter card support in :ref:`DPCM mode <mcasp-dpcm-topology>`, see :ref:`TAS67CD-AEC daughter card setup <tas67cd-aec-daughter-card>`
@@ -89,8 +102,8 @@ What's included
   - ATF 2.15
   - OPTEE 4.11.0
   - TIFS Firmware `v12.02.02 <https://software-dl.ti.com/tisci/esd/12_02_02/release_notes/release_notes.html>`__ (Click on the link for more information)
-  - Yocto Master
-  - IPC Firmware REL.MCUSDK.K3.12.02.00.08
+  - Yocto Wrynose
+  - IPC Firmware REL.MCUSDK.K3.12.02.00.13
   - PCM6240 ADC Firmware 1.0.0.0
   - DM Firmware 12.02.00.08
 
@@ -141,6 +154,10 @@ Arago (Yocto/OE)
    * - meta-tisdk
      - `wrynose <https://git.ti.com/cgit/ti-sdk-linux/meta-tisdk/log/?h=wrynose>`__
      - `12.02.00.07.05 <https://git.ti.com/cgit/ti-sdk-linux/meta-tisdk/tag/?h=12.02.00.07.04>`__
+     -
+   * - meta-edgeai
+     - `wrynose <https://git.ti.com/cgit/edgeai/meta-edgeai/log/?h=wrynose>`__
+     - `12.02.00.07.05 <https://git.ti.com/cgit/edgeai/meta-edgeai/tag/?h=12.02.00.07.05>`__
      -
 
 Issues Tracker

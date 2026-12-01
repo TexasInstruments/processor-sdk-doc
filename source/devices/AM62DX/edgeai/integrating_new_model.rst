@@ -110,8 +110,7 @@ For the complete compilation guide including all options, calibration workflow,
 intermediate artifact descriptions, and debugging, see:
 
 - :ref:`Model Compile and Evaluate <edgeai_compile_evaluate>`
-- **[TI TVM Compilation Guide — link to be added]**
-- **[TI TVM Bring Your Own Model Guide — link to be added]**
+- `TI TVM User Guide <https://software-dl.ti.com/mctools/nnc/c7x/users_guide/index.html>`__
 
 ********************
 DSP Firmware Changes

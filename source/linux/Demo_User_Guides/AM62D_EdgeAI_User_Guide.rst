@@ -333,5 +333,5 @@ Building the Linux inference application from sources
 Building the DSP firmware from sources
 ======================================
 
-- Refer to the `MCU+ SDK Documentation <https://software-dl.ti.com/mcu-plus-sdk/esd/AM62DX/12_00_00_22/exports/docs/api_guide_am62dx/GETTING_STARTED_BUILD.html>`__
-- Refer to the `Edge AI TVM + DSP Multi-Model Signal Chain <https://software-dl.ti.com/mcu-plus-sdk/esd/AM62DX/12_00_00_22/exports/docs/api_guide_am62dx>`__
+- Refer to the `MCU+ SDK Documentation <https://software-dl.ti.com/mcu-plus-sdk/esd/AM62DX/12_02_00_13/exports/docs/api_guide_am62dx/getting_started/getting_started_build.html>`__
+- Refer to the `Edge AI TVM + DSP Multi-Model Signal Chain <https://software-dl.ti.com/mcu-plus-sdk/esd/AM62DX/12_02_00_13/exports/docs/api_guide_am62dx/device/am62dx/main_page.html>`__

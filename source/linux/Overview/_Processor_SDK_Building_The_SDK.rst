@@ -102,7 +102,7 @@ The MACHINE can be set to |__SDK_BUILD_MACHINE__|, for example.
 
 .. ifconfig:: CONFIG_sdk in ('SITARA')
 
-   .. ifconfig:: CONFIG_part_variant in ('AM62AX')
+   .. ifconfig:: CONFIG_part_variant in ('AM62AX', 'AM62DX')
 
       The final command below will build the **tisdk-edgeai-image**, which is the
       Processor SDK image with Arago + EdgeAI filesystem.  See `Build Options`_ for a list of
@@ -112,27 +112,27 @@ The MACHINE can be set to |__SDK_BUILD_MACHINE__|, for example.
 
          .. tab-item:: Build Linux SD card Image
 
-            .. code-block:: console
+            .. parsed-literal::
 
                $ git clone https://git.ti.com/git/arago-project/oe-layersetup.git tisdk
                $ cd tisdk
                $ ./oe-layertool-setup.sh -f configs/processor-sdk-analytics/<oeconfig-file>
                $ cd build
                $ . conf/setenv
-               $ MACHINE=am62axx-evm bitbake -k tisdk-edgeai-image
+               $ MACHINE=\ |__SDK_BUILD_MACHINE__|\  bitbake -k tisdk-edgeai-image
 
          .. tab-item:: Build RT-Linux SD card Image
 
-            .. code-block:: console
+            .. parsed-literal::
 
                $ git clone https://git.ti.com/git/arago-project/oe-layersetup.git tisdk
                $ cd tisdk
                $ ./oe-layertool-setup.sh -f configs/processor-sdk-analytics/<oeconfig-file>
                $ cd build
                $ . conf/setenv
-               $ MACHINE=am62axx-evm ARAGO_RT_ENABLE=1 bitbake -k tisdk-edgeai-image
+               $ MACHINE=\ |__SDK_BUILD_MACHINE__|\  ARAGO_RT_ENABLE=1 bitbake -k tisdk-edgeai-image
 
-   .. ifconfig:: CONFIG_part_variant not in ('AM62AX')
+   .. ifconfig:: CONFIG_part_variant not in ('AM62AX', 'AM62DX')
 
       The final command below will build the :file:`tisdk-default-image`, which is the
       Processor SDK image with arago filesystem.  See `Build Options`_ for a list of
@@ -257,7 +257,7 @@ Your newly built wic image will be generated in deploy-ti directory. Use :ref:`L
 
    .. note:: If trying to build tisdk-display-cluster image, add ``DISPLAY_CLUSTER_ENABLE="1"`` at the end of :file:`conf/local.conf` file before running bitbake.
 
-.. ifconfig:: CONFIG_part_variant in ('AM64X', 'AM62DX', 'AM65X', 'AM335X', 'AM437X')
+.. ifconfig:: CONFIG_part_variant in ('AM64X', 'AM65X', 'AM335X', 'AM437X')
 
    .. important::
 

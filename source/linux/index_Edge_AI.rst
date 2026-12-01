@@ -20,7 +20,7 @@ Edge AI
 
    A Bring Your Own Model workflow is also available, describing how to compile, deploy, and integrate compatible audio AI models on AM62DX.
 
-   For more information on edge AI software stack, refer `Edge AI Documentation <https://software-dl.ti.com/processor-sdk-linux/esd/AM62DX/12_02_00_07_04/exports/docs/devices/AM62DX/edgeai/index.html>`_
+   For more information on edge AI software stack, refer `Edge AI Documentation <https://software-dl.ti.com/processor-sdk-linux/esd/AM62DX/12_02_00_07_05/exports/docs/devices/AM62DX/edgeai/index.html>`_
 
 .. ifconfig:: CONFIG_part_variant in ('J721E')
 
