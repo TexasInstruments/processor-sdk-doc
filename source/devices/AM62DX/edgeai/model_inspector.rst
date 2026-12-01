@@ -154,21 +154,14 @@ layers. Layers that stay on the Arm core have no performance data.
      - Compiler estimates are kept for the models in this guide.
    * - **TVM-accelerated**
      - No performance data.
-     - Cycle count per layer. On the PC these come from host emulation; on the
-       EVM they are measured on the hardware.
+     - Cycle count per layer, measured on the EVM hardware. On the PC these
+       stay blank.
 
 After ``compile`` alone, TIDL-accelerated layers already show their time,
 cycles and memory, while TVM-accelerated layers stay blank. To add data for the
-TVM layers, run ``infer`` with ``--debug_level 2`` (or ``3``) on the model you already
-compiled:
-
-.. code-block:: console
-
-   $ tidlrunner-cli infer --config_path $CFG --target_device AM62D --debug_level 2
-
-On the |__PART_FAMILY_NAME__| EVM, use the same ``--debug_level 2`` setting with the target device
-selected. The report additionally gets the whole-model inference time measured on
-the real hardware:
+TVM layers, run ``infer`` with ``--debug_level 2`` (or ``3``) on the
+|__PART_FAMILY_NAME__| EVM, with the target device selected. The report also gets
+the whole-model inference time measured on the real hardware:
 
 .. code-block:: console
 
@@ -227,8 +220,8 @@ The report has four tabs.
 .. note::
 
    Values for TIDL-accelerated layers are **compiler estimates**, and TVM-accelerated
-   layers show nothing until you run ``infer`` with ``--debug_level 2`` or ``3``, as
-   described in `Measured performance`_. Model Inspector requires TIDL tools
+   layers show nothing until you run ``infer`` on the EVM with ``--debug_level 2`` or
+   ``3``, as described in `Measured performance`_. Model Inspector requires TIDL tools
    **11.02 or later**.
 
 GCRN showcase - an offloaded NPU subgraph
