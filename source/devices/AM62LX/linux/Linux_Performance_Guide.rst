@@ -664,3 +664,79 @@ Listed for each algorithm are the code snippets used to run each
 .. code-block:: console
 
     time -v openssl speed -elapsed -evp aes-128-cbc
+
+.. _crypto-performance:
+
+Crypto Performance Comparison
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The following table shows different AES/SHA algorithms throughput measured using
+openssl speed across the DTHEv2 accelerator, ARM Cryptographic Extension (CE), and baseline ARM CPU.
+
+.. csv-table:: Crypto Accelerator Performance
+   :header: "Algorithm", "Size (bytes)", "Accelerator (MB/s)", "ARM CE (MB/s)", "ARM (MB/s)"
+   :widths: 20, 25, 20, 20, 20
+
+   "aes-128-cbc", "16 bytes", "0.28", "83.80", "27.41"
+   "aes-128-cbc", "64 bytes", "1.19", "262.46", "34.75"
+   "aes-128-cbc", "256 bytes", "4.70", "551.61", "37.45"
+   "aes-128-cbc", "1024 bytes", "17.46", "778.56", "38.18"
+   "aes-128-cbc", "8192 bytes", "82.09", "887.26", "38.41"
+   "aes-128-cbc", "16384 bytes", "111.30", "895.57", "38.41"
+   "aes-128-ecb", "16 bytes", "0.25", "90.76", "28.61"
+   "aes-128-ecb", "64 bytes", "1.06", "249.48", "35.73"
+   "aes-128-ecb", "256 bytes", "4.21", "569.79", "38.19"
+   "aes-128-ecb", "1024 bytes", "15.44", "856.52", "38.71"
+   "aes-128-ecb", "8192 bytes", "77.55", "1007.33", "39.11"
+   "aes-128-ecb", "16384 bytes", "105.47", "1015.08", "39.11"
+   "aes-192-cbc", "16 bytes", "0.27", "81.63", "24.42"
+   "aes-192-cbc", "64 bytes", "1.12", "239.96", "30.08"
+   "aes-192-cbc", "256 bytes", "4.49", "459.05", "31.44"
+   "aes-192-cbc", "1024 bytes", "16.54", "605.37", "32.59"
+   "aes-192-cbc", "8192 bytes", "73.20", "669.10", "32.78"
+   "aes-192-cbc", "16384 bytes", "95.76", "673.34", "32.78"
+   "aes-192-ecb", "16 bytes", "0.29", "85.04", "25.62"
+   "aes-192-ecb", "64 bytes", "1.19", "231.53", "30.90"
+   "aes-192-ecb", "256 bytes", "4.71", "516.58", "32.67"
+   "aes-192-ecb", "1024 bytes", "17.09", "757.83", "33.15"
+   "aes-192-ecb", "8192 bytes", "77.11", "877.06", "33.28"
+   "aes-192-ecb", "16384 bytes", "102.00", "886.71", "33.17"
+   "aes-256-cbc", "16 bytes", "0.25", "79.59", "21.95"
+   "aes-256-cbc", "64 bytes", "1.07", "222.84", "26.47"
+   "aes-256-cbc", "256 bytes", "4.20", "401.02", "27.43"
+   "aes-256-cbc", "1024 bytes", "15.12", "508.32", "28.41"
+   "aes-256-cbc", "8192 bytes", "65.85", "552.51", "28.55"
+   "aes-256-cbc", "16384 bytes", "85.23", "554.03", "28.56"
+   "aes-256-ecb", "16 bytes", "0.26", "84.04", "22.89"
+   "aes-256-ecb", "64 bytes", "1.11", "223.24", "27.12"
+   "aes-256-ecb", "256 bytes", "4.44", "467.58", "28.42"
+   "aes-256-ecb", "1024 bytes", "15.79", "672.33", "28.87"
+   "aes-256-ecb", "8192 bytes", "68.50", "764.73", "28.99"
+   "aes-256-ecb", "16384 bytes", "87.47", "771.63", "28.97"
+   "sha2-256", "16 bytes", "0.23", "11.69", "7.06"
+   "sha2-256", "64 bytes", "0.94", "42.91", "20.49"
+   "sha2-256", "256 bytes", "2.35", "137.89", "45.86"
+   "sha2-256", "1024 bytes", "9.21", "308.18", "66.52"
+   "sha2-256", "8192 bytes", "61.83", "484.54", "76.64"
+   "sha2-256", "16384 bytes", "104.38", "504.80", "77.42"
+   "sha2-512", "16 bytes", "0.22", "6.66", "6.73"
+   "sha2-512", "64 bytes", "0.90", "26.38", "26.70"
+   "sha2-512", "256 bytes", "2.34", "57.11", "57.48"
+   "sha2-512", "1024 bytes", "9.04", "95.43", "95.71"
+   "sha2-512", "8192 bytes", "64.52", "118.82", "118.89"
+   "sha2-512", "16384 bytes", "114.33", "120.72", "120.94"
+
+.. csv-table:: CPU Usage %
+   :header: "Algorithm", "Accelerator (%)", "ARM CE (%)", "ARM (%)"
+   :widths: 25, 25, 25, 25
+
+   "aes-128-cbc", "17%", "99%", "99%"
+   "aes-128-ecb", "18%", "99%", "99%"
+   "aes-192-cbc", "17%", "99%", "99%"
+   "aes-192-ecb", "17%", "99%", "99%"
+   "aes-256-cbc", "18%", "99%", "99%"
+   "aes-256-ecb", "17%", "99%", "99%"
+   "sha2-256", "40%", "99%", "99%"
+   "sha2-512", "37%", "99%", "99%"
+
+|
