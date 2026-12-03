@@ -28,7 +28,13 @@ shown in the following figure:
 
    TAS67CD-AEC daughter card connected to the AEC1 header of the AM62D-EVM
 
-Set the S1 RESET switch to PORZ instead of STATZ. All three LEDs on the lower
+Each channel needs a speaker on its output terminals, which are labeled T0-CH1
+to T0-CH4 for TAS0 and T1-CH1 to T1-CH4 for TAS1. The amplifiers test the load
+of each channel at startup, and a channel without a speaker stays silent. The
+:ref:`Checking the speaker connections <tas67cd-aec-connection-check>` section
+has the details.
+
+Set the S1 reset switch to PORZ instead of STATZ. All three LEDs on the lower
 left corner of the daughter card must be lit for the card to operate properly.
 The LEDs indicate the following:
 
@@ -41,6 +47,12 @@ The LEDs indicate the following:
 * **PORZ**: Power-on-reset signal. This LED lights when the ASoC codec driver
   brings the amplifiers out of reset as part of its initialization sequence.
 
+.. figure:: /images/AM62D_TAS67CD_AEC_leds_s1.jpg
+   :align: center
+   :width: 80%
+
+   IOVDD, PVDD and PORZ LEDs, and the S1 reset switch, on the daughter card
+
 The overlay defines the ``GPIO1`` pin of each amplifier as a mute input
 (``ti,gpio1-function = "mute"``). Switch SW4 on the daughter card controls the
 TAS0 mute, and switch SW2 controls the TAS1 mute. Set the switch to HIGH to
@@ -51,20 +63,44 @@ supported ``gpio1-function``.
    :align: center
    :width: 40%
 
-   Status LEDs and GPIO1 (mute) switches of TAS0 and TAS1 on the daughter card. HIGH to play audio.
+   GPIO1 (mute) switches SW4 (TAS0) and SW2 (TAS1) on the daughter card. HIGH to play audio.
 
 ******************
 Overlay enablement
 ******************
 
-The SDK includes the overlay :file:`k3-am62d-evm-tas67cd-aec.dtbo` to enable
-the daughter card on the AM62D-EVM.
+The prebuilt images in the SDK do not include the overlay
+:file:`k3-am62d-evm-tas67cd-aec.dtbo` that enables the daughter card on the
+AM62D-EVM, so it has to be built manually. The SDK kernel source includes the
+overlay source, :file:`k3-am62d-evm-tas67cd-aec.dtso`, which can be built from
+the SDK installer and then copied to the board.
 
-#. Follow the :ref:`How to enable DT overlays in Linux <howto_dt_overlays>`
-   guide for steps on building and adding the overlay in your SD card.
+#. On the host, build the overlay from the root of the SDK installer:
 
-   (You can skip this step if the overlay is already present in
-   :file:`/boot/dtb/ti` under the root partition of your SD card)
+   .. code-block:: console
+
+      $ cd <path to linux installer>
+      $ make linux-dtbs KERNEL_DEVICETREE=ti/k3-am62d-evm-tas67cd-aec.dtbo
+
+   The :command:`linux-dtbs` target uses the SDK toolchain and builds with
+   ``DTC_FLAGS=-@``. The default list of the target does not include this
+   overlay, so the command sets ``KERNEL_DEVICETREE`` explicitly. The result is:
+
+   .. code-block:: text
+
+      board-support/ti-linux-kernel-<version>/arch/arm64/boot/dts/ti/k3-am62d-evm-tas67cd-aec.dtbo
+
+#. Copy the overlay to the :file:`/boot/dtb/ti` directory of the root
+   filesystem on the board. With the board on the network, :command:`scp` can
+   do the copy:
+
+   .. code-block:: console
+
+      $ scp board-support/ti-linux-kernel-<version>/arch/arm64/boot/dts/ti/k3-am62d-evm-tas67cd-aec.dtbo root@<ip-addr-of-evm>:/boot/dtb/ti/
+
+   Without network access, the file can be copied to :file:`/boot/dtb/ti` under
+   the root partition of the SD card instead, as described in the
+   :ref:`How to enable DT overlays in Linux <howto_dt_overlays>` guide.
 
 #. Enable the overlay by updating the ``name_overlays`` variable in the
    :file:`uEnv.txt` file under the BOOT partition on your SD card.
@@ -73,8 +109,9 @@ the daughter card on the AM62D-EVM.
 
       name_overlays=ti/k3-am62d-evm-tas67cd-aec.dtbo
 
-#. Reboot the board. The ASoC driver registers the card as ``TAS67CD-AEC``, which
-   you can check with :command:`aplay` and :command:`arecord`:
+#. Reboot the board. The ASoC driver registers the card as ``TAS67CD-AEC``, with
+   the card ID ``TAS67CDAEC``, and the card shows up in the output of
+   :command:`aplay` and :command:`arecord`:
 
    .. code-block:: console
 
@@ -87,6 +124,89 @@ the daughter card on the AM62D-EVM.
    with the onboard TAD5212 DACs and PCM6240 ADCs. An AEC2 overlay is not
    provided, but you can create one by modifying the AEC1 overlay to use McASP2
    instead and disabling the onboard TAD5212 and PCM6240 nodes.
+
+**********************************************
+Playing audio on the TAS67CD-AEC daughter card
+**********************************************
+
+Only the channels that have a speaker connected produce audio.
+
+The amplifier settings, such as the volume, are :command:`amixer` controls on
+the ``TAS67CDAEC`` card. The control names start with ``TAS0`` or ``TAS1``,
+which selects the amplifier. The `TAS675x codec mixer controls
+<https://docs.kernel.org/sound/codecs/tas675x.html>`__ page in the Linux kernel
+documentation lists the controls, such as ``CHx Digital Playback Volume`` and
+``Analog Playback Volume``, with their ranges.
+
+The ``TAS67CD-AEC`` card exposes two PCM devices, both on McASP1. The kernel
+numbers the PCM devices in the order of the front-ends (FE) in the ``links``
+property of the sound card node. FE0 handles playback, so device 0 is the
+playback device. FE1 handles capture, so device 1 is the capture device. The
+audio, ANC and feedback DAIs of the amplifiers are internal back-ends.
+:command:`aplay -l` and :command:`arecord -l` do not list them.
+
+The card number can change between boots, depending on the probe order of the
+sound cards, so the commands here address the card by its ID instead. The ID is
+the card name without the hyphen, ``TAS67CDAEC``. The following :command:`aplay`
+command plays a .WAV file, for example one with 8 channels at 48 kHz, on the
+TAS67CD-AEC playback device:
+
+.. code-block:: console
+
+   root@am62dxx-evm:~# aplay -D hw:CARD=TAS67CDAEC,DEV=0 <path_to_wav_file>
+
+You can also check out the :ref:`Audio Linux Driver Guide <Audio_User_Guide>`
+for more information about using :command:`aplay`.
+
+.. note::
+
+   The capture device is not meant for capturing audio. It carries the voltage
+   and current feedback data from both amplifiers, which helps with debugging
+   and analysis. With playback already running, :command:`arecord` on the
+   TAS67CD-AEC capture device saves this data to a file:
+
+   .. code-block:: console
+
+      root@am62dxx-evm:~# arecord -D hw:CARD=TAS67CDAEC,DEV=1 -c 8 -r 48000 -f S16_LE -d 5 feedback.wav
+
+   The capture sampling rate must match the ongoing playback rate. ``Vpredict`` is
+   only available at 48 kHz.
+
+.. _tas67cd-aec-connection-check:
+
+Checking the speaker connections
+================================
+
+When the amplifiers start, they run a DC load diagnostic on every channel. A
+channel can enter the PLAY state only if the diagnostic reports no short-to-ground
+(S2G), short-to-power (S2P), shorted load (SL) or open load (OL) fault. A channel
+with one of these faults does not output audio and stays in the load diagnostic
+state. For example, a channel with no speaker connected reports an open load
+and stays silent, while the channels that have a speaker play normally.
+
+The connection of a channel shows in the ``CHx DC LDG Report`` and
+``CHx DC Resistance`` controls of the amplifier, which :command:`amixer` can
+read. The `TAS675x codec mixer controls
+<https://docs.kernel.org/sound/codecs/tas675x.html>`__ describe both controls
+in the load diagnostics section. For example:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
+
+   * - Report value
+     - Meaning
+   * - ``0``
+     - No fault reported. If ``DC Resistance`` is also ``0``, the diagnostic has
+       not produced a result.
+   * - ``2``
+     - Open load. No speaker is connected, or the connection is broken.
+   * - Other values
+     - Short-to-ground (bit 3), short-to-power (bit 2) or shorted load (bit 0).
+
+The ``DC Resistance`` value is in steps of 0.1 ohm. For example, the value 38
+means 3.8 ohm. The resistance value is valid only when the report is ``0``
+(no faults reported).
 
 *********************
 Overlay configuration
@@ -155,42 +275,3 @@ stream on McASP1 fans out to the audio and ANC back-end DAIs of both
 amplifiers, and the feedback back-end DAIs of both amplifiers fan in to one
 front-end capture stream. The overlay source and a description of each node are
 in the DPCM example under :ref:`DPCM topology <mcasp-dpcm-topology>`.
-
-**********************************************
-Playing audio on the TAS67CD-AEC daughter card
-**********************************************
-
-Make sure that you set the mute switches of TAS0 and TAS1 to HIGH. The
-``TAS67CD-AEC`` card exposes two PCM devices, both on McASP1. The kernel numbers
-the PCM devices in the order of the front-ends (FE) in the ``links`` property of
-the sound card node. FE0 handles playback, so ``hw:<card>,0`` is the playback
-device. FE1 handles capture, so ``hw:<card>,1`` is the capture device. The audio,
-ANC and feedback DAIs of the amplifiers are internal back-ends.
-:command:`aplay -l` and :command:`arecord -l` do not list them.
-
-Play back a .WAV or raw PCM file on the TAS67CD-AEC playback device by using
-:command:`aplay`:
-
-.. code-block:: console
-
-   root@am62dxx-evm:~# aplay -D hw:<card>,0 <path_to_wav_file>
-
-Replace ``<card>`` with the card number or ID that :command:`aplay -l`
-shows for the ``TAS67CD-AEC`` card.
-
-You can also check out the :ref:`Audio Linux Driver Guide <Audio_User_Guide>`
-for more information about using :command:`aplay`.
-
-.. note::
-
-   The capture device is not used for audio playback. It carries the voltage
-   and current feedback data from both amplifiers, which helps debugging and
-   analysis. To save this data to a file while playback is ongoing, run
-   :command:`arecord` on the TAS67CD-AEC capture device:
-
-   .. code-block:: console
-
-      root@am62dxx-evm:~# arecord -D hw:<card>,1 -c <channels> -r 48000 -f <format> feedback.wav
-
-   The capture sampling rate must match the ongoing playback rate. ``Vpredict`` is
-   only available at 48 kHz.
