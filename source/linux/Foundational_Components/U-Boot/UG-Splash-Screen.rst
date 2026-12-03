@@ -558,9 +558,7 @@ Panel-specific config fragments
 
 .. ifconfig:: CONFIG_part_variant in ('AM62X')
 
-   The |__PART_FAMILY_DEVICE_NAMES__| supports only the OLDI Microtips MF101HIE panel. The panel
-   configuration is included directly in :file:`arch/arm/dts/k3-am625-sk-u-boot.dtsi` and does not
-   require a separate config fragment.
+   The |__PART_FAMILY_DEVICE_NAMES__| supports the OLDI Microtips MF101HIE panel and an HDMI panel.
 
    .. list-table::
       :header-rows: 1
@@ -570,6 +568,8 @@ Panel-specific config fragments
         - Config fragments required
       * - OLDI Microtips MF101HIE
         - None (panel included in :file:`arch/arm/dts/k3-am625-sk-u-boot.dtsi`)
+      * - HDMI
+        - :file:`configs/k3_a53_hdmi.config` :file:`configs/am62x_evm_hdmi_splashscreen.config`
 
 .. ifconfig:: CONFIG_part_variant in ('AM62LX', 'AM62PX', 'J722S')
 
@@ -588,6 +588,8 @@ Panel-specific config fragments
            - :file:`configs/am62p5_j722s_evm_oldi-microtips-mf101hie-panel.config`
          * - DSI Raspberry Pi 7-inch
            - :file:`configs/k3_a53_dsi.config` :file:`configs/am62p5_evm_dsi_rpi_panel.config`
+         * - HDMI
+           - :file:`configs/k3_a53_hdmi.config` :file:`configs/am62px_evm_hdmi_splashscreen.config`
 
    .. ifconfig:: CONFIG_part_variant in ('J722S')
 
@@ -614,6 +616,8 @@ Panel-specific config fragments
            - Config fragments required
          * - DSI Raspberry Pi 7-inch
            - :file:`configs/am62x_a53_splashscreen.config` :file:`configs/k3_a53_dsi.config` :file:`configs/am62lx_evm_dsi_rpi_panel.config`
+         * - HDMI
+           - :file:`configs/am62x_a53_splashscreen.config` :file:`configs/k3_a53_hdmi.config` :file:`configs/am62lx_evm_hdmi_splashscreen.config`
 
 Build U-Boot with splash screen enabled
 ---------------------------------------
@@ -632,6 +636,10 @@ Build U-Boot with splash screen enabled
       $ cd $UBOOT_DIR
 
       $ make ARCH=arm CROSS_COMPILE="$CROSS_COMPILE_64" am62x_evm_a53_defconfig O=$UBOOT_DIR/out/a53
+      $ make ARCH=arm CROSS_COMPILE="$CROSS_COMPILE_64" CC="$CC_64" BL31=$TFA_DIR/build/k3/lite/release/bl31.bin TEE=$OPTEE_DIR/out/arm-plat-k3/core/tee-pager_v2.bin O=$UBOOT_DIR/out/a53 BINMAN_INDIRS=$TI_LINUX_FW_DIR
+
+      # HDMI panel
+      $ make ARCH=arm CROSS_COMPILE="$CROSS_COMPILE_64" am62x_evm_a53_defconfig k3_a53_hdmi.config am62x_evm_hdmi_splashscreen.config O=$UBOOT_DIR/out/a53
       $ make ARCH=arm CROSS_COMPILE="$CROSS_COMPILE_64" CC="$CC_64" BL31=$TFA_DIR/build/k3/lite/release/bl31.bin TEE=$OPTEE_DIR/out/arm-plat-k3/core/tee-pager_v2.bin O=$UBOOT_DIR/out/a53 BINMAN_INDIRS=$TI_LINUX_FW_DIR
 
 .. ifconfig:: CONFIG_part_variant in ('AM62LX', 'AM62PX', 'J722S')
@@ -659,6 +667,10 @@ Build U-Boot with splash screen enabled
 
          # DSI Raspberry Pi 7-inch panel
          $ make ARCH=arm CROSS_COMPILE="$CROSS_COMPILE_64" am62px_evm_a53_defconfig k3_a53_dsi.config am62p5_evm_dsi_rpi_panel.config O=$UBOOT_DIR/out/a53
+         $ make ARCH=arm CROSS_COMPILE="$CROSS_COMPILE_64" CC="$CC_64" BL31=$TFA_DIR/build/k3/lite/release/bl31.bin TEE=$OPTEE_DIR/out/arm-plat-k3/core/tee-pager_v2.bin O=$UBOOT_DIR/out/a53 BINMAN_INDIRS=$TI_LINUX_FW_DIR
+
+         # HDMI panel
+         $ make ARCH=arm CROSS_COMPILE="$CROSS_COMPILE_64" am62px_evm_a53_defconfig k3_a53_hdmi.config am62px_evm_hdmi_splashscreen.config O=$UBOOT_DIR/out/a53
          $ make ARCH=arm CROSS_COMPILE="$CROSS_COMPILE_64" CC="$CC_64" BL31=$TFA_DIR/build/k3/lite/release/bl31.bin TEE=$OPTEE_DIR/out/arm-plat-k3/core/tee-pager_v2.bin O=$UBOOT_DIR/out/a53 BINMAN_INDIRS=$TI_LINUX_FW_DIR
 
    .. ifconfig:: CONFIG_part_variant in ('J722S')
@@ -702,6 +714,15 @@ Build U-Boot with splash screen enabled
 
          # DSI Raspberry Pi 7-inch panel
          $ make CROSS_COMPILE="$CROSS_COMPILE_64" am62lx_evm_defconfig am62x_a53_splashscreen.config k3_a53_dsi.config am62lx_evm_dsi_rpi_panel.config O=$UBOOT_DIR/out
+         $ make CROSS_COMPILE="$CROSS_COMPILE_64" \
+              BL1=$TFA_DIR/build/k3low/am62lx/release/bl1.bin \
+              BL31=$TFA_DIR/build/k3low/am62lx/release/bl31.bin \
+              BINMAN_INDIRS=$TI_LINUX_FW_DIR \
+              TEE=$OPTEE_DIR/out/arm-plat-k3/core/tee-pager_v2.bin \
+              O=$UBOOT_DIR/out
+
+         # HDMI panel
+         $ make CROSS_COMPILE="$CROSS_COMPILE_64" am62lx_evm_defconfig am62x_a53_splashscreen.config k3_a53_hdmi.config am62lx_evm_hdmi_splashscreen.config O=$UBOOT_DIR/out
          $ make CROSS_COMPILE="$CROSS_COMPILE_64" \
               BL1=$TFA_DIR/build/k3low/am62lx/release/bl1.bin \
               BL31=$TFA_DIR/build/k3low/am62lx/release/bl31.bin \
