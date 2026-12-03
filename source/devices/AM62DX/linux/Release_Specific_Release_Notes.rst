@@ -154,7 +154,7 @@ Arago (Yocto/OE)
      -
    * - meta-tisdk
      - `wrynose <https://git.ti.com/cgit/ti-sdk-linux/meta-tisdk/log/?h=wrynose>`__
-     - `12.02.00.07.05 <https://git.ti.com/cgit/ti-sdk-linux/meta-tisdk/tag/?h=12.02.00.07.04>`__
+     - `12.02.00.07.05 <https://git.ti.com/cgit/ti-sdk-linux/meta-tisdk/tag/?h=12.02.00.07.05>`__
      -
    * - meta-edgeai
      - `wrynose <https://git.ti.com/cgit/edgeai/meta-edgeai/log/?h=wrynose>`__
