@@ -35,8 +35,8 @@ This guide is intended for software engineers and system integrators who are:
 * Developing custom EV charging applications using the |__SDK_FULL_NAME__|
 * Integrating the platform with existing charging infrastructure
 
-This documentation assumes you have an existing EV charging software stack ready for integration. If you do not have a charging stack,
-consider evaluating `EVerest`_, an open-source EV charging software platform.
+The SDK image includes the `EVerest`_ open-source EV charging software stack, which is enabled by default. You can evaluate the
+stack as provided, or disable it and integrate your own EV charging software stack.
 
 
 ************
@@ -56,8 +56,8 @@ Quick Start with Pre-built Image
 
 For quick evaluation and testing, download the latest pre-built WIC image: |__SDK_DOWNLOAD_URL__|
 
-After downloading and flashing the image to your SD card, proceed directly to testing the communication interfaces by following the
-procedures in the `AM62L-EVSE-DEV-EVM Software User Guide`_.
+After downloading and flashing the image to your SD card, proceed to :ref:`testing the communication interfaces <ev-charging-testing-comms>`.
+`EVerest`_ starts automatically on boot, so you must disable it before testing the communication interfaces.
 
 
 ***************************
@@ -65,8 +65,18 @@ Building the SDK with Yocto
 ***************************
 
 This section describes how to build the EVSE WIC image from source using the Yocto Project build system.
-Follow the standard :ref:`Processor SDK - Building the SDK with Yocto <building-the-sdk-with-yocto>` and build for the EV charging Use case.
+Follow the standard :ref:`Processor SDK - Building the SDK with Yocto <building-the-sdk-with-yocto>` and build the :file:`tisdk-evse-image`
+target for the EV charging use case:
 
+.. code-block:: console
+
+   $ . conf/setenv
+   $ MACHINE=am62lxx-evm ARAGO_RT_ENABLE=1 bitbake -k tisdk-evse-image
+
+The resulting image includes the `EVerest`_ stack and its `TIDA-010939`_ configuration.
+
+
+.. _ev-charging-testing-comms:
 
 ********************************
 Testing Communication Interfaces
@@ -79,56 +89,74 @@ The `AM62L-EVSE-DEV-EVM`_ provides multiple communication interfaces essential f
 * **RS-485** - For industrial protocol communication with metering devices
 * **RS-232** - For legacy device communication
 
-Complete testing procedures, pinout information, and example configurations for all communication interfaces are documented in the `AM62L-EVSE-DEV-EVM Software User Guide`_.
+Complete testing procedures, pinout information, and example configurations for all communication interfaces are documented in the
+`AM62L-EVSE-DEV-EVM Software User Guide`_ (section *Testing the Communications*). The latest SDK release changes some of the
+steps in that guide, as described below.
+
+Disable EVerest before testing
+==============================
+
+`EVerest`_ is enabled by default and uses the communication interfaces. Stop it and disable it before testing:
+
+.. code-block:: console
+
+   $ systemctl stop everest
+   $ systemctl disable everest
+
+Changes to the Software User Guide procedure
+============================================
+
+Some commands in the `AM62L-EVSE-DEV-EVM Software User Guide`_ are deprecated or changed in the latest SDK release.
+Use the following instead:
+
+* :command:`systemctl status cg5317-bringup` does not work and is deprecated. Skip this command.
+* :command:`systemctl status cg5317-host` has changed to:
+
+  .. code-block:: console
+
+     $ systemctl status cg5317-host@0
+
+* Select the firmware configuration by copying the appropriate file to :file:`config.bin`:
+
+  .. code-block:: console
+
+     $ cp /lib/firmware/lumissil/spi_ev_config.bin /lib/firmware/lumissil/config.bin
+
+  .. code-block:: console
+
+     $ cp /lib/firmware/lumissil/spi_evse_config.bin /lib/firmware/lumissil/config.bin
 
 
 **********************************
 Using EVerest as EV charging stack
 **********************************
 
-Pre-Requisites
-==============
+The :file:`tisdk-evse-image` includes the ``everest-core`` and ``tida-010939-everest-config`` packages, and the ``everest`` service is
+enabled by default. No additional steps are required to add `EVerest`_ to the image.
 
-Before you begin, ensure you have a working Yocto build for EV charging by following the steps given in :ref:`Processor SDK - Building the SDK with Yocto <building-the-sdk-with-yocto>`
+To check the status of the `EVerest`_ service, run:
 
-Steps
-=====
+.. code-block:: console
 
-Follow the steps given below to add `EVerest`_ stack into the WIC image.
+   $ systemctl status everest
 
-1. Edit :file:`sources/meta-tisdk/meta-ti-foundational/recipes-core/images/tisdk-evse-image.bb` and add ``everest-core`` & ``tida-010939-everest-config`` packages:
+The output shows ``Active: active (running)`` when `EVerest`_ is running.
 
-   .. code-block:: console
+To stop `EVerest`_ and prevent it from starting on boot, for example to test the communication interfaces or to use your own
+EV charging stack, run:
 
-      IMAGE_INSTALL:append = " \
-         everest-core \
-         tida-010939-everest-config \
-      "
+.. code-block:: console
 
-   .. important::
+   $ systemctl stop everest
+   $ systemctl disable everest
 
-      Find the existing ``IMAGE_INSTALL:append`` section in the file. **Do not remove or modify the existing packages**. Add the two new packages to the list.
+To start `EVerest`_ again and enable it on boot, run:
 
-2. Re-build the WIC image
+.. code-block:: console
 
-   .. code-block:: console
+   $ systemctl enable --now everest
 
-      $ . conf/setenv
-      $ MACHINE=am62lxx-evm ARAGO_RT_ENABLE=1 bitbake -k tisdk-evse-image
-
-   Once the build is completed successfully, WIC image should include the `EVerest`_ stack.
-
-3. Flash the WIC image on the device and run the command below to verify if `EVerest`_ stack is added.
-
-   .. code-block:: console
-
-      $ systemctl status everest
-
-
-   If `EVerest`_ is added then the output should show ``Active: active (running)``, If it shows ``Unit everest.service could not be found.``
-   then `EVerest`_ did not get added to the WIC image.
-
-For further information on changing the `EVerest`_ configuration, refer `AM62L-EVSE-DEV-EVM Software User Guide`_.
+For information on changing the `EVerest`_ configuration, refer to the `AM62L-EVSE-DEV-EVM Software User Guide`_.
 
 
 ********************
