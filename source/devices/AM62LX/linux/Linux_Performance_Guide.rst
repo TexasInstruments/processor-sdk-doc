@@ -664,3 +664,95 @@ Listed for each algorithm are the code snippets used to run each
 .. code-block:: console
 
     time -v openssl speed -elapsed -evp aes-128-cbc
+
+*********************
+Low Power Performance
+*********************
+
+Power Performance
+=================
+
+These are power measurements taken while the device is in various low power modes like
+DSS plus DeepSleep, DeepSleep, RTC + I/O + DDR, and RTC Only.
+
+.. csv-table:: DSS plus DeepSleep Power Performance
+     :header: "Rail name","Rail voltage(V)","Power (mW)"
+
+     "vdd_core", "0.75", "43.53"
+     "soc_dvdd_1v8", "1.80", "1.42"
+     "soc_dvdd_3v3", "3.30", "2.91"
+     "vdda_1v8", "1.80", "18.60"
+     "vdd_lpddr4_pmic2", "1.10", "1.03"
+     "vdd_rtc", "0.75", "0.03"
+     "vdd_rtc_1v8", "1.80", "0.02"
+     "Total"," ","67.54"
+
+.. csv-table:: DeepSleep Power Performance
+     :header: "Rail name","Rail voltage(V)","Power (mW)"
+
+     "vdd_core", "0.75", "7.32"
+     "soc_dvdd_1v8", "1.80", "1.46"
+     "soc_dvdd_3v3", "3.30", "3.41"
+     "vdda_1v8", "1.80", "1.04"
+     "vdd_lpddr4_pmic2", "1.10", "1.07"
+     "vdd_rtc", "0.75", "0.03"
+     "vdd_rtc_1v8", "1.80", "0.02"
+     "Total"," ","14.35"
+
+.. csv-table:: RTC + I/O + DDR Power Performance
+     :header: "Rail name","Rail voltage(V)","Power (mW)"
+
+     "vdd_core", "0.00", "0.00"
+     "soc_dvdd_1v8", "1.80", "1.43"
+     "soc_dvdd_3v3", "3.30", "0.98"
+     "vdda_1v8", "0.00", "0.00"
+     "vdd_lpddr4_pmic2", "1.10", "1.09"
+     "vdd_rtc", "0.75", "0.03"
+     "vdd_rtc_1v8", "1.80", "0.02"
+     "Total"," ","3.55"
+
+.. csv-table:: RTC Only Power Performance
+     :header: "Rail name","Rail voltage(V)","Power (mW)"
+
+     "vdd_core", "0.00", "0.00"
+     "soc_dvdd_1v8", "0.00", "0.00"
+     "soc_dvdd_3v3", "0.00", "0.00"
+     "vdda_1v8", "0.00", "0.00"
+     "vdd_lpddr4_pmic2", "0.00", "0.00"
+     "vdd_rtc", "0.75", "0.03"
+     "vdd_rtc_1v8", "1.80", "0.01"
+     "Total"," ","0.05"
+
+.. note::
+
+   For the most accurate power measurements, use the latest TIVA firmware.
+
+Further optimizations are possible for these low power modes. Please refer to the AM62LX Power Consumption App Note (https://www.ti.com/lit/an/sdaa019a/sdaa019a.pdf)
+
+Resume Latency Performance
+==========================
+
+.. csv-table:: LPM Resume Latency Performance
+   :header: "Low Power Mode","Total Resume Latency (ms)"
+
+   "RTC Only", "Full normal boot time (~seconds)"
+   "RTC + I/O + DDR", "602"
+   "DeepSleep", "172"
+   "DSS plus DeepSleep", "496"
+
+The performance numbers are measured without the Linux printk logs. To remove the
+Linux printk logs, run the following commands in the terminal:
+
+.. code:: console
+
+   # Detach kernel serial console
+   consoles=$(find /sys/bus/platform/devices/*.serial/ -name console)
+   for console in ${consoles}; do
+        echo -n N > ${console}
+   done
+
+.. note::
+
+   The measurements shown are from using the default SDK with no extra optimizations.
+
+Further optimizations are possible for these low power modes. Please refer to the AM62LX Power Consumption App Note (https://www.ti.com/lit/an/sdaa019a/sdaa019a.pdf)

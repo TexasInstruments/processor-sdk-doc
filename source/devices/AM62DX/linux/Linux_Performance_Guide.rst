@@ -621,3 +621,82 @@ Listed for each algorithm are the code snippets used to run each
 .. code-block:: console
 
     time -v openssl speed -elapsed -evp aes-128-cbc
+
+*********************
+Low Power Performance
+*********************
+
+Power Performance
+=================
+
+.. csv-table:: I/O Only + DDR Power Performance
+    :header: "Rail name","Rail voltage(V)","Power (mW)"
+
+    "vdd_core","0.85","0.00"
+    "vddr_core","0.85","0.00"
+    "soc_dvdd_3v3","3.30","3.20"
+    "soc_dvdd_1v8","1.80","1.28"
+    "vdda_1v8","1.80","0.00"
+    "vdd_lpddr4","1.10","0.01"
+    "Total"," ","4.49"
+
+
+.. csv-table:: DeepSleep Power Performance
+    :header: "Rail name","Rail voltage(V)","Power (mW)"
+
+    "vdd_core","0.85","10.28"
+    "vddr_core","0.85","1.27"
+    "soc_dvdd_3v3","3.30","3.02"
+    "soc_dvdd_1v8","1.80","2.25"
+    "vdda_1v8","1.80","3.11"
+    "vdd_lpddr4","1.10","0.01"
+    "Total"," ","20.44"
+
+.. csv-table:: MCU Only Power Performance
+    :header: "Rail name","Rail voltage(V)","Power (mW)"
+
+    "vdd_core","0.85","127.77"
+    "vddr_core","0.85","1.25"
+    "soc_dvdd_3v3","3.30","10.63"
+    "soc_dvdd_1v8","1.80","2.81"
+    "vdda_1v8","1.80","12.38"
+    "vdd_lpddr4","1.10","0.01"
+    "Total"," ","154.85"
+
+Partial I/O Data
+- All voltage rails were measured to be near 0V
+
+.. note::
+
+   Results may vary based off of the board revision being used.
+   For the most accurate power measurements, use the latest TIVA firmware.
+
+Further optimizations are possible for these low power modes. Please refer to the AM62x Power Consumption App Note (https://www.ti.com/lit/pdf/spradg1)
+
+Resume Latency Performance
+==========================
+
+.. csv-table:: LPM Resume Latency Performance
+   :header: "Low Power Mode","Total Resume Latency (ms)"
+
+   "Partial I/O", "Full normal boot time (~seconds)"
+   "I/O Only + DDR", "738"
+   "DeepSleep", "118"
+   "MCU Only", "70"
+
+The performance numbers are measured without the Linux printk logs. To remove the
+Linux printk logs, run the following commands in the terminal:
+
+.. code:: console
+
+   # Detach kernel serial console
+   consoles=$(find /sys/bus/platform/devices/*.serial/ -name console)
+   for console in ${consoles}; do
+        echo -n N > ${console}
+   done
+
+.. note::
+
+   The measurements shown are from using the default SDK with no extra optimizations.
+
+Further optimizations are possible for these low power modes. Please refer to the AM62x Power Consumption App Note (https://www.ti.com/lit/pdf/spradg1)
