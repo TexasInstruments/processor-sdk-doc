@@ -337,6 +337,132 @@ Boot media: MMCSD
 
 Boot time numbers [avg, min, max] are measured from "Starting kernel" to Linux prompt across 20 boot cycles.
 
+********
+Ethernet
+********
+
+ICSSG XDP (AF_XDP) Throughput
+------------------------------
+
+XDP (AF_XDP) performance benchmarks measure userspace packet processing
+throughput using AF_XDP sockets, which bypass the kernel network stack.
+Tests use :command:`xdp-bench` from `xdp-tools <https://github.com/xdp-project/xdp-tools>`_.
+Traffic was generated from a Linux PC using :command:`packETHcli` sending
+unicast UDP packets at a fixed rate. CPU utilization was captured as the
+total percentage used across all cores on the device using
+:command:`mpstat -P ALL 1` during the test duration.
+
+Two copy modes are tested:
+
+- **copy**: Packets are copied between kernel and userspace buffers.
+- **zero-copy**: Packets are passed directly to userspace via shared memory,
+  bypassing the copy (requires driver support).
+
+Two operating points are measured:
+
+- **Best Performance**: Traffic is sent at line rate (1000 Mbps). Reports
+  maximum achievable RX throughput and resulting packet loss.
+- **Zero Loss**: Binary search over bandwidth (100--1000 Mbps, up to 5
+  iterations, 5 Mbps convergence tolerance) to find the highest rate at
+  which no packets are dropped.
+
+Hairpinning tests use :command:`xdp-bench xsk-tx` mode, which receives
+packets on the AF_XDP socket and immediately retransmits them on the same
+interface.
+
+The following commands were used on the DUT to run XDP benchmarks:
+
+.. code-block:: console
+
+   # XDP RX-only (drop) benchmark:
+   xdp-bench xsk-drop -q 0 -C <copy|zero-copy> -i 1 --duration 60 <interface>
+
+   # XDP hairpinning (RX + TX loopback) benchmark:
+   xdp-bench xsk-tx -q 0 -C <copy|zero-copy> -i 1 --duration 60 <interface>
+
+Traffic was generated from the tester using :command:`packETHcli` in
+constant-rate mode:
+
+.. code-block:: console
+
+   packETHcli -m 2 -i <tester_interface> -f <udp_pcap> -t 60 -B <bandwidth_mbps>
+
+XDP Zero Loss Throughput
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. csv-table:: ICSSG XDP Zero Loss Throughput
+    :header: "Copy Mode","Packet Size (bytes)","am64xx-hsevm: RX Rate (Kpps)","am64xx-hsevm: RX Throughput (Mbits/sec)","am64xx-hsevm: CPU Load %"
+
+    "copy","64","237.36","121.53","82.0"
+    "copy","128","203.56","208.45","82.0"
+    "copy","256","159.85","327.37","82.6"
+    "copy","512","77.19","316.17","70.0"
+    "copy","1024","42.93","351.68","62.8"
+    "copy","1472","31.96","376.36","59.6"
+    "zero-copy","64","372.72","190.83","84.6"
+    "zero-copy","128","271.23","277.74","82.7"
+    "zero-copy","256","159.81","327.29","75.4"
+    "zero-copy","512","77.23","316.33","67.4"
+    "zero-copy","1024","42.93","351.68","63.0"
+    "zero-copy","1472","31.95","376.24","59.3"
+
+XDP Best Performance Throughput
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. csv-table:: ICSSG XDP Best Performance Throughput
+    :header: "Copy Mode","Packet Size (bytes)","am64xx-hsevm: RX Rate (Kpps)","am64xx-hsevm: RX Throughput (Mbits/sec)","am64xx-hsevm: Packet Loss %","am64xx-hsevm: CPU Load %"
+
+    "copy","64","364.61","186.68","8.75","75.0"
+    "copy","128","247.57","253.51","8.79","74.4"
+    "copy","256","145.92","298.84","8.78","71.5"
+    "copy","512","70.83","290.12","8.71","61.5"
+    "copy","1024","39.30","321.95","8.78","54.9"
+    "copy","1472","29.15","343.27","8.79","51.9"
+    "zero-copy","64","364.75","186.75","8.75","74.6"
+    "zero-copy","128","247.59","253.53","8.78","70.4"
+    "zero-copy","256","145.93","298.86","8.77","65.7"
+    "zero-copy","512","70.95","290.61","8.79","58.7"
+    "zero-copy","1024","39.26","321.62","8.75","54.8"
+    "zero-copy","1472","29.15","343.27","8.80","51.4"
+
+XDP Hairpinning Zero Loss Throughput
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. csv-table:: ICSSG XDP Hairpinning Zero Loss Throughput
+    :header: "Copy Mode","Packet Size (bytes)","am64xx-hsevm: TX Rate (Kpps)","am64xx-hsevm: TX Throughput (Mbits/sec)","am64xx-hsevm: Packet Loss %","am64xx-hsevm: CPU Load %"
+
+    "copy","64","229.21","117.36","8.32","22.1"
+    "copy","128","85.70","87.76","30.49","71.8"
+    "copy","256","75.63","154.89","0.0","71.2"
+    "copy","512","43.07","176.41","0.0","62.6"
+    "copy","1024","22.60","185.14","0.0","64.7"
+    "copy","1472","16.24","191.24","0.0","60.5"
+    "zero-copy","64","216.36","110.78","0.05","70.9"
+    "zero-copy","128","124.88","127.88","0.0","67.6"
+    "zero-copy","256","128.83","263.84","0.0","69.7"
+    "zero-copy","512","66.47","272.26","0.0","67.2"
+    "zero-copy","1024","35.67","292.21","0.0","60.7"
+    "zero-copy","1472","26.83","315.95","0.0","57.1"
+
+XDP Hairpinning Best Performance Throughput
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. csv-table:: ICSSG XDP Hairpinning Best Performance Throughput
+    :header: "Copy Mode","Packet Size (bytes)","am64xx-hsevm: TX Rate (Kpps)","am64xx-hsevm: TX Throughput (Mbits/sec)","am64xx-hsevm: Packet Loss %","am64xx-hsevm: CPU Load %"
+
+    "copy","64","70.32","36.0","79.9","69.0"
+    "copy","128","82.78","84.77","59.86","66.8"
+    "copy","256","80.51","164.88","14.89","61.3"
+    "copy","512","39.32","161.05","14.73","64.5"
+    "copy","1024","20.65","169.16","15.46","48.1"
+    "copy","1472","14.80","174.28","16.0","52.4"
+    "zero-copy","64","234.95","120.29","20.1","62.3"
+    "zero-copy","128","189.06","193.60","11.21","62.6"
+    "zero-copy","256","117.36","240.35","10.7","60.7"
+    "zero-copy","512","58.23","238.51","10.64","54.6"
+    "zero-copy","1024","34.62","283.61","9.9","53.2"
+    "zero-copy","1472","24.49","288.39","10.31","49.7"
+
 ***********************
 Linux OSPI Flash Driver
 ***********************
