@@ -452,6 +452,124 @@ Run Glmark2 and capture performance reported (Score). All display outputs (HDMI,
    "Glmark2-Wayland","200.57 (min 198.00, max 201.00)","216.63 (min 214.00, max 224.00)","207.00"
    "Glmark2-Wayland 1920x1080","71.00 (min 62.00, max 78.00)","66.14 (min 66.00, max 67.00)"
 
+********
+Ethernet
+********
+
+Ethernet performance benchmarks were measured using :command:`netperf`. Refer `netperf-2.7.1 <https://hewlettpackard.github.io/netperf/doc/netperf.html>`_
+Test procedures were modeled after those defined in `RFC-2544 <https://tools.ietf.org/html/rfc2544>`_:
+https://tools.ietf.org/html/rfc2544, where the DUT is the TI device
+and the "tester" used was a Linux PC. To produce consistent results,
+it is recommended to carry out performance tests in a private network and to avoid
+running NFS on the same interface used in the test. In these results,
+CPU utilization was captured as the total percentage used across all cores on the device,
+while running the performance test over one external interface.
+
+UDP Throughput (0% loss) was measured by the procedure defined in RFC-2544 section 26.1: Throughput.
+In this scenario, :command:`netperf` options burst_size (-b) and wait_time (-w) are used to limit bandwidth
+during different trials of the test, with the goal of finding the highest rate at which
+no loss is seen. For example, to limit bandwidth to 500Mbits/sec with 1472B datagram:
+
+.. code-block:: console
+
+   burst_size = <bandwidth (bits/sec)> / 8 (bits -> bytes) / <UDP datagram size> / 100 (seconds -> 10 ms)
+   burst_size = 500000000 / 8 / 1472 / 100 = 425
+
+   wait_time = 10 milliseconds (minimum supported by Linux PC used for testing)
+
+UDP Throughput (possible loss) was measured by capturing throughput and packet loss statistics when
+running the :command:`netperf` test with no bandwidth limit (remove -b/-w options).
+
+The following commands were used to tune the socket buffer sizes on the DUT before running the performance tests:
+
+.. code-block:: console
+
+   sysctl -w net.core.rmem_default=33554432
+   sysctl -w net.core.rmem_max=67108864
+
+In order to start a :command:`netperf` client on one device, the other device must have :command:`netserver` running.
+To start :command:`netserver`:
+
+.. code-block:: console
+
+   netserver [-p <port_number>] [-4 (IPv4 addressing)] [-6 (IPv6 addressing)]
+
+Running the following shell script from the DUT will trigger :command:`netperf` clients to measure
+bidirectional TCP performance for 60 seconds and report CPU utilization. Parameter -k is used in
+client commands to summarize selected statistics on their own line and -j is used to gain
+additional timing measurements during the test.
+
+.. code-block:: console
+
+   #!/bin/bash
+   for i in 1
+   do
+      netperf -H <tester ip> -j -c -l 60 -t TCP_STREAM --
+         -k DIRECTION,THROUGHPUT,MEAN_LATENCY,LOCAL_CPU_UTIL,REMOTE_CPU_UTIL,LOCAL_BYTES_SENT,REMOTE_BYTES_RECVD,LOCAL_SEND_SIZE &
+
+      netperf -H <tester ip> -j -c -l 60 -t TCP_MAERTS --
+         -k DIRECTION,THROUGHPUT,MEAN_LATENCY,LOCAL_CPU_UTIL,REMOTE_CPU_UTIL,LOCAL_BYTES_SENT,REMOTE_BYTES_RECVD,LOCAL_SEND_SIZE &
+   done
+
+Running the following commands will trigger :command:`netperf` clients to measure UDP burst performance for
+60 seconds at various burst/datagram sizes and report CPU utilization.
+
+- For UDP egress tests, run :command:`netperf` client from DUT and start :command:`netserver` on tester.
+
+.. code-block:: console
+
+   netperf -H <tester ip> -j -c -l 60 -t UDP_STREAM -b <burst_size> -w <wait_time> -- -m <UDP datagram size>
+      -k DIRECTION,THROUGHPUT,MEAN_LATENCY,LOCAL_CPU_UTIL,REMOTE_CPU_UTIL,LOCAL_BYTES_SENT,REMOTE_BYTES_RECVD,LOCAL_SEND_SIZE
+
+- For UDP ingress tests, run :command:`netperf` client from tester and start :command:`netserver` on DUT.
+
+.. code-block:: console
+
+   netperf -H <DUT ip> -j -C -l 60 -t UDP_STREAM -b <burst_size> -w <wait_time> -- -m <UDP datagram size>
+      -k DIRECTION,THROUGHPUT,MEAN_LATENCY,LOCAL_CPU_UTIL,REMOTE_CPU_UTIL,LOCAL_BYTES_SENT,REMOTE_BYTES_RECVD,LOCAL_SEND_SIZE
+
+CPSW/CPSW2g/CPSW3g Ethernet
+===========================
+
+- CPSW3g: AM62x
+
+TCP Bidirectional Throughput
+----------------------------
+
+.. csv-table:: CPSW3g TCP Bidirectional Throughput
+    :header: "Command Used","am62xx_lp_sk-fs: THROUGHPUT (Mbits/sec)","am62xx_lp_sk-fs: CPU Load % (LOCAL_CPU_UTIL)","am62xx_sk-fs: THROUGHPUT (Mbits/sec)","am62xx_sk-fs: CPU Load % (LOCAL_CPU_UTIL)","am62xxsip_sk-fs: THROUGHPUT (Mbits/sec)","am62xxsip_sk-fs: CPU Load % (LOCAL_CPU_UTIL)"
+
+    "netperf -H 192.168.0.1 -j -c -C -l 60 -t TCP_STREAM; netperf -H 192.168.0.1 -j -c -C -l 60 -t TCP_MAERTS","1547.64","62.42","1820.15","69.11","1788.92","67.21"
+
+TCP Bidirectional Throughput Interrupt Pacing
+---------------------------------------------
+
+.. csv-table:: CPSW3g TCP Bidirectional Throughput Interrupt Pacing
+    :header: "Command Used","am62xx_lp_sk-fs: THROUGHPUT (Mbits/sec)","am62xx_lp_sk-fs: CPU Load % (LOCAL_CPU_UTIL)","am62xx_sk-fs: THROUGHPUT (Mbits/sec)","am62xx_sk-fs: CPU Load % (LOCAL_CPU_UTIL)","am62xxsip_sk-fs: THROUGHPUT (Mbits/sec)","am62xxsip_sk-fs: CPU Load % (LOCAL_CPU_UTIL)"
+
+    "netperf -H 192.168.0.1 -j -c -C -l 60 -t TCP_STREAM; netperf -H 192.168.0.1 -j -c -C -l 60 -t TCP_MAERTS","1638.29","59.73","1753.50","57.01","1800.01","59.86"
+
+UDP Throughput
+--------------
+
+.. csv-table:: CPSW3g UDP Egress Throughput 0 loss
+    :header: "Frame Size(bytes)", "am62xx_lp_sk-fs: THROUGHPUT (Mbits/sec)", "am62xx_lp_sk-fs: Packets Per Second (kPPS)", "am62xx_lp_sk-fs: CPU Load % (LOCAL_CPU_UTIL)", "am62xx_sk-fs: THROUGHPUT (Mbits/sec)", "am62xx_sk-fs: Packets Per Second (kPPS)", "am62xx_sk-fs: CPU Load % (LOCAL_CPU_UTIL)", "am62xxsip_sk-fs: THROUGHPUT (Mbits/sec)", "am62xxsip_sk-fs: Packets Per Second (kPPS)", "am62xxsip_sk-fs: CPU Load % (LOCAL_CPU_UTIL)"
+
+    "64","38.71","76","36.47","43.29","85","36.95","45.09","88","37.42"
+    "128","75.52","74","36.13","90.09","88","37.23","84.93","83","36.57"
+    "256","150.58","74","36.47","156.04","76","34.53","167.73","82","36.51"
+    "1024","586.71","72","35.84","327.66","40","20.05","696.23","85","36.80"
+    "1518","832.78","71","35.64","951.75","81","41.29","945.31","80","40.73"
+
+.. csv-table:: CPSW3g UDP Ingress Throughput 0 loss
+    :header: "Frame Size(bytes)", "am62xx_lp_sk-fs: THROUGHPUT (Mbits/sec)", "am62xx_lp_sk-fs: Packets Per Second (kPPS)", "am62xx_lp_sk-fs: CPU Load % (LOCAL_CPU_UTIL)", "am62xx_sk-fs: THROUGHPUT (Mbits/sec)", "am62xx_sk-fs: Packets Per Second (kPPS)", "am62xx_sk-fs: CPU Load % (LOCAL_CPU_UTIL)", "am62xxsip_sk-fs: THROUGHPUT (Mbits/sec)", "am62xxsip_sk-fs: Packets Per Second (kPPS)", "am62xxsip_sk-fs: CPU Load % (LOCAL_CPU_UTIL)"
+
+    "64","33.02","64","14.49","43.42","85","20.71","30.46","59","10.81"
+    "128","72.91","71","19.63","64.30","63","15.58","70.76","69","15.37"
+    "256","157.69","77","21.05","158.10","77","20.04","152.17","74","18.60"
+    "1024","624.22","76","26.39","688.82","84","24.69","677.53","83","29.28"
+    "1518","737.08","63","39.29","798.36","68","30.94","941.04","80","37.11"
+
 ***********************
 Linux OSPI Flash Driver
 ***********************
