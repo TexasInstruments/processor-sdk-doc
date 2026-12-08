@@ -142,3 +142,26 @@ After that, rebuild Android by following :ref:`android-build-aosp` to use the ne
 .. tip::
 
    To only release for a particular board, pass the ``--config`` option to :file:`release_android.sh`.
+
+******************************
+High-security enforced devices
+******************************
+
+The Android build outputs the HS-SE ``tiboot3`` (:file:`tiboot3-<board>-hs.bin`) and its
+``snagrecover`` configuration (:file:`<board>-hsse.yaml`), so you do not need a boot loader patch.
+
+To flash an HS-SE device, use the ``-hsse.yaml`` file with ``snagrecover`` and pass the ``--hsse`` argument to :file:`flashall.sh` (see :ref:`android-flashing`):
+
+.. ifconfig:: CONFIG_part_variant in ('AM62PX')
+
+   .. code-block:: console
+
+      $ snagrecover -s am625 -f ./am62px-sk-evm-hsse.yaml
+      $ sudo ./flashall.sh --board am62px-sk --hsse
+
+.. ifconfig:: CONFIG_part_variant in ('AM67A')
+
+   .. code-block:: console
+
+      $ snagrecover -s am62p5 -f ./am67a-evm-hsse.yaml
+      $ sudo ./flashall.sh --board am67a-evm --hsse
