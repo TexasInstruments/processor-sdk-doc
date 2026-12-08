@@ -162,25 +162,25 @@ Debian (Armbian)
    * - U-Boot
      - `ti-u-boot-2026.01 <https://github.com/TexasInstruments/ti-u-boot/tree/ti-u-boot-2026.01>`__
      - `12.02.00.07 <https://github.com/TexasInstruments/ti-u-boot/releases/tag/12.02.00.07>`__
-     - `Build <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc#L73>`__
+     - `Build <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc#L85>`__
    * - TF-A
      - `master <https://github.com/ARM-Software/arm-trusted-firmware/tree/master>`__
-     - `v2.15 <https://github.com/ARM-software/arm-trusted-firmware/commit/da738d5eae93af342fdc4995dd3c05acb4c9d757>`__
-     - `Build <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc#L71>`__
+     - `v2.15.0 <https://github.com/ARM-software/arm-trusted-firmware/commit/da738d5eae93af342fdc4995dd3c05acb4c9d757>`__
+     - `Build <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc#L83>`__
    * - OPTEE
      - `master <https://github.com/OP-TEE/optee_os/tree/master>`__
      - `4.11.0 <https://github.com/OP-TEE/optee_os/commit/f54190f22611dd5ad5d22546fd4209aa100f56bd>`__
-     - `Build <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc#L99>`__
+     - `Build <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc#L124>`__
    * - Linux Firmware
      - `ti-linux-firmware <https://github.com/TexasInstruments/ti-linux-firmware/tree/ti-linux-firmware>`__
      - `12.02.00.07 <https://github.com/TexasInstruments/ti-linux-firmware/releases/tag/12.02.00.07>`__
-     - `Git Clone <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc#L86>`__
+     - `Git Clone <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc#L98>`__
    * - Linux Kernel
      - `ti-linux-6.18.y <https://github.com/TexasInstruments/ti-linux-kernel/tree/ti-linux-6.18.y>`__
      - `12.02.00.07 <https://github.com/TexasInstruments/ti-linux-kernel/releases/tag/12.02.00.07>`__
      - `non-RT <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/kernel/linux-k3-vendor.config>`__, `RT <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/kernel/linux-k3-vendor-rt.config>`__
    * - Armbian Build
-     - `2026.08-release <https://github.com/TexasInstruments/armbian-build/tree/2026.07-release>`__
+     - `2026.12-release <https://github.com/TexasInstruments/armbian-build/tree/2026.12-release>`__
      - `12.02.00.07.05 <https://github.com/TexasInstruments/armbian-build/releases/tag/12.02.00.07.05>`__
      - | Build: `k3_common.inc <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc>`__ + `k3.conf <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/k3.conf>`__
        | Board: `SK-AM62P <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/boards/sk-am62p.conf>`__
@@ -202,7 +202,7 @@ Buildroot (Buildroot External TI)
      - `Build <https://github.com/TexasInstruments/buildroot-external-TI/blob/main/configs/ti_release_am62p_sk_defconfig#L61>`__
    * - ATF
      - `master <https://github.com/ARM-Software/arm-trusted-firmware/tree/master>`__
-     - `v2.15 <https://github.com/ARM-Software/arm-trusted-firmware/commit/da738d5eae93af342fdc4995dd3c05acb4c9d757>`__
+     - `v2.15.0 <https://github.com/ARM-software/arm-trusted-firmware/commit/da738d5eae93af342fdc4995dd3c05acb4c9d757>`__
      - `Build <https://github.com/TexasInstruments/buildroot-external-TI/blob/main/configs/ti_release_am62p_sk_defconfig#L40>`__
    * - OPTEE
      - `master <https://github.com/OP-TEE/optee_os/tree/master>`__

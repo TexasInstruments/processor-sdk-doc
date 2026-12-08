@@ -166,25 +166,25 @@ Debian (Armbian)
    * - U-Boot
      - `ti-u-boot-2026.01 <https://github.com/TexasInstruments/ti-u-boot/tree/ti-u-boot-2026.01>`__
      - `12.02.00.07 <https://github.com/TexasInstruments/ti-u-boot/releases/tag/12.02.00.07>`__
-     - `Build <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc#L73>`__
+     - `Build <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc#L85>`__
    * - TF-A
      - `ti-tfa-2.14.y <https://github.com/TexasInstruments/arm-trusted-firmware/tree/ti-tfa-2.14.y>`__
-     - `v2.14+ <https://github.com/TexasInstruments/arm-trusted-firmware/releases/tag/12.02.00.07>`__
-     - `Build <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc#L71>`__
+     - `v2.14+ <https://github.com/TexasInstruments/arm-trusted-firmware/commit/4606f78ef878a640e9b7fd412a2afb0837057972>`__
+     - `Build <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc#L83>`__
    * - OPTEE
      - `master <https://github.com/OP-TEE/optee_os/tree/master>`__
      - `4.11.0 <https://github.com/OP-TEE/optee_os/commit/f54190f22611dd5ad5d22546fd4209aa100f56bd>`__
-     - `Build <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc#L99>`__
+     - `Build <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc#L124>`__
    * - Linux Firmware
      - `ti-linux-firmware <https://github.com/TexasInstruments/ti-linux-firmware/tree/ti-linux-firmware>`__
      - `12.02.00.07 <https://github.com/TexasInstruments/ti-linux-firmware/releases/tag/12.02.00.07>`__
-     - `Git Clone <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc#L86>`__
+     - `Git Clone <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc#L98>`__
    * - Linux Kernel
      - `ti-linux-6.18.y <https://github.com/TexasInstruments/ti-linux-kernel/tree/ti-linux-6.18.y>`__
      - `12.02.00.07 <https://github.com/TexasInstruments/ti-linux-kernel/releases/tag/12.02.00.07>`__
      - `non-RT <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/kernel/linux-k3-vendor.config>`__, `RT <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/kernel/linux-k3-vendor-rt.config>`__
    * - Armbian Build
-     - `2026.08-release <https://github.com/TexasInstruments/armbian-build/tree/2026.07-release>`__
+     - `2026.12-release <https://github.com/TexasInstruments/armbian-build/tree/2026.12-release>`__
      - `12.02.00.07.05 <https://github.com/TexasInstruments/armbian-build/releases/tag/12.02.00.07.05>`__
      - | Build: `k3_common.inc <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/include/k3_common.inc>`__ + `k3.conf <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/sources/families/k3.conf>`__
        | Board: `TMDS62LEVM <https://github.com/TexasInstruments/armbian-build/blob/12.02.00.07.05/config/boards/tmds62levm.conf>`__
