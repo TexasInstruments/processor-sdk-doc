@@ -6,88 +6,17 @@
 EdgeAI Model Workflow
 #####################
 
-This guide covers the workflow for audio deep-learning (DL) models on the
-|__PART_FAMILY_NAME__| platform, using |__SDK_FULL_NAME__|
-|__EDGEAI_SDK_VERSION__|. It targets embedded developers. You can run,
-compile, evaluate, and benchmark audio models on the AM62D. Run pre-compiled
-artifacts directly on the target. Or use the 64-bit x86 compile-and-evaluate
-workflow.
-
-Three **reference models** serve as worked examples throughout the guide. The
-workflow is not limited to them: the same compile-evaluate-inspect flow is a
-bring-your-own-model (BYOM) flow that accepts any supported `ONNX
-<https://onnx.ai/>`__ model. The guide will add more reference models over time.
-
-********************
-Development workflow
-********************
-
-The end-to-end path is the same for a reference model or your own model:
-
-#. **Obtain an ONNX model** - a reference graph shipped with the EdgeAI ModelZoo,
-   or your own exported ONNX.
-#. **Compile** it for the C7\ |trade| Neural Processing Unit (NPU) on an x86 host
-   (:ref:`Model Compile and Evaluate <edgeai_compile_evaluate>`).
-#. **Evaluate** accuracy or audio-quality metrics on a data set.
-#. **Inspect** the compiled subgraphs and per-layer analysis (:ref:`Model
-   Inspector <edgeai_model_inspector>`).
-#. **Run** on the AM62D target using the compiled artifact
-   (:ref:`EdgeAI Model Zoo <edgeai_model_zoo>`).
-#. **Benchmark** latency on the EVM (:ref:`Performance benchmark <edgeai_performance>`).
-
-****************
-Reference models
-****************
-
-The reference models cover two task families. Each is a worked example of the
-workflow, delivered as an `ONNX <https://onnx.ai/>`__ graph. VGGish11, YAMNet
-and GCRN-mod run on the C7\ |trade| NPU through the TVM runtime (TVM-RT).
-
-Audio analysis and classification
-=================================
-
-**VGGish11** (model ID ``ac-0101``)
-   Audio-clip classification. Input is a log-mel patch of shape ``(1, 1, 64, 126)``;
-   output is ``(1, 10)`` class logits plus a ``(1, 512)`` embedding. Runs at 8-bit,
-   fully offloaded to the C7\ |trade| NPU via TVM-RT (a single TIDL subgraph).
-
-**YAMNet** (model ID ``ac-0201``)
-   Audio-event classification. Input is a log-mel patch of shape ``(1, 1, 96, 64)``;
-   output is ``(1, 521)`` class scores. Runs at 8-bit, fully offloaded to the
-   C7\ |trade| NPU via TVM-RT (a single TIDL subgraph).
-
-Both classification models are evaluated on the UrbanSound8K data set.
-
-Speech enhancement
-==================
-
-**GCRN-mod-g16** (model ID ``ase-0212``) and **GCRN-mod-g8** (model ID ``ase-0213``)
-   Convolutional-recurrent speech enhancement (noise suppression) over a fixed 4-second
-   window. Input and output are complex spectrograms of shape ``(1, 2, 401, 161)``.
-   TI modified the encoder and decoder layers of GCRN for TIDL, and kept its
-   grouped LSTM (16 or 8 groups). Each model is fully offloaded to the
-   C7\ |trade| NPU via TVM-RT as a single TIDL subgraph. The encoder and decoder
-   run at 16-bit; the LSTM layers run in FP32 for GCRN-mod-g16 and at 16-bit for
-   GCRN-mod-g8.
-
-**GTCRN** (model ID ``ase-0100``)
-   Lightweight speech enhancement that runs in FP32 on the Arm CPU through ONNX
-   Runtime, with no TIDL offload.
-
-All speech-enhancement models are evaluated on the VoiceBank-DEMAND-16k
-data set.
-
 .. _edgeai-tvm-tidl:
 
-********************
-TVM + TIDL framework
-********************
+****************************************
+TVM based Compiler and Runtime Framework
+****************************************
 
 The AM62D audio models compile and deploy with **TI TVM**. This is TI's fork
 of the `Apache TVM <https://tvm.apache.org/>`__ deep-learning compiler. The
 target accelerator is the **C7**\ |trade| **NPU** - TI's Neural Processing
 Unit. It combines the **C7x DSP** with the **Matrix Multiplication
-Accelerator (MMA)**. Older documents call this combination *C7x+MMA*.
+Accelerator (MMA)**.
 
 TI TVM adds **TIDL** (TI Deep Learning) as an accelerator backend. TIDL
 offloads supported layers to the MMA. TVM generates **C7x DSP** code for any
@@ -112,5 +41,30 @@ offloaded subgraphs to TIDL-RT on the C7\ |trade| NPU.
    :width: 80 %
    :align: center
 
-   TVM + TIDL compile-and-deploy flow for the AM62D audio models. Green blocks
-   are handled by TIDL; white blocks are handled by TVM.
+   TVM + TIDL compile-and-deploy flow. Green blocks are handled by TIDL; white
+   blocks are handled by TVM.
+
+****************
+Quick references
+****************
+
+The table below lists the tasks that come up at different development stages:
+trying the TI pre-compiled models on the EVM, compiling a model, running
+inference, benchmarking, and deploying a model in the SDK pipelines.
+Follow the link for the task you need for a deep dive.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Task
+     - Reference links
+   * - Run pre-compiled reference models on the EVM
+     - :ref:`EdgeAI Model Zoo <edgeai_model_zoo>`
+   * - Compile and run a model with the TVM wheel
+     - :ref:`TVM based Compiler and Runtime Framework <edgeai_tvm_compile_infer>`
+   * - Evaluate accuracy over a data set, or run compile, infer and evaluate
+       from a YAML config for one or many models
+     - :ref:`Evaluation and Benchmarking Toolkit - edgeai-tidlrunner <edgeai_tidlrunner>`
+   * - Deploy a compiled model in the Linux application or GStreamer
+     - :ref:`Integrating a New Model into SDK Pipelines <am62dx_edgeai_integrating_new_model>`
