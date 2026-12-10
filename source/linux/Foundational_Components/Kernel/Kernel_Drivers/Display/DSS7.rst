@@ -1119,13 +1119,11 @@ Display Not Showing / Black Screen
 
 .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
-   Multi-DSS Systems
-   ^^^^^^^^^^^^^^^^^
+    **Multi-DSS Systems:**
+    On AM62P5 with multiple DSS instances, using the wrong overlay will cause issues. Ensure you use the correct overlay:
 
-   On AM62P5 with multiple DSS instances, using the wrong overlay will cause issues. Ensure you use the correct overlay:
-
-   * DSI displays → Use DSI overlay (points to ``&dss1``)
-   * HDMI/OLDI displays → Use HDMI/OLDI overlay (points to ``&dss0``)
+    * DSI displays → Use DSI overlay (points to ``&dss1``)
+    * HDMI/OLDI displays → Use HDMI/OLDI overlay (points to ``&dss0``)
 
 See Also
 --------
