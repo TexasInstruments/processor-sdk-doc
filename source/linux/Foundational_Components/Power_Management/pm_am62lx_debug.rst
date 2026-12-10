@@ -72,19 +72,19 @@ Patch to apply:
 
 .. code-block:: diff
 
-   diff --git a/plat/ti/k3/common/am62l_psci.c b/plat/ti/k3/common/am62l_psci.c
-   index 3df4986e5..bd20c8413 100644
-   --- a/plat/ti/k3/common/am62l_psci.c
-   +++ b/plat/ti/k3/common/am62l_psci.c
-   @@ -329,7 +329,7 @@ static void am62l_pwr_domain_suspend(const psci_power_state_t *target_state)
-           if ((mode == 0) || (mode == 6)) {
-                   INFO("Started Suspend Sequence in ATF\n");
-                   /* Isolate the I/Os to allow I/O Daisy chain wakeup */
-   -               k3_lpm_set_io_isolation(true);
-   +               // k3_lpm_set_io_isolation(true);
-                   k3_lpm_config_magic_words(mode);
-                   ti_sci_prepare_sleep(mode, context_save_addr, 0);
-                   INFO("sent prepare message\n");
+   diff --git a/plat/ti/k3low/common/am62l_psci.c b/plat/ti/k3low/common/am62l_psci.c
+   index 72ef0e0e5..c4f8c3d1d 100644
+   --- a/plat/ti/k3low/common/am62l_psci.c
+   +++ b/plat/ti/k3low/common/am62l_psci.c
+   @@ -321,7 +321,7 @@ static void am62l_pwr_domain_suspend(const psci_power_state_t *target_state)
+           ti_clks_suspend();
+           INFO("Started Suspend Sequence in ATF\n");
+           /* Isolate the I/Os to allow I/O Daisy chain wakeup */
+   -       k3low_lpm_set_io_isolation(true);
+   +       //k3low_lpm_set_io_isolation(true);
+           k3low_lpm_config_magic_words(am62l_lpm_state);
+           ti_sci_prepare_sleep(am62l_lpm_state, context_save_addr, 0);
+           INFO("sent prepare message\n");
 
 .. important::
 

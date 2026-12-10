@@ -94,7 +94,7 @@ upstream community accepts new patches.
         - No
         - No
         - Yes
-        - 
+        -
 
 .. ifconfig:: CONFIG_part_variant in ('AM62AX', 'AM62DX', 'AM62PX')
 
@@ -115,8 +115,8 @@ upstream community accepts new patches.
         - Yes
         -
       * - I/O Only Plus DDR
-        - In progress
-        - Linux and U-Boot patches are pending review.
+        - Yes
+        -
       * - Dynamic Frequency Scaling
         - Yes
         -
@@ -177,8 +177,8 @@ upstream community accepts new patches.
         - No
         - No
         - Yes
-        - In progress
-        - I/O Only Plus DDR patches are in progress.
+        - Yes
+        -
 
 .. ifconfig:: CONFIG_part_variant in ('AM62LX')
 
@@ -268,12 +268,7 @@ upstream community accepts new patches.
 Pending Upstream Series
 ***********************
 
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-   Currently, there are no pending upstream series for
-   |__PART_FAMILY_DEVICE_NAMES__|.
-
-.. ifconfig:: CONFIG_part_variant in ('AM62AX', 'AM62DX', 'AM62PX')
+.. ifconfig:: CONFIG_part_variant in ('AM62AX', 'AM62DX', 'AM62PX', 'AM62X')
 
    .. list-table:: Pending Upstream Series
       :widths: auto
@@ -282,18 +277,18 @@ Pending Upstream Series
       * - Series
         - Feature Covered
         - Codebase
-      * - `arm64: dts: ti: k3-am62a7-sk: Split r5f memory region <https://lore.kernel.org/all/20260701-topic-am62a-ioddr-dt-v6-19-v7-0-e9db8b16821a@baylibre.com/>`__
-        - I/O Only Plus DDR
+      * - `can: m_can: introduce ti,am62-mcan compatible for out-of-band wakeup <https://lore.kernel.org/all/20261117-temp-v9-0-1d094ff918c6@ti.com/>`__
+        - CAN I/O wakeup for DeepSleep
         - `Linux <https://github.com/torvalds/linux>`__
-      * - `am62: IO+DDR resume support <https://lore.kernel.org/all/20260105-topic-am62-ioddr-v2025-04-rc1-v9-0-7e33f2c77dbf@baylibre.com/>`__
-        - I/O Only Plus DDR
-        - `U-Boot <https://git.u-boot-project.org/u-boot/u-boot/-/tree/main>`__
-      * - `IO+DDR low power mode bugfixes for AM62P and AM62A <https://lore.kernel.org/u-boot/20260310100614.951573-1-a-kaur@ti.com/>`__
-        - I/O Only Plus DDR
-        - `U-Boot <https://git.u-boot-project.org/u-boot/u-boot/-/tree/main>`__
-
-   Enable I/O Only Plus DDR in upstream by applying these patches to the
-   corresponding codebase.
+      * - `arm64: dts: ti: use ti,am62-mcan compatible for m_can devices <https://lore.kernel.org/all/20260912-smth-v3-0-6fa661ae5a4c@ti.com/>`__
+        - CAN I/O wakeup for DeepSleep
+        - `Linux <https://github.com/torvalds/linux>`__
+      * - `Input: gpio-keys - support wakeup pinctrl state <https://lore.kernel.org/all/20261117-upstream-gpio-wakeup-v5-0-0e10aa2f7c1e@ti.com/>`__
+        - Main GPIO wakeup
+        - `Linux <https://github.com/torvalds/linux>`__
+      * - `arm64: dts: ti: k3-am62l3-evm: add wakeup-source for GPIO button <https://lore.kernel.org/all/20260912-upstream-gpio-wakeup-dts-v1-1-2057d76c63aa@ti.com/>`__
+        - Main GPIO wakeup
+        - `Linux <https://github.com/torvalds/linux>`__
 
 .. ifconfig:: CONFIG_part_variant in ('AM62LX')
 
@@ -304,8 +299,14 @@ Pending Upstream Series
       * - Series
         - Feature Covered
         - Codebase
-      * - `PM: QoS/pmdomains: support resume latencies for system-wide PM <https://lore.kernel.org/linux-pm/20260611-topic-lpm-pmdomain-device-constraints-v3-0-75d69438518b@baylibre.com/>`__
+      * - `cpuidle: psci: Assign domain callbacks to all CPU idle states <https://lore.kernel.org/all/20260831-topic-lpm-psci-domain-callbacks-v1-1-4a47d95c9c79@baylibre.com/>`__
         - RTC + I/O + DDR, standby
+        - `Linux <https://github.com/torvalds/linux>`__
+      * - `Input: gpio-keys - support wakeup pinctrl state <https://lore.kernel.org/all/20261117-upstream-gpio-wakeup-v5-0-0e10aa2f7c1e@ti.com/>`__
+        - Main GPIO wakeup
+        - `Linux <https://github.com/torvalds/linux>`__
+      * - `arm64: dts: ti: k3-am62l3-evm: add wakeup-source for GPIO button <https://lore.kernel.org/all/20260912-upstream-gpio-wakeup-dts-v1-1-2057d76c63aa@ti.com/>`__
+        - Main GPIO wakeup
         - `Linux <https://github.com/torvalds/linux>`__
 
    This is not the complete list of patches needed to enable RTC + I/O + DDR
