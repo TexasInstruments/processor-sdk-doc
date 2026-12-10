@@ -14,7 +14,7 @@ Yocto build environment. Configure your build with the following command:
 Replace ``<config>`` with one of the following configuration files.
 
 The `oe-layersetup git repository <https://git.ti.com/cgit/arago-project/oe-layersetup/>`__
-has the following configuration files in the :file:`configs/processor-sdk` directory.
+has the following configuration file in the :file:`configs/processor-sdk-analytics` directory.
 
 .. list-table:: Yocto Layer Configuration
    :widths: 50 50 30
@@ -23,6 +23,6 @@ has the following configuration files in the :file:`configs/processor-sdk` direc
    * - Config File
      - Description
      - Supported machines/platforms
-   * - :file:`processor-sdk-master-nonui-12.02.00.07.04-config.txt`
+   * - :file:`processor-sdk-analytics-horizon-12.02.00.07.05-config.txt`
      - Used for building Yocto based filesystem
      - |__SDK_BUILD_MACHINE__|

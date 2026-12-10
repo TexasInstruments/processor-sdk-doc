@@ -173,32 +173,19 @@ Errata Resolved
 ---------------
 .. csv-table::
    :header: "Record ID", "Title"
-   :widths: 15, 70
+   :widths: 30, 50
 
    "`EXT_EP-13303 <https://sir.ext.ti.com/jira/browse/EXT_EP-13303>`_","Kernel: MMCSD HS200 Write Failures"
-
-Errata Open
------------
-.. csv-table::
-   :header: "Record ID", "Title"
-   :widths: 15, 70
-
    "`EXT_EP-13304 <https://sir.ext.ti.com/jira/browse/EXT_EP-13304>`_","U-Boot: MMCSD HS200 Write Failures"
 
 Issues Resolved
 ---------------
 .. csv-table::
    :header: "Record ID", "Title"
-   :widths: 15, 70
+   :widths: 30, 50
 
    "`EXT_EP-13321 <https://sir.ext.ti.com/jira/browse/EXT_EP-13321>`_","gstreamer 1.26.9: v4l2src format negotiation fails with capsfilter constraints"
    "`EXT_EP-13318 <https://sir.ext.ti.com/jira/browse/EXT_EP-13318>`_","AM62D: audio driver suspend and resume is failing"
    "`EXT_EP-13314 <https://sir.ext.ti.com/jira/browse/EXT_EP-13314>`_","AM62Lx Linux SDK documentation on CPSW XDP points to PRU-ICSSG XDP"
-
-Issues Open
------------
-.. csv-table::
-   :header: "Record ID", "Title"
-   :widths: 15, 70
-
    "`EXT_SITMPUSW-328 <https://sir.ext.ti.com/jira/browse/EXT_SITMPUSW-328>`_","Jailhouse references to be removed from AM62D Linux SDK documentation"
+
