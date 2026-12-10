@@ -514,6 +514,34 @@ Linux OSPI Flash Driver
    "50","141.90 (min 138.89, max 147.06)"
 
 ***********
+PCIe Driver
+***********
+
+.. rubric:: PCIe-NVMe-SSD
+   :name: am64xx-evm-pcie-nvme-ssd
+
+To run the performance test, connect an NVMe SSD to the PCIe slot of the EVM,
+and run the following commands:
+
+.. code-block:: console
+
+   cd /opt/ltp
+   ./runltp -P am64xx-hsevm -f ddt/pci_gen3ssd_perf -s "PCI_L_PERF_NVMESSD_EXT4_FIO_10G "
+
+.. csv-table:: PCIE SSD EXT4 FIO 10G
+    :header: "Buffer size (bytes)","Write EXT4 Throughput (Mbytes/sec)","Write EXT4 CPU Load (%)","Read EXT4 Throughput (Mbytes/sec)","Read EXT4 CPU Load (%)"
+
+    "1m","401 (min 396, max 405)","26.70","425 (min 421, max 430)","18.86"
+    "4m","401 (min 386, max 411)","22.90","426 (min 411, max 436)","16.31"
+    "4k","75 (min 72, max 77)","50.87","103 (min 102, max 104)","50.60"
+    "256k","401 (min 394, max 404)","25.21","424 (min 418, max 427)","17.66"
+
+- File size used: 10G
+- FIO command options: --ioengine='libaio' --iodepth=4 --numjobs=1 --direct=1 --group_reporting --runtime=60 --time_based --eta=never
+- Platform: Speed 5GT/s, Width x1
+- SSD used: Intel SSDPED1D280GA
+
+***********
 EMMC Driver
 ***********
 
