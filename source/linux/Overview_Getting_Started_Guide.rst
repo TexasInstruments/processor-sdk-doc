@@ -10,7 +10,6 @@ Getting Started Guide
    Overview/Processor_SDK_Linux_Getting_Started_Guide
    Overview/Download_and_Install_the_SDK
    Overview_Directory_Structure_Overview
-   Overview/Program_EVM
    Overview/Run_Setup_Scripts
    Overview/Processor_SDK_Linux_create_SD_card
    Overview/Top_Level_Makefile
