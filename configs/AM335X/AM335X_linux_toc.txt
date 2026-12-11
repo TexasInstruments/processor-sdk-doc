@@ -12,7 +12,6 @@ linux/Overview/Download_and_Install_the_SDK
 linux/Overview/Run_Setup_Scripts
 linux/Overview/Top_Level_Makefile
 linux/Overview/GCC_ToolChain
-linux/Overview/Program_EVM
 devices/AM335X/linux/index
 devices/AM335X/linux/Release_Specific
 devices/AM335X/linux/Release_Specific_Release_Notes
