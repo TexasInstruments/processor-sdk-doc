@@ -1,44 +1,44 @@
 # Simple Framebuffer Device Tree Overlays - Technical Design Document
 
-## Document Information
+## Document information
 
 **Author**: Rahul Sharma <r-sharma3@ti.com>  
 **Date**: November 2026  
 **Platforms**: AM62L3-EVM, AM62P5-SK  
 **Component**: Linux Kernel Device Tree, TIDSS Display Driver  
 
-## Executive Summary
+## Executive summary
 
 This document describes the design, implementation, and rationale for simple-framebuffer (simplefb) device tree overlays that enable flicker-free splash screen handoff from U-Boot to Linux kernel on AM62L3 and AM62P5 platforms. The implementation addresses critical issues in multi-DSS systems and provides a flexible, display-specific configuration mechanism.
 
 ## Background
 
-### Problem Statement
+### Problem statement
 
-Prior to this implementation, splash screen handoff on AM62L3 and AM62P5 platforms had several issues:
+Before this implementation, splash screen handoff on AM62L3 and AM62P5 platforms had several issues:
 
-1. **Hardcoded Framebuffer Configuration**: The base device tree contained a single framebuffer configuration that couldn't accommodate different display types (DSI, HDMI, OLDI) with their specific power domain and clock requirements.
+1. **Hard-coded framebuffer configuration**: The base device tree contained a single framebuffer configuration that could not accommodate different display types (DSI, HDMI, OLDI) with their specific power domain and clock requirements.
 
-2. **Multi-DSS Detection Issues**: On AM62P5 with two DSS instances (DSS0 and DSS1), the TIDSS driver would incorrectly detect simplefb for all DSS instances, causing:
+2. **Multi-DSS detection issues**: On AM62P5 with two DSS instances (DSS0 and DSS1), the TIDSS driver would incorrectly detect simplefb for all DSS instances, causing:
    - DSS0 (idle) to find and remove the framebuffer
-   - DSS1 (active with bootloader display) to reset the display
+   - DSS1 (active with boot loader display) to reset the display
    - Screen corruption during Linux boot
 
-3. **Incorrect Clock Configuration**: Initial implementations used incorrect video port clocks, not matching the actual hardware connections.
+3. **Wrong clock configuration**: Initial implementations used wrong video port clocks, not matching the actual hardware connections.
 
-4. **Probe Order Issues**: The TIDSS driver's probe sequence called `check_for_simplefb_device()` after `dispc_init()`, causing display hardware reset before simplefb detection.
+4. **Probe order issues**: The TIDSS driver's probe sequence called `check_for_simplefb_device()` after `dispc_init()`, causing display hardware reset before simplefb detection.
 
-### Design Goals
+### Design goals
 
-1. **Flexible Configuration**: Support multiple display types (DSI, HDMI, OLDI) with display-specific overlays
-2. **Multi-DSS Support**: Correctly handle SoCs with multiple DSS instances
-3. **Flicker-Free Handoff**: Maintain continuous display from U-Boot through Linux kernel initialization
-4. **Power Efficiency**: Properly manage power domains for each display type
+1. **Flexible configuration**: Support many display types (DSI, HDMI, OLDI) with display-specific overlays
+2. **Multi-DSS support**: Correctly handle SoCs with many DSS instances
+3. **Flicker-free handoff**: Keep continuous display from U-Boot through Linux kernel initialization
+4. **Power efficiency**: Properly manage power domains for each display type
 5. **Maintainability**: Clear separation between base DTS and display-specific configuration
 
 ## Architecture
 
-### System Overview
+### System overview
 
 ```
 U-Boot                          Linux Kernel
@@ -67,9 +67,9 @@ U-Boot                          Linux Kernel
                                      | (Weston/X11)
 ```
 
-### Component Architecture
+### Component architecture
 
-#### 1. Device Tree Overlays
+#### 1. Device tree overlays
 
 Device tree overlays are runtime-loaded fragments that extend the base device tree. For simplefb, overlays inject a `framebuffer@0` node into the `/chosen` node with display-specific configuration.
 
@@ -81,7 +81,7 @@ Device tree overlays are runtime-loaded fragments that extend the base device tr
 - `status = "disabled"`: U-Boot enables this after initializing the display
 - `bootph-all`: Ensures the node is available in all boot phases
 
-#### 2. Power Domain Management
+#### 2. Power domain management
 
 Power domains are critical for maintaining display continuity. When the kernel boots, it performs power domain cleanup, disabling unused domains. The simplefb node's `power-domains` property prevents premature power-down of display-related domains.
 
@@ -93,7 +93,7 @@ Power domains are critical for maintaining display continuity. When the kernel b
 | HDMI | DSS/DSS0 | None | HDMI bridge (SII9022) is externally powered |
 | OLDI | DSS0 | OLDI0, OLDI1 | OLDI transmitters have dedicated power domains |
 
-#### 3. Clock Configuration
+#### 3. Clock configuration
 
 Clocks must match the actual hardware connections. The DSS has multiple video ports (VP), each with its own clock.
 
@@ -199,7 +199,7 @@ OLDI Transmitters:            DSI Controller:
 
 ##### Phase 1: Base DTS Cleanup
 
-Removed hardcoded framebuffer from `k3-am62p5-sk.dts`:
+Removed hard-coded framebuffer from `k3-am62p5-sk.dts`:
 
 ```diff
  &{/chosen} {
@@ -318,7 +318,7 @@ Removed incorrect VP1 clock from DSI overlay.
 
 **Problem**: Both DSS0 and DSS1 would detect simplefb, with wrong DSS removing framebuffer.
 
-**Solution**: Check simplefb `display` property to determine which DSS instance bootloader configured.
+**Solution**: Check simplefb `display` property to determine which DSS instance boot loader configured.
 
 **Implementation** (simplified):
 ```c
@@ -377,7 +377,7 @@ static int tidss_probe(struct platform_device *pdev)
 **Problem**: Aggressive `WARN_ON()` in `dispc_splash_fini()` triggered false warnings when `boot_enabled_vp_mask` was 0.
 
 **Valid Scenarios for boot_enabled_vp_mask = 0**:
-1. No bootloader splash screen (DSS was idle)
+1. No boot loader splash screen (DSS was idle)
 2. Multi-DSS systems where this DSS instance doesn't have the splash
 
 **Solution**: Replace `WARN_ON()` with `dev_warn()` for informational logging.
@@ -484,7 +484,7 @@ Considerations for upstreaming:
 1. **Incorrect Clock References**: Always verify port@N to VPN mapping
 2. **Missing Power Domains**: Display corruption occurs if domains are powered down prematurely
 3. **Wrong DSS Instance**: Multi-DSS systems require careful overlay selection
-4. **Module vs Built-in**: Display drivers must be built-in for splash handoff
+4. **Module versus built-in**: Display drivers must be built-in for splash handoff
 
 ## References
 

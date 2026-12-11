@@ -4,27 +4,27 @@
 
 Simple-framebuffer device tree overlays for AM62P5-SK enable splash screen preservation from U-Boot to Linux kernel. AM62P5 has two DSS instances requiring display-specific overlays.
 
-## Available Overlays
+## Available overlays
 
-### DSI Overlay
+### DSI overlay
    - File: `k3-am62p5-sk-dsi-simplefb.dtso`
    - Power domains: DSS1 (232), DSI0 (231), DPHY_TX0 (238)
    - Clocks: DSS1 fck (232:8), VP2 (232:4)
    - DSS Instance: DSS1
 
-### HDMI Overlay
+### HDMI overlay
    - File: `k3-am62p5-sk-hdmi-simplefb.dtso`
    - Power domains: DSS0 (186)
    - Clocks: DSS0 fck (186:6), VP2 (186:2)
    - DSS Instance: DSS0
 
-### OLDI Overlay
+### OLDI overlay
    - File: `k3-am62p5-sk-oldi-simplefb.dtso`
    - Power domains: DSS0 (186), OLDI0 (243), OLDI1 (244)
    - Clocks: DSS0 fck (186:6), VP1
    - DSS Instance: DSS0
 
-## Quick Selection Guide
+## Quick selection guide
 
 | Display Type | Overlay File | DSS Instance | Usage |
 |--------------|--------------|--------------|-------|
@@ -32,7 +32,7 @@ Simple-framebuffer device tree overlays for AM62P5-SK enable splash screen prese
 | HDMI | `k3-am62p5-sk-hdmi-simplefb.dtbo` | DSS0 | `name_overlays=ti/k3-am62p5-sk-hdmi-simplefb.dtbo` |
 | OLDI | `k3-am62p5-sk-oldi-simplefb.dtbo` | DSS0 | `name_overlays=ti/k3-am62p5-sk-oldi-simplefb.dtbo` |
 
-## Multi-DSS Architecture
+## Multi-DSS architecture
 
 AM62P5 has two Display Subsystem instances:
 
@@ -41,14 +41,14 @@ AM62P5 has two Display Subsystem instances:
 
 **Critical**: Use the correct overlay for your display type.
 
-## Video Port Mapping
+## Video port mapping
 
 | Device Tree Port | Video Port | Typical Usage |
 |------------------|------------|---------------|
 | `port@0` | VP1 | OLDI displays |
 | `port@1` | VP2 | DSI, HDMI (DPI) |
 
-## Usage Pattern
+## Usage pattern
 
 ```bash
 # Build device tree overlays
@@ -62,7 +62,7 @@ sudo cp arch/arm64/boot/dts/ti/k3-am62p5-sk-dsi-simplefb.dtbo <path-to-sd-root>/
 echo "name_overlays=ti/k3-am62p5-sk-dsi-simplefb.dtbo" >> <path-to-sd-boot>/uEnv.txt
 ```
 
-## Power Domain Configuration
+## Power domain configuration
 
 | Display Type | Power Domains Required |
 |--------------|------------------------|

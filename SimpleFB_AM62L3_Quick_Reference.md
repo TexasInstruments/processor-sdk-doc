@@ -4,26 +4,26 @@
 
 Simple-framebuffer device tree overlays for AM62L3-EVM enable splash screen preservation from U-Boot to Linux kernel.
 
-## Available Overlays
+## Available overlays
 
-### DSI Overlay
+### DSI overlay
    - File: `k3-am62l3-evm-dsi-simplefb.dtso`
    - Power domains: DSS (39), DSI0 (38), DPHY_TX0 (86)
    - Clocks: DSS fck (162), VP1 (161)
 
-### HDMI Overlay
+### HDMI overlay
    - File: `k3-am62l3-evm-hdmi-simplefb.dtso`
    - Power domains: DSS (39) only
    - Clocks: DSS fck (162), VP1 (161)
 
-## Quick Selection Guide
+## Quick selection guide
 
 | Display Type | Overlay File | Usage |
 |--------------|--------------|-------|
 | DSI | `k3-am62l3-evm-dsi-simplefb.dtbo` | `name_overlays=ti/k3-am62l3-evm-dsi-simplefb.dtbo` |
 | HDMI | `k3-am62l3-evm-hdmi-simplefb.dtbo` | `name_overlays=ti/k3-am62l3-evm-hdmi-simplefb.dtbo` |
 
-## Usage Pattern
+## Usage pattern
 
 ```bash
 # Build device tree overlays
@@ -37,7 +37,7 @@ sudo cp arch/arm64/boot/dts/ti/k3-am62l3-evm-dsi-simplefb.dtbo <path-to-sd-root>
 echo "name_overlays=ti/k3-am62l3-evm-dsi-simplefb.dtbo" >> <path-to-sd-boot>/uEnv.txt
 ```
 
-## Power Domain Configuration
+## Power domain configuration
 
 | Display Type | Power Domains Required |
 |--------------|------------------------|

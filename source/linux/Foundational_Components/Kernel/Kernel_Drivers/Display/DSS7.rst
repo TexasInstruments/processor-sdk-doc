@@ -1069,13 +1069,13 @@ To use simplefb overlays:
 
     .. code-block:: console
 
-       $ sudo cp arch/arm64/boot/dts/ti/k3-am62l3-evm-<display>-simplefb.dtbo <path-to-sd-root>/boot/dtb/ti/
+       $ sudo cp arch/arm64/boot/dts/ti/k3-am62l3-evm-<display_type>-simplefb.dtbo <path_to_sd_root>/boot/dtb/ti/
 
 .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
     .. code-block:: console
 
-       $ sudo cp arch/arm64/boot/dts/ti/k3-am62p5-sk-<display>-simplefb.dtbo <path-to-sd-root>/boot/dtb/ti/
+       $ sudo cp arch/arm64/boot/dts/ti/k3-am62p5-sk-<display_type>-simplefb.dtbo <path_to_sd_root>/boot/dtb/ti/
 
 3. Enable in ``uEnv.txt`` on boot partition:
 
@@ -1083,13 +1083,55 @@ To use simplefb overlays:
 
     .. code-block:: text
 
-       name_overlays=ti/k3-am62l3-evm-<display>-simplefb.dtbo
+       name_overlays=ti/k3-am62l3-evm-<display_type>-simplefb.dtbo
 
 .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
-    .. code-block:: text
+    .. note::
 
-       name_overlays=ti/k3-am62p5-sk-<display>-simplefb.dtbo
+       On AM62P5, the OLDI simplefb overlay (``k3-am62p5-sk-oldi-simplefb.dtbo``) is already enabled by default in U-Boot's ``.env`` file and does not need to be added to ``uEnv.txt``.
+
+       **For OLDI displays:** You need to apply the Linux display node overlay (e.g., ``k3-am62p5-sk-microtips-mf101hie-panel.dtbo``) in ``uEnv.txt``. Use one of the following approaches:
+
+       **Option 1: Override (replace)** - Replace the default simplefb overlay with your Linux overlay:
+
+       .. code-block:: text
+
+          name_overlays=ti/k3-am62p5-sk-microtips-mf101hie-panel.dtbo
+
+       **Option 2: Append (Recommended)** - Keep the default simplefb overlay and add your Linux overlay:
+
+       .. code-block:: text
+
+          uenvcmd=setenv name_overlays "${name_overlays} ti/k3-am62p5-sk-microtips-mf101hie-panel.dtbo"
+
+       The append method preserves the simplefb functionality for seamless boot splash.
+
+       **For DSI or HDMI displays:** Use the override approach to replace the default OLDI simplefb overlay with the appropriate display-specific simplefb overlay:
+
+       .. code-block:: text
+
+          # For DSI (boot splash on DSI)
+          name_overlays=ti/k3-am62p5-sk-dsi-simplefb.dtbo ti/k3-am62p5-sk-dsi-rpi-7inch-panel.dtbo
+
+          # For HDMI (boot splash on HDMI, HDMI node already enabled in base DTB)
+          name_overlays=ti/k3-am62p5-sk-hdmi-simplefb.dtbo
+
+       **For triple display (OLDI + DSI + HDMI):** You can use either approach. The append method is recommended to keep the boot splash on OLDI:
+
+       **Override approach** - Specify OLDI simplefb and add OLDI panel + DSI display overlays (HDMI is already in base DTB):
+
+       .. code-block:: text
+
+          name_overlays=ti/k3-am62p5-sk-oldi-simplefb.dtbo ti/k3-am62p5-sk-microtips-mf101hie-panel.dtbo ti/k3-am62p5-sk-dsi-rpi-7inch-panel.dtbo
+
+       **Append approach (Recommended)** - Keep default OLDI simplefb and add OLDI panel + DSI display overlays:
+
+       .. code-block:: text
+
+          uenvcmd=setenv name_overlays "${name_overlays} ti/k3-am62p5-sk-microtips-mf101hie-panel.dtbo ti/k3-am62p5-sk-dsi-rpi-7inch-panel.dtbo"
+
+       With either approach, the boot splash will be displayed on OLDI. HDMI is enabled by default in the base DTB.
 
 For more details on enabling device tree overlays, see :ref:`howto_dt_overlays`.
 

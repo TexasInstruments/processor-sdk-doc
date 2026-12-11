@@ -4,7 +4,7 @@
 
 This document provides a quick reference for the simplefb device tree overlays that enable splash screen preservation from U-Boot to Linux kernel on AM62L3-EVM and AM62P5-SK platforms.
 
-## Quick Selection Guide
+## Quick selection guide
 
 ### AM62L3-EVM
 
@@ -21,16 +21,16 @@ This document provides a quick reference for the simplefb device tree overlays t
 | HDMI | `k3-am62p5-sk-hdmi-simplefb.dtbo` | DSS0 | `name_overlays=ti/k3-am62p5-sk-hdmi-simplefb.dtbo` |
 | OLDI | `k3-am62p5-sk-oldi-simplefb.dtbo` | DSS0 | `name_overlays=ti/k3-am62p5-sk-oldi-simplefb.dtbo` |
 
-## Video Port Mapping
+## Video port mapping
 
 | Device Tree Port | Video Port | Typical Usage | Clock Reference |
 |------------------|------------|---------------|-----------------|
 | `port@0` | VP1 | OLDI displays | vp1 clock |
 | `port@1` | VP2 | DSI, HDMI (DPI) | vp2 clock |
 
-## Common Usage Pattern
+## Common usage pattern
 
-### Building and Installing Overlays
+### Building and installing overlays
 
 ```bash
 # 1. Build device tree overlays
@@ -38,10 +38,10 @@ cd $KERNEL_DIR
 make CROSS_COMPILE=aarch64-none-linux-gnu- ARCH=arm64 dtbs
 
 # 2. Copy to boot directory on root partition
-sudo cp arch/arm64/boot/dts/ti/k3-<platform>-<display>-simplefb.dtbo <path-to-sd-root>/boot/dtb/ti/
+sudo cp arch/arm64/boot/dts/ti/k3-<platform>-<display_type>-simplefb.dtbo <path_to_sd_root>/boot/dtb/ti/
 
 # 3. Enable in uEnv.txt (on boot partition)
-echo "name_overlays=ti/k3-<platform>-<display>-simplefb.dtbo" >> <path-to-sd-boot>/uEnv.txt
+echo "name_overlays=ti/k3-<platform>-<display_type>-simplefb.dtbo" >> <path_to_sd_boot>/uEnv.txt
 ```
 
 ### Example: Enable DSI on AM62P5-SK
@@ -57,7 +57,7 @@ sudo cp arch/arm64/boot/dts/ti/k3-am62p5-sk-dsi-simplefb.dtbo /media/$USER/rootf
 echo "name_overlays=ti/k3-am62p5-sk-dsi-simplefb.dtbo" >> /media/$USER/BOOT/uEnv.txt
 ```
 
-## Power Domain Configuration
+## Power domain configuration
 
 ### AM62L3-EVM
 
@@ -74,7 +74,7 @@ echo "name_overlays=ti/k3-am62p5-sk-dsi-simplefb.dtbo" >> /media/$USER/BOOT/uEnv
 | HDMI | DSS0 (186) only |
 | OLDI | DSS0 (186), OLDI0 (243), OLDI1 (244) |
 
-## Multi-DSS Architecture (AM62P5)
+## Multi-DSS architecture (AM62P5)
 
 AM62P5 has two Display Subsystem instances:
 
