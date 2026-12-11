@@ -115,3 +115,13 @@ Known Issues
      - Android: In middle of video playback relaunching another video results in crash
      - N/A
      - N/A
+
+   * - **N/A**
+     - Android Car: the screen can stay on "Android is starting" after boot. To recover, run:
+
+       ``adb shell am start -W --user 10 -a android.intent.action.MAIN -c android.intent.category.HOME -f 0x10008000``
+     - Potential fix: Android Open Source Project (AOSP) ``android-17.0.0_r2`` change
+       `Finish user switch immediately if user's top running activity is idle
+       <https://android.googlesource.com/platform/frameworks/base/+/a5758e315f54191ba7923bd83abb6b04532bfaa2>`__
+       in ``frameworks/base``
+     - Android framework
