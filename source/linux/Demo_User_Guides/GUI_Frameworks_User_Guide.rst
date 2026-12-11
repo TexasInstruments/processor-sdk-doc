@@ -73,7 +73,9 @@ After booting the board with the new image, the following :file:`flutter-samples
    systemctl stop ti-apps-launcher
    # Run the demo as weston user
    su weston
-   WAYLAND_DISPLAY=/run/user/1000/wayland-1 LD_LIBRARY_PATH=/usr/share/flutter/flutter-samples-material-3-demo/3.38.3/release/lib flutter-client --bundle=/usr/share/flutter/flutter-samples-material-3-demo/3.38.3/release
+   # The bundle path contains the Flutter version
+   BUNDLE=$(echo /usr/share/flutter/flutter-samples-material-3-demo/*/release)
+   WAYLAND_DISPLAY=/run/user/1000/wayland-1 LD_LIBRARY_PATH=$BUNDLE/lib flutter-client --bundle=$BUNDLE
 
 .. image:: /images/flutter-samples-material-3-demo.png
    :width: 50%
