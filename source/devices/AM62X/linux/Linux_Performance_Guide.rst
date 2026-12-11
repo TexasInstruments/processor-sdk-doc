@@ -979,3 +979,68 @@ IPSec Software Performance
    "aes192","355.12 (min 6.20, max 450.30)","31.17 (min 0.00, max 40.00)","35.24 (min 23.64, max 70.44)","0.00","0.00","73.16"
    "aes256","408.16 (min 404.70, max 410.50)","36.00","31.31 (min 29.24, max 39.12)","426.63 (min 403.40, max 451.20)","37.63 (min 35.00, max 40.00)","48.86 (min 29.29, max 96.99)"
 
+*********************
+Low Power Performance
+*********************
+
+Power Performance
+=================
+
+.. csv-table:: DeepSleep Power Performance
+   :header: "Rail name","Rail voltage(V)","Power (mW)"
+
+   "vdd_core","0.85","9.01"
+   "vddr_core","0.85","n/a"
+   "soc_dvdd_3v3","3.30","5.86"
+   "soc_dvdd_1v8","1.80","4.37"
+   "vdda_1v8","1.80","1.80"
+   "vdd_ddr4","1.10","8.07"
+   "Total"," ","29.11"
+
+.. csv-table:: MCU Only Power Performance
+   :header: "Rail name","Rail voltage(V)","Power (mW)"
+
+   "vdd_core","0.85","90.67"
+   "vddr_core","0.85","n/a"
+   "soc_dvdd_3v3","3.30","13.65"
+   "soc_dvdd_1v8","1.80","4.95"
+   "vdda_1v8","1.80","10.81"
+   "vdd_ddr4","1.10","8.58"
+   "Total"," ","128.66"
+
+Partial I/O Data
+- All voltage rails were measured to be near 0V
+
+.. note::
+
+   The measurements shown are from an SK-AM62B-P1. Results may vary based off of the board variant being used.
+   For the most accurate power measurements, use the latest TIVA firmware.
+
+Further optimizations are possible for these low power modes. Please refer to the AM62x Power Consumption App Note (https://www.ti.com/lit/pdf/spradg1)
+
+Resume Latency Performance
+==========================
+
+.. csv-table:: LPM Resume Latency Performance
+   :header: "Low Power Mode","Total Resume Latency (ms)"
+
+   "DeepSleep", "124"
+   "MCU Only", "76"
+
+The performance numbers are measured without the Linux printk logs. To remove the
+Linux printk logs, run the following commands in the terminal:
+
+.. code:: console
+
+   # Detach kernel serial console
+   consoles=$(find /sys/bus/platform/devices/*.serial/ -name console)
+   for console in ${consoles}; do
+        echo -n N > ${console}
+   done
+
+.. note::
+
+   The measurements shown are from an SK-AM62B-P1 using the default SDK with no
+   extra optimizations.
+
+Further optimizations are possible for these low power modes. Please refer to the AM62x Power Consumption App Note (https://www.ti.com/lit/pdf/spradg1)
