@@ -24,80 +24,45 @@ multiple Suspend-to-RAM modes.
 System diagram and components
 *****************************
 
-.. Image:: /images/AM62x_Deep_Sleep_Flow.png
+The following diagrams show the software sequence for suspending to and resuming
+from each low power mode (LPM). Each diagram starts when userspace requests suspend and ends
+when the system has fully resumed.
 
+Each diagram has five columns, one for each software component involved:
 
-Above diagram has software sequence for how DeepSleep (ie. Suspend to RAM) works on
-SK-AM62 ( Read more on the Starter Kit `here <https://www.ti.com/tool/SK-AM62>`__ ).
+* **User**: Linux userspace.
+* **Linux**: the Linux kernel, running on the A53 cores.
+* **TF-A**: Arm Trusted Firmware (TF-A), running on the A53 cores.
+* **TIFS Core**: Texas Instruments Foundational Security (TIFS), the secure
+  firmware, running on its own dedicated core.
+* **DM**: the Device Manager, running on the WKUP R5F core. The DM firmware
+  controls resource and power management.
 
-DeepSleep Entry
-===============
+Partial I/O
+===========
 
-#. The user first instructs the system to suspend. This triggers a suspend
-   sequence from Linux side (which runs on the A53 cluster of the SoC).
+.. Image:: /images/am62_lpm_partial_io_sw_flow.png
 
-#. As part of the TI_SCI driver's suspend hook, I/O isolation is invoked which
-   isolates all the pads from their respective pinmuxed controllers. Refer to
-   :ref:`Wakeup sources Documentation<pm_wakeup_sources>` to understand more on this.
-
-#. Linux then suspends all the drivers in the order that they are probed.
-   After ensuring that there were no faults in suspending the drivers, Linux
-   then issues core system suspend which ultimately is a PSCI system
-   suspend call. Read more about PSCI `here <https://developer.arm.com/Architectures/Power%20State%20Coordination%20Interface>`__
-
-#. At this point only ATF is running on A53 cores and it does the job of
-   sending a TISCI Message to the TIFS Core telling it to enter DeepSleep
-   and then it puts A53 into standby.
-
-#. The TIFS Core then encrypts and writes the contents of it's own SRAM to DDR.
-
-#. Further it stops tick timer, disables interrupts that are not needed, and suspends local drivers.
-   After the above steps it sends TISCI To DM for Suspend Finish and enters WFI.
-
-#. The DM (Device Manager) is the final entity in this entire DeepSleep sequence. It does the following:
-
-   a. Saves own context to DDR
-   b. Disables Security IP LPSCs, such as LPSC_SAUL.
-   c. Disables non-critical "IP-less" LPSCs, such as LPSC_main_test.
-   d. Saves MAIN PADCONF MMRs
-   e. Saves GTC counter and Disable it.
-   f. Finally, Suspends OS.
-
-   The OS in this case is the Free RTOS based Device Manager firmware itself. After this step, it starts performing
-   the final few steps toward completion of Suspend to RAM.
-
-#. These steps include the following:
-
-   a. Place DDR into Self Refresh
-   b. Place USB into reset isolation
-   c. Disable all LPSCs in MAIN except Debug, Always ON
-   d. Disable all HSDIVs in MAIN_PLL.
-   e. Bypass all MAIN PLLs.
-   f. Configure selected wake sources, Enable MAIN IO Isolation.
-   g. Disable MCU Core LPSCs, PDs
-   h. Bypass MCU PLL
-
-#. Finally, DM R5 Enters WFI with all the other power domains turned OFF except WKUP Always ON.
-   DM in WFI will basically wait for the configured wakeup source to trigger
-   an interrupt that will act as the wakeup signal.
-
-DeepSleep Exit
+I/O Only + DDR
 ==============
 
-#. External async wakeup from wake source triggers the DM to resume.
-#. The DM brings MAIN Domain out of reset.
-#. Secure (TIFS) ROM begins to boot.
-#. A small piece of code called the FS Stub is required to restore the remaining context and resume the
-   TIFS firmware.
+.. ifconfig:: CONFIG_part_variant in ('AM62X')
 
-   The TIFS Stub is loaded into the ATCM (Tightly Coupled Memory A of the DM R5) during device boot.
-   The R5 SPL loads the TIFS Stub (which is a part of tispl.bin) onto DDR at address 0x9dc00000. The DM Firmware
-   pulls in this TIFS Stub from DDR RAM to it's ATCM where it then resides as long as the
-   device is not shutdown.
-#. Then, the rest of the resume sequence is a mirror image of the deep sleep entry sequence.
-#. As the A53 core resumes, and subsequently the linux TI_SCI driver's resume hook is called,
-   I/O isolation is disabled. This allows the pads to be re-connected to their respective controllers
-   and allow the device to function normally post resume.
+   This mode is not applicable for AM62X.
+
+.. ifconfig:: CONFIG_part_variant in ('AM62AX' , 'AM62PX', 'AM62DX')
+
+   .. Image:: /images/am62_lpm_io_ddr_sw_flow.png
+
+DeepSleep
+=========
+
+.. Image:: /images/am62_lpm_deepsleep_sw_flow.png
+
+MCU Only
+========
+
+.. Image:: /images/am62_lpm_mcu_only_sw_flow.png
 
 .. _pm_constraints_fwk:
 
@@ -180,14 +145,14 @@ Resume Latency Constraint
 This constraint is exposed to the user-level through the existing sysfs PM QoS interface for CPU Cores.
 Default constraint is "no constraint", but it can be changed as shown in the examples below:
 
-   a. To set 100 msec resume latency for the SoC, a constraint can be placed for
+a. To set 100 msec resume latency for the SoC, a constraint can be placed for
    CPU0 (or any other CPU core):
 
    .. code:: console
 
       root@evm:~# echo 100000 > /sys/devices/system/cpu/cpu0/power/pm_qos_resume_latency_us
 
-   b. To clear the constraint, 0 has to be written to the same parameter:
+b. To clear the constraint, 0 has to be written to the same parameter:
 
    .. code:: console
 
