@@ -115,3 +115,12 @@ Known Issues
      - Android: In middle of video playback relaunching another video results in crash
      - N/A
      - N/A
+
+   * - N/A
+     - Android Car: a race condition in the boot user switch can leave the screen on
+       "Android is starting" after boot. To recover, run
+       ``adb shell am start -W --user 10 -a android.intent.action.MAIN -c android.intent.category.HOME -f 0x10008000``
+     - Potential fix: Android Open Source Project (AOSP) ``android-17.0.0_r2`` change in
+       ``frameworks/base`` that finishes the boot user switch when the home activity is
+       already idle
+     - Android framework
