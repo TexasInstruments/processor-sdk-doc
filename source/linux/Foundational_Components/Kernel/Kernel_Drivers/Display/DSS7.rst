@@ -997,3 +997,178 @@ Abbreviations
 +-----------------+--------------------------------------------------------------+
 | V4L2            | Video for Linux 2 (Linux media/video capture API)            |
 +-----------------+--------------------------------------------------------------+
+
+.. _simplefb_dt_overlays:
+
+Simple Framebuffer Device Tree Overlays
+========================================
+
+Overview
+--------
+
+The simple-framebuffer (simplefb) device tree overlays enable seamless splash screen preservation from U-Boot to Linux kernel. These overlays allow Linux to take ownership of the framebuffer initialized by U-Boot without resetting the display hardware, providing a flicker-free boot experience.
+
+.. ifconfig:: CONFIG_part_variant in ('AM62PX')
+
+    The simplefb mechanism is particularly important on SoCs with multiple Display Subsystem (DSS) instances, where proper power domain and clock configuration is critical for maintaining display continuity during the boot process.
+
+Key Benefits:
+
+* **Flicker-free handoff**: Maintains the splash screen from U-Boot through Linux kernel initialization
+* **Power domain management**: Ensures correct power domains remain active during handoff
+
+.. ifconfig:: CONFIG_part_variant in ('AM62PX')
+
+    * **Multi-DSS support**: Properly handles SoCs with multiple DSS instances (AM62P5 with DSS0 and DSS1)
+
+* **Display-specific configuration**: Separate overlays for different display types (DSI, HDMI, OLDI)
+
+Supported Platforms
+-------------------
+
+.. ifconfig:: CONFIG_part_variant in ('AM62LX')
+
+    .. list-table::
+       :header-rows: 1
+       :widths: 30 30 40
+
+       * - Platform
+         - Display Types
+         - Available Overlays
+       * - AM62L3-EVM
+         - DSI, HDMI
+         - ``k3-am62l3-evm-dsi-simplefb.dtso``, ``k3-am62l3-evm-hdmi-simplefb.dtso``
+
+.. ifconfig:: CONFIG_part_variant in ('AM62PX')
+
+    .. list-table::
+       :header-rows: 1
+       :widths: 30 30 40
+
+       * - Platform
+         - Display Types
+         - Available Overlays
+       * - AM62P5-SK
+         - DSI, HDMI, OLDI
+         - ``k3-am62p5-sk-dsi-simplefb.dtso``, ``k3-am62p5-sk-hdmi-simplefb.dtso``, ``k3-am62p5-sk-oldi-simplefb.dtso``
+
+Usage
+-----
+
+To use simplefb overlays:
+
+1. Build device tree overlays:
+
+   .. code-block:: console
+
+      $ make CROSS_COMPILE=aarch64-none-linux-gnu- ARCH=arm64 dtbs
+
+2. Copy to boot directory on root partition:
+
+.. ifconfig:: CONFIG_part_variant in ('AM62LX')
+
+    .. code-block:: console
+
+       $ sudo cp arch/arm64/boot/dts/ti/k3-am62l3-evm-<display_type>-simplefb.dtbo <path_to_sd_root>/boot/dtb/ti/
+
+.. ifconfig:: CONFIG_part_variant in ('AM62PX')
+
+    .. code-block:: console
+
+       $ sudo cp arch/arm64/boot/dts/ti/k3-am62p5-sk-<display_type>-simplefb.dtbo <path_to_sd_root>/boot/dtb/ti/
+
+3. Enable in ``uEnv.txt`` on boot partition:
+
+.. ifconfig:: CONFIG_part_variant in ('AM62LX')
+
+    .. code-block:: text
+
+       name_overlays=ti/k3-am62l3-evm-<display_type>-simplefb.dtbo
+
+.. ifconfig:: CONFIG_part_variant in ('AM62PX')
+
+    .. note::
+
+       On AM62P5, the OLDI simplefb overlay (``k3-am62p5-sk-oldi-simplefb.dtbo``) is already enabled by default in U-Boot's ``.env`` file and does not need to be added to ``uEnv.txt``.
+
+       **For OLDI displays:** You need to apply the Linux display node overlay (e.g., ``k3-am62p5-sk-microtips-mf101hie-panel.dtbo``) in ``uEnv.txt``. Use one of the following approaches:
+
+       **Option 1: Override (replace)** - Replace the default simplefb overlay with your Linux overlay:
+
+       .. code-block:: text
+
+          name_overlays=ti/k3-am62p5-sk-microtips-mf101hie-panel.dtbo
+
+       **Option 2: Append (Recommended)** - Keep the default simplefb overlay and add your Linux overlay:
+
+       .. code-block:: text
+
+          uenvcmd=setenv name_overlays "${name_overlays} ti/k3-am62p5-sk-microtips-mf101hie-panel.dtbo"
+
+       The append method preserves the simplefb functionality for seamless boot splash.
+
+       **For DSI or HDMI displays:** Use the override approach to replace the default OLDI simplefb overlay with the appropriate display-specific simplefb overlay:
+
+       .. code-block:: text
+
+          # For DSI (boot splash on DSI)
+          name_overlays=ti/k3-am62p5-sk-dsi-simplefb.dtbo ti/k3-am62p5-sk-dsi-rpi-7inch-panel.dtbo
+
+          # For HDMI (boot splash on HDMI, HDMI node already enabled in base DTB)
+          name_overlays=ti/k3-am62p5-sk-hdmi-simplefb.dtbo
+
+       **For triple display (OLDI + DSI + HDMI):** You can use either approach. The append method is recommended to keep the boot splash on OLDI:
+
+       **Override approach** - Specify OLDI simplefb and add OLDI panel + DSI display overlays (HDMI is already in base DTB):
+
+       .. code-block:: text
+
+          name_overlays=ti/k3-am62p5-sk-oldi-simplefb.dtbo ti/k3-am62p5-sk-microtips-mf101hie-panel.dtbo ti/k3-am62p5-sk-dsi-rpi-7inch-panel.dtbo
+
+       **Append approach (Recommended)** - Keep default OLDI simplefb and add OLDI panel + DSI display overlays:
+
+       .. code-block:: text
+
+          uenvcmd=setenv name_overlays "${name_overlays} ti/k3-am62p5-sk-microtips-mf101hie-panel.dtbo ti/k3-am62p5-sk-dsi-rpi-7inch-panel.dtbo"
+
+       With either approach, the boot splash will be displayed on OLDI. HDMI is enabled by default in the base DTB.
+
+For more details on enabling device tree overlays, see :ref:`howto_dt_overlays`.
+
+Troubleshooting
+---------------
+
+Display Not Showing / Black Screen
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. **Verify overlay is loaded**: Check kernel log for simplefb detection:
+
+   .. code-block:: console
+
+      $ dmesg | grep -i simplefb
+
+2. **Check power domains**: Ensure the correct power domains are listed in the overlay for your display type
+
+3. **Verify display property**: Confirm the ``display`` property points to the correct DSS instance:
+
+.. ifconfig:: CONFIG_part_variant in ('AM62LX')
+
+   - For AM62L3: ``&dss``
+
+.. ifconfig:: CONFIG_part_variant in ('AM62PX')
+
+   - For AM62P5: ``&dss``, ``&dss0``, or ``&dss1``
+
+.. ifconfig:: CONFIG_part_variant in ('AM62PX')
+
+    **Multi-DSS Systems:**
+    On AM62P5 with multiple DSS instances, using the wrong overlay will cause issues. Ensure you use the correct overlay:
+
+    * DSI displays → Use DSI overlay (points to ``&dss1``)
+    * HDMI/OLDI displays → Use HDMI/OLDI overlay (points to ``&dss0``)
+
+See Also
+--------
+
+* :ref:`Uboot-splash-label` - U-Boot splash screen configuration
+* :ref:`howto_dt_overlays` - General device tree overlay usage
