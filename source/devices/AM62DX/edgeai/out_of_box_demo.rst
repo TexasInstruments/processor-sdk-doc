@@ -189,7 +189,7 @@ pipelines directly on the AM62D. This is useful for prototyping custom audio pro
 chains, debugging GCRN-based models with custom parameters, or testing YAMNet/VGGish
 classification on different audio sources.
 
-To use your own trained model, see :ref:`Integrating a New Model <am62dx_edgeai_integrating_new_model>`.
+To use your own trained model, see :ref:`Integrating a New Model into SDK Pipelines <am62dx_edgeai_integrating_new_model>`.
 
 The interface has three main areas:
 

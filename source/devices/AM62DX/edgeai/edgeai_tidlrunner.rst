@@ -1,35 +1,40 @@
 .. include:: <isonum.txt>
 
+.. _edgeai_tidlrunner:
 .. _edgeai_compile_evaluate:
 
-##########################
-Model Compile and Evaluate
-##########################
+#######################################################
+Evaluation and Benchmarking Toolkit - edgeai-tidlrunner
+#######################################################
 
-The :ref:`EdgeAI Model Zoo <edgeai_model_zoo>` runs *pre-compiled* artifacts
-on the |__PART_FAMILY_NAME__| target. This section covers the **x86 host
-workflow** that produces those artifacts: how to compile an audio model for
-the C7\ |trade| NPU, run host-emulation inference, and measure accuracy against a
-data set - using **edgeai-tidlrunner**. Everything runs on an Ubuntu x86 PC,
-except the optional `Run inference on the EVM`_ step.
+**edgeai-tidlrunner** is a command-line tool for working with models at scale on
+the |__PART_FAMILY_NAME__|. It uses TI TVM for compilation and inference, so it
+produces the same artifacts as the :ref:`TVM flow <edgeai_tvm_compile_infer>`. A
+single YAML config per model drives every stage, which makes it convenient for
+running many models, repeating experiments, and measuring accuracy over a data
+set. Everything runs on an Ubuntu x86 PC, except the optional
+`Run inference on the EVM`_ step.
+
+Use edgeai-tidlrunner when you want to:
+
+- **Evaluate accuracy over a data set** - top-1 / top-5 / macro-F1 for
+  classifiers, PESQ / STOI / SI-SDR for speech enhancement.
+- **Run compile, infer and evaluate from one config** per model, for many models.
+- **Analyze a compiled model** with the :ref:`Model Inspector
+  <edgeai_model_inspector>` report.
 
 This is the workflow for *any* audio model, not just the reference models. The
 reference models below are worked examples. To bring your own model you
-point the same ``tidlrunner-cli`` at your ONNX graph and a per-model YAML config,
-using a reference config as a starting template. TIDL determines which operators
-it accelerates; TVM generates C7\ |trade| DSP code for the rest - see the `Supported
-Operators
-<https://software-dl.ti.com/codegen/docs/tvm/tvm_tidl_users_guide/supported-operators.html>`__
-chapter of the TI TVM User's Guide for the authoritative list.
+point ``tidlrunner-cli`` at your ONNX graph and a per-model YAML config, using a
+reference config as a starting template. TIDL determines which operators it
+accelerates; TVM generates C7\ |trade| DSP code for the rest - see the
+|__TVM_OPERATORS__| chapter of the TI TVM Developer Guide for the authoritative list.
 
 *****************
-edgeai-tidlrunner
+Commands
 *****************
 
-edgeai-tidlrunner is a bring-your-own-model (BYOM) command-line wrapper over the
-`TI TVM + TIDL <https://software-dl.ti.com/codegen/docs/tvm/tvm_tidl_users_guide/index.html>`__
-compilation stack. A single YAML config per model drives every stage, and one
-CLI - ``tidlrunner-cli`` - exposes the stages this section uses:
+One CLI - ``tidlrunner-cli`` - exposes these stages:
 
 .. list-table::
    :header-rows: 1
@@ -83,7 +88,7 @@ The flow uses these toolchain versions:
      - Version
      - Location
    * - TVM wheel (x86, cp310)
-     - ``ti_tvm_am62x-3.0.0``
+     - |__TVM_WHEEL_FILENAME__|
      - ``tidlrunner-am62d`` Python environment
    * - TIDL tools (x86)
      - Bundled in the TVM wheel, CPU and GPU builds
@@ -460,11 +465,12 @@ post-processing (iSTFT) are not included. Results vary with system conditions.
 Next steps
 **********
 
-To see how a compiled model behaves, read :ref:`Model Inspector
-<edgeai_model_inspector>`. The report shows what runs on the C7\ |trade| Neural
-Processing Unit (NPU) and what falls back to the Arm core. It also shows how much
-accuracy quantization costs, and where the time and memory go.
+Read :ref:`Model Inspector <edgeai_model_inspector>` to see what runs on the
+C7\ |trade| NPU versus the Arm core, how much accuracy quantization costs, and
+where the time and memory go. To deploy a compiled model, see
+:ref:`Integrating a New Model into SDK Pipelines <am62dx_edgeai_integrating_new_model>`.
 
-The page explains the interactive HTML report that ``compile``, ``infer`` and
-``evaluate`` generate. It also explains how to produce the full analysis with
-``tidlrunner-cli inspect``.
+.. toctree::
+   :hidden:
+
+   model_inspector

@@ -1,8 +1,8 @@
 .. _am62dx_edgeai_integrating_new_model:
 
-#######################
-Integrating a New Model
-#######################
+##########################################
+Integrating a New Model into SDK Pipelines
+##########################################
 
 This page covers what is needed to integrate a new deep learning model into the AM62DX
 Edge AI system. Compiling the model and updating the DSP firmware are required for all
@@ -18,99 +18,22 @@ Overview
 - **Linux Application** — use the ``rpmsg_inference_example`` application
 - **GStreamer** — use ``tidspkernel`` and ``titvm`` GStreamer elements
 
+.. _am62dx_edgeai_compile_model:
+
 *****************
 Compile the Model
 *****************
 
-TI TVM compiles a trained model into deployable artifacts optimized for the AM62DX
-C7x™ DSP. Compilation takes place on a host PC and goes through three stages:
+To compile an ONNX model for the AM62DX C7x NPU, use one of two paths:
 
-.. code-block:: text
+- **TVM** (Python API or ``tvmc`` CLI, no extra dependencies) - see
+  :ref:`TVM based Compiler and Runtime Framework <edgeai_tvm_compile_infer>`.
+- **edgeai-tidlrunner** (YAML-driven CLI with evaluate and inspect stages) - see
+  :ref:`edgeai-tidlrunner <edgeai_tidlrunner>`.
 
-    ONNX model
-        → Import into TVM
-        → Partition
-              TIDL-supported layers  →  TIDL artifacts (C7x™ NPU)
-              Unsupported layers     →  C7x™ generated code
-        → deploy_lib.so + deploy_graph.json + deploy_param.params
-
-**Supported input format:** TI TVM accepts models in **ONNX** format. If your model
-is in a different framework (PyTorch, TensorFlow, etc.), export it to ONNX first.
-
-Workflow Overview
-=================
-
-#. **Verify the model on host** — Run inference with ``onnxruntime`` before compiling
-   to confirm the model is well-formed and establish a reference output for later
-   validation.
-
-#. **Prepare calibration data** — TIDL runs inference with quantized fixed-point
-   values. Provide a small representative set of real input frames (typically 2–10)
-   as a ``.npz`` file. Calibration data must match the distribution of your real
-   inference inputs — poor calibration data leads to accuracy loss.
-
-#. **Compile** — Use either the TVMC command-line interface or the Python API
-   (``compile_model``). The model is compiled twice: first for x86 host emulation,
-   then for AArch64 (EVM). TIDL partitioning results are reused for the EVM build
-   via ``REUSE_TIDL_ARTIFACTS``.
-
-   .. code-block:: bash
-
-      python3 -m tvm.driver.tvmc compile model.onnx \
-        --target tidl \
-        --tidl-config config.yaml \
-        --tidl-calibration-input calibration.npz \
-        --output ./artifacts/
-
-#. **Validate** — Compare inference output on the EVM against the reference output
-   from the host ``onnxruntime`` run to confirm accuracy is acceptable.
-
-Compilation Artifacts
-=====================
-
-After a successful compilation, three files are written to the :file:`artifacts_folder`:
-
-.. list-table::
-   :header-rows: 1
-   :widths: 30 70
-
-   * - File
-     - Description
-   * - ``deploy_lib.so``
-     - Fat binary containing TIDL subgraphs and C7x™ NPU generated code
-   * - ``deploy_graph.json``
-     - Execution graph describing nodes, data flow, and input/output shapes
-   * - ``deploy_param.params``
-     - Quantized model weights
-
-These three files are everything needed to run inference on the AM62D EVM. Deploy
-them to :file:`/usr/share/tvm_inference/artifacts/<model_name>/` on the board.
-
-Key Compilation Options
-=======================
-
-.. list-table::
-   :header-rows: 1
-   :widths: 40 15 45
-
-   * - Option
-     - Default
-     - Description
-   * - ``tensor_bits``
-     - ``8``
-     - Quantization precision: ``8``, ``16``, or ``32``
-   * - ``advanced_options:calibration_frames``
-     - ``20``
-     - Number of calibration frames for quantization
-   * - ``advanced_options:calibration_iterations``
-     - ``50``
-     - Number of calibration iterations per frame
-
-For the complete compilation guide including all options, calibration workflow,
-intermediate artifact descriptions, and debugging, see:
-
-- :ref:`Model Compile and Evaluate <edgeai_compile_evaluate>`
-- `TI TVM User Guide <https://software-dl.ti.com/mctools/nnc/c7x/users_guide/index.html>`__
+Both paths produce the same three deployable artifacts:
+:file:`deploy_lib.so` + :file:`deploy_graph.json` + :file:`deploy_param.params`.
+Deploy them to :file:`/usr/share/tvm_inference/artifacts/<model_name>/` on the board.
 
 ********************
 DSP Firmware Changes
@@ -178,12 +101,16 @@ Two model types are supported
 Linux Application
 *****************
 
+The ``rpmsg_inference_example`` application loads compiled TVM artifacts using
+the **TVM C++ runtime API** (``tvm::runtime::Module``, ``graph_executor``).
+For the complete C++ inference interface — loading the module, setting inputs,
+running inference, and reading outputs — see the |__TVM_DOCS__|.
+
 Using a New Model with an Existing Pipeline Type
 ================================================
 
-To bring your own model, first compile it for the AM62DX C7x™ NPU using the
-:ref:`Model Compile and Evaluate <edgeai_compile_evaluate>` workflow, which produces
-the :file:`deploy_graph.json`, :file:`deploy_lib.so` and :file:`deploy_param.params` artifacts.
+To bring your own model, first compile it as described in
+:ref:`Compile the Model <am62dx_edgeai_compile_model>`.
 
 Once you have the compiled artifacts:
 
@@ -464,7 +391,7 @@ AM62Dx C7x™ DSP.
 
 Compiling the model itself — taking an ONNX graph through quantization and generating
 :file:`deploy_graph.json`, :file:`deploy_lib.so` and :file:`deploy_param.params` — is covered
-separately in :ref:`Model Compile and Evaluate <edgeai_compile_evaluate>`. This section
+in :ref:`Compile the Model <am62dx_edgeai_compile_model>`. This section
 assumes you already have those three artifacts and focuses on wiring them into a GStreamer
 pipeline.
 

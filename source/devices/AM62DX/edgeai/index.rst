@@ -18,8 +18,8 @@ Processor SDK Linux Edge AI Software Developer’s Guide
    getting_started_gstreamer
    edgeai_model_workflow
    model_zoo
-   model_compile_evaluate
-   model_inspector
+   tvm_compile_infer
+   edgeai_tidlrunner
    integrating_new_model
    software_components_version
 
