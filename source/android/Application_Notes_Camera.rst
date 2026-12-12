@@ -27,30 +27,6 @@ The following hardware is required to use the CSI-2 camera:
     :width: 300
     :alt: alinx_ov5640
 
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-   - 15 pin FPC ribbon
-
-   .. image:: /images/15_pin_fpc_ribbon.jpg
-      :width: 600
-      :alt: 15_pin_fpc_ribbon.jpg
-
-   - AM62x SK EVM board
-
-   .. image:: /images/am62x_sk_evm_front.jpg
-      :width: 600
-      :alt: am62x_sk_evm_front.jpg
-
-   .. image:: /images/am62x_sk_evm_back.jpg
-      :width: 600
-      :alt: am62x_sk_evm_back.jpg
-
-   Plug the 15 pin FPC ribbon in ``J19`` and on the camera module as following:
-
-   .. image:: /images/am62x_sk_evm_with_ov5640.jpg
-      :width: 600
-      :alt: am62x_sk_evm_with_ov5640.jpg
-
 .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
    - 21 pin raspberry pi CSI ribbon
@@ -77,7 +53,7 @@ Software configuration
 
 After flashing, make sure to halt in the U-Boot shell and run
 
-.. ifconfig:: CONFIG_part_variant in ('AM62X','AM62PX')
+.. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
    .. code-block:: console
 
@@ -91,7 +67,7 @@ After flashing, make sure to halt in the U-Boot shell and run
 
    .. code-block:: console
 
-      => env set adtbo_idx 16
+      => env set adtbo_idx 9
       => saveenv
       => reset
 
@@ -177,20 +153,23 @@ To filter logs from logcat, use:
    $ adb logcat | grep -i -e libcamera -e 'F DEBUG';
 
 To change the log level for libcamera, edit the HAL's :file:`init.rc`
+(``external/libcamera/src/android/hal/provider/provider-libcamera.rc``), packaged
+in the ``com.android.hardware.camera.libcamera`` vendor module (APEX):
 
 .. code-block:: diff
 
-   diff --git a/camera/android.hardware.camera.provider@2.5-service_64_am62x.rc b/camera/android.hardware.camera.provider@2.5-service_64_am62x.rc
-   index 4808aea8dcee..f4637d7213a8 100644
-   --- a/camera/android.hardware.camera.provider@2.5-service_64_am62x.rc
-   +++ b/camera/android.hardware.camera.provider@2.5-service_64_am62x.rc
-   @@ -16,5 +16,5 @@ service vendor.camera-provider-2-5 /vendor/bin/hw/android.hardware.camera.provid
+   diff --git a/src/android/hal/provider/provider-libcamera.rc b/src/android/hal/provider/provider-libcamera.rc
+   --- a/src/android/hal/provider/provider-libcamera.rc
+   +++ b/src/android/hal/provider/provider-libcamera.rc
+   @@ -6,5 +6,5 @@ service vendor.camera.provider-libcamera /apex/com.android.hardware.camera.libcamera/bin/hw/android.hardware.camera.provider-V1-libcamera-service
+        ioprio rt 4
         capabilities SYS_NICE
         task_profiles CameraServiceCapacity MaxPerformance
-        override
-   -    setenv LIBCAMERA_LOG_LEVELS *:INFO
+   -    setenv LIBCAMERA_LOG_LEVELS *:WARN
    +    setenv LIBCAMERA_LOG_LEVELS *:DEBUG
         setenv LIBCAMERA_LOG_FILE syslog
+
+Then rebuild Android (see :ref:`android-build-aosp`) and flash it (see :ref:`android-flashing`).
 
 The Camera app disappears after booting Android
 -----------------------------------------------

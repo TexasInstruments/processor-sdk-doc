@@ -7,7 +7,7 @@ Android is built around a Linux kernel. By default, Android's
 
 .. code-block:: text
 
-   ${YOUR_PATH}/ti-aosp-16/device/ti/am62x-kernel/kernel/6.12
+   ${YOUR_PATH}/ti-aosp-17/device/ti/am62x-kernel/kernel/6.18
 
 This guide describes how to rebuild and customize a Linux kernel for
 Android.
@@ -23,7 +23,7 @@ Fetch the code using ``repo``:
 .. code-block:: console
 
    $ mkdir ${YOUR_PATH}/ti-kernel-aosp/ && cd $_
-   $ repo init -u https://git.ti.com/git/android/manifest.git -b android16-release -m releases/RLS_11_00_01_Kernel.xml
+   $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00_Kernel.xml
    $ repo sync
 
 .. tip::
@@ -32,7 +32,7 @@ Fetch the code using ``repo``:
 
    .. code-block:: console
 
-      $ repo init -u https://git.ti.com/git/android/manifest.git -b android16-release -m releases/RLS_11_00_01_Kernel.xml --depth=1
+      $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00_Kernel.xml --depth=1
 
 .. _android-build-kernel:
 
@@ -45,19 +45,15 @@ tree which has been fully build and is located in:
 
 .. code-block:: text
 
-   ${YOUR_PATH}/ti-aosp-16/
+   ${YOUR_PATH}/ti-aosp-17/
 
 Building everything from scratch
 ================================
 
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-    The kernel is compatible with all AM62x boards, such as the SK EVM and the Beagle Play.
-
 .. code-block:: console
 
    $ cd ${YOUR_PATH}/ti-kernel-aosp/
-   $ export DIST_DIR=${YOUR_PATH}/ti-aosp-16/device/ti/am62x-kernel/kernel/6.12
+   $ export DIST_DIR=${YOUR_PATH}/ti-aosp-17/device/ti/am62x-kernel/kernel/6.18
    $ ./tools/bazel run --config=ti //private/devices/ti/am6x:ti_dist -- --destdir=$DIST_DIR
 
 Re-running this command will rebuild incrementally.
@@ -65,12 +61,6 @@ Re-running this command will rebuild incrementally.
 Android uses Kleaf, a Bazel-based build system to build the kernel.
 AOSP documentation can be found `here <https://source.android.com/docs/setup/build/building-kernels?hl=fr>`__ and
 Kleaf documentation `here  <https://android.googlesource.com/kernel/build/+/refs/heads/main/kleaf/README.md>`__
-
-.. attention::
-
-   Kernel builds hangs when using the ``btrfs`` file system.
-   This is a known issue according to the `kleaf documentation <https://android.googlesource.com/kernel/build/+/refs/heads/main/kleaf/docs/errors.md#build-hangs-on-btrfs>`_
-   Make sure to pass the ``--workaround_btrfs_b292212788`` flag to bazel when using ``btrfs``.
 
 
 Defconfig/menuconfig changes
@@ -136,7 +126,6 @@ To enable new modules:
 
          TI_IN_TREE_MODULES = [
              # keep sorted
-             "crypto/crc64_iso3309_generic.ko",
              "drivers/char/hw_random/optee-rng.ko",
              "drivers/clk/keystone/sci-clk.ko",
              ...
@@ -176,7 +165,7 @@ As listed in :ref:`android-dtbo`, we can configure an overlay to be applied
 from U-Boot by setting the ``adtbo_idx`` variable.
 
 To view how the ``adtbo_idx`` maps with the dtbo file, we can inspect the :file:`BUILD.bazel`
-from the `kernel source code <https://git.ti.com/cgit/android/kernel-ti-device/tree/BUILD.bazel?h=ti-android-linux-6.12.y>`__.
+from the `kernel source code <https://git.ti.com/cgit/android/kernel-ti-device/tree/BUILD.bazel?h=ti-android-linux-6.18.y>`__.
 Looking at the ``TI_DTBOS`` array, we can see:
 
 .. code-block:: bazel
@@ -185,22 +174,18 @@ Looking at the ``TI_DTBOS`` array, we can see:
        "k3-am62x-sk-hdmi-audio.dtbo",
        "k3-am62x-sk-csi2-ov5640.dtbo",
        "k3-am62x-sk-csi2-tevi-ov5640.dtbo",
-       "k3-am625-sk-microtips-mf101hie-panel.dtbo",
        "k3-am62x-sk-lpm-wkup-sources.dtbo",
-       "k3-am62-lp-sk-microtips-mf101hie-panel.dtbo",
-       "k3-am625-beagleplay-csi2-ov5640.dtbo",
-       "k3-am625-beagleplay-csi2-tevi-ov5640.dtbo",
-       "k3-am625-beagleplay-lincolntech-lcd185-panel.dtbo",
        "k3-am62p5-sk-mcan.dtbo",
        "k3-am62p5-sk-microtips-mf101hie-panel.dtbo",
-       "k3-am625-sk-m2-cc3351.dtbo",
        "k3-am62p5-sk-m2-cc3351.dtbo",
-       "k3-am625-sk-wl1837.dtbo",
        "k3-am62p5-sk-dsi-rpi-7inch-panel.dtbo",
        "k3-j722s-evm-csi2-quad-rpi-cam-imx219.dtbo",
        "k3-j722s-evm-csi2-quad-tevi-ov5640.dtbo",
        "k3-j722s-evm-dsi-rpi-7inch-panel.dtbo",
        "k3-j722s-evm-fpdlink-fusion.dtbo",
+       "k3-j722s-evm-microtips-mf101hie-panel.dtbo",
+       "k3-j722s-evm-v3link-fusion.dtbo",
+       "k3-j722s-evm-pwm.dtbo",
    ]
 
 The ``TI_DTBOS`` array order dictates the index. For example:
@@ -220,11 +205,11 @@ The ``TI_DTBOS`` array order dictates the index. For example:
    * - :file:`k3-am62x-sk-csi2-tevi-ov5640.dtbo`
      - 2
 
-   * - :file:`k3-am625-sk-microtips-mf101hie-panel.dtbo`
+   * - :file:`k3-am62x-sk-lpm-wkup-sources.dtbo`
      - 3
 
-   * - :file:`k3-am62x-sk-lpm-wkup-sources.dtbo`
-     - 4
+   * - :file:`k3-j722s-evm-csi2-quad-rpi-cam-imx219.dtbo`
+     - 8
 
 
 Adding more :file:`.dtbo` files to the :file:`dtbo.img`

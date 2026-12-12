@@ -16,7 +16,7 @@ to integrate third-party M.2 Wi-Fi and Bluetooth modules.
 Introduction
 ************
 
-The AM62Px-SK and AM62x-SK Evaluation Modules (EVMs) include an M.2 Key E
+The AM62Px-SK Evaluation Module (EVM) includes an M.2 Key E
 connector that supports Wi-Fi and Bluetooth combo modules. These modules
 typically use:
 
@@ -47,7 +47,7 @@ Copy the firmware files to the appropriate directory:
 .. code-block:: console
 
    $ cp <firmware_file> \
-       ${YOUR_PATH}/ti-aosp-16/vendor/ti/am62x/wifi/vendor/firmware/<vendor_dir>/
+       ${YOUR_PATH}/ti-aosp-17/vendor/ti/am62x/wifi/vendor/firmware/<vendor_dir>/
 
 Common vendor directories:
 
@@ -80,10 +80,6 @@ Change the product Makefile
 .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
    Edit :file:`vendor/ti/am62x/am62p.mk` and add the firmware to PRODUCT_PACKAGES.
-
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-   Edit :file:`vendor/ti/am62x/am62x.mk` and add the firmware to PRODUCT_PACKAGES.
 
 .. code-block:: makefile
 
@@ -186,10 +182,6 @@ Change ueventd.rc
 
    Edit :file:`device/ti/am62x/am62p/ueventd.am62p.rc` and add UART permissions:
 
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-   Edit :file:`device/ti/am62x/am62x/ueventd.am62x.rc` and add UART permissions:
-
 .. code-block:: text
 
    # Bluetooth UART
@@ -232,7 +224,7 @@ Rebuild the Android image
 
 .. code-block:: console
 
-   $ cd ${YOUR_PATH}/ti-aosp-16
+   $ cd ${YOUR_PATH}/ti-aosp-17
    $ source build/envsetup.sh
    $ lunch <BUILD_TARGET>
    $ m
@@ -285,36 +277,6 @@ Change the following files to add Wi-Fi and Bluetooth support:
         - Add Bluetooth properties (class of device, profiles)
 
       * - :file:`device/ti/am62x/am62p/ueventd.am62p.rc`
-        - Set UART device permissions for Bluetooth
-
-      * - :file:`device/ti/am62x/sepolicy/common/file_contexts`
-        - Add SELinux context for Bluetooth UART
-
-      * - :file:`device/ti/am62x/sepolicy/common/hal_bluetooth_default.te`
-        - Add SELinux policy for Bluetooth HAL UART access
-
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-   .. list-table::
-      :header-rows: 1
-      :widths: 50 50
-
-      * - File
-        - Purpose
-
-      * - :file:`vendor/ti/am62x/wifi/Android.bp`
-        - Add prebuilt_firmware module for Wi-Fi/BT firmware
-
-      * - :file:`vendor/ti/am62x/am62x.mk`
-        - Add firmware to PRODUCT_PACKAGES
-
-      * - :file:`device/ti/am62x/shared/bluetooth/device_vendor.mk`
-        - Enable Bluetooth permissions XML and HAL
-
-      * - :file:`device/ti/am62x/product.prop`
-        - Add Bluetooth properties (class of device, profiles)
-
-      * - :file:`device/ti/am62x/am62x/ueventd.am62x.rc`
         - Set UART device permissions for Bluetooth
 
       * - :file:`device/ti/am62x/sepolicy/common/file_contexts`

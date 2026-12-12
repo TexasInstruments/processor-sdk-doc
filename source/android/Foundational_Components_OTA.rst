@@ -22,7 +22,7 @@ OTA via ``adb sideload``
 
       .. code-block:: console
 
-         $ cd ${YOUR_PATH}/ti-aosp-16
+         $ cd ${YOUR_PATH}/ti-aosp-17
          $ source build/envsetup.sh
          $ lunch <BUILD_TARGET>
          $ export DIST_DIR=./dist_output
@@ -31,12 +31,6 @@ OTA via ``adb sideload``
    #. `Enable adb debugging on your device <https://developer.android.com/studio/command-line/adb#Enabling>`__
 
    #. Reboot to recovery and apply OTA
-
-      .. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-         .. code-block:: console
-
-            $ BOARD=am62x
 
       .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
@@ -87,12 +81,6 @@ OTA via Update Engine
          $ export PYTHONPATH
 
    #. Update the ota config file. Feel free to change ``$DIST_DIR`` to match your developer environment.
-
-      .. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-         .. code-block:: console
-
-            $ BOARD=am62x
 
       .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 

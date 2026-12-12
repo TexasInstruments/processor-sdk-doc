@@ -21,7 +21,7 @@ Fetching Bootloader, Kernel, and Android
 
       $ export YOUR_PATH=~/src/
       $ mkdir ${YOUR_PATH}/ti-bootloader-aosp/ && cd $_
-      $ repo init -u https://git.ti.com/git/android/manifest.git -b android16-release -m releases/RLS_11_00_01_Bootloader.xml
+      $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00_Bootloader.xml
       $ repo sync
 
 - Kernel:
@@ -29,7 +29,7 @@ Fetching Bootloader, Kernel, and Android
    .. code-block:: console
 
       $ mkdir ${YOUR_PATH}/ti-kernel-aosp/ && cd $_
-      $ repo init -u https://git.ti.com/git/android/manifest.git -b android16-release -m releases/RLS_11_00_01_Kernel.xml
+      $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00_Kernel.xml
       $ repo sync
 
 - Android:
@@ -37,8 +37,8 @@ Fetching Bootloader, Kernel, and Android
    .. code-block:: console
 
       $ export YOUR_PATH=~/src/
-      $ mkdir ${YOUR_PATH}/ti-aosp-16 && cd $_
-      $ repo init -u https://git.ti.com/git/android/manifest.git -b android16-release -m releases/RLS_11_00_01.xml
+      $ mkdir ${YOUR_PATH}/ti-aosp-17 && cd $_
+      $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00.xml
       $ repo sync
 
 Build Secure Bootloaders
@@ -71,19 +71,15 @@ That will generate ``avb.key`` and  ``avb_pub.key`` under ``build/.keys``.
    **Dependency on avbtool**:
 
    The ``./secure.sh generate_avb_keys`` command has a dependency on the ``avbtool`` binary.
-   The tool is present in the kernel repository at ``prebuilts/kernel-build-tools/linux-x86/bin/avbtool``.
+   The tool is present in the kernel repository at ``prebuilts/kernel-build-tools/linux_musl-x86/bin/avbtool``.
    If the command fails with the message: ``avbtool: command not found``, update your ``PATH``
    environment variable to include the avbtool path:
 
    .. code-block:: console
 
-      $ export PATH=$PATH:${YOUR_PATH}/ti-kernel-aosp/prebuilts/kernel-build-tools/linux-x86/bin
+      $ export PATH=$PATH:${YOUR_PATH}/ti-kernel-aosp/prebuilts/kernel-build-tools/linux_musl-x86/bin
 
 The bootloaders scripts will detect that ``avb_pub.key`` is present and will include it into U-Boot.
-
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-   The user can also specify the absolute path of the avb_pub key in yaml config (``build/config/boards/am62x-sk.yaml``):
 
 .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
@@ -117,7 +113,7 @@ Build and copy secure images to Android:
 
 .. code-block:: console
 
-   $ ./build/release_android.sh --aosp=~${YOUR_PATH}/ti-aosp-16 --mode=factory
+   $ ./build/release_android.sh --aosp=~${YOUR_PATH}/ti-aosp-17 --mode=factory
 
 .. warning::
 
@@ -153,7 +149,7 @@ Copy ``avb.key`` in Android:
 .. code-block:: console
 
    $ cd ${YOUR_PATH}/ti-bootloader-aosp/build
-   $ cp .keys/avb.key "${YOUR_PATH}/ti-aosp-16/device/ti/am62x/"
+   $ cp .keys/avb.key "${YOUR_PATH}/ti-aosp-17/device/ti/am62x/"
 
 Replace the following configs in ``device/ti/am62x/BoardConfigCommon.mk``::
 
@@ -169,7 +165,7 @@ Check images generated in Android:
 
 .. code-block:: console
 
-   $ cd ~${YOUR_PATH}/ti-aosp-16
+   $ cd ~${YOUR_PATH}/ti-aosp-17
    $ git status
 
 
@@ -187,31 +183,20 @@ Update symbol list and build kernel:
    $ cd ${YOUR_PATH}/ti-kernel-aosp/common
    $ git am RPMB_enabling.patch
    $ cd ${YOUR_PATH}/ti-kernel-aosp/
-   $ export DIST_DIR=${YOUR_PATH}/ti-aosp-16/device/ti/am62x-kernel/kernel/6.12
+   $ export DIST_DIR=${YOUR_PATH}/ti-aosp-17/device/ti/am62x-kernel/kernel/6.18
    $ ./update_symbol_list.sh -d ti -b private/devices/ti/am6x
    $ ./tools/bazel run --config=ti //private/devices/ti/am6x:ti_dist -- --destdir=$DIST_DIR
 
 Build Android
 -------------
 
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-   .. code-block:: console
-
-      $ cd ${YOUR_PATH}/ti-aosp-16
-      $ source build/envsetup.sh
-      $ lunch am62x-bp2a-user
-
-      $ export FACTORY_BUILD=true
-      $ m -j$(nproc)                # OR nice -n19 build/soong/soong_ui.bash --make-mode -j$(nproc)
-
 .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
    .. code-block:: console
 
-      $ cd ${YOUR_PATH}/ti-aosp-16
+      $ cd ${YOUR_PATH}/ti-aosp-17
       $ source build/envsetup.sh
-      $ lunch am62p-bp2a-user
+      $ lunch am62p-cp2a-user
 
       $ export FACTORY_BUILD=true
       $ m -j$(nproc)                # OR nice -n19 build/soong/soong_ui.bash --make-mode -j$(nproc)
@@ -220,9 +205,9 @@ Build Android
 
    .. code-block:: console
 
-      $ cd ${YOUR_PATH}/ti-aosp-16
+      $ cd ${YOUR_PATH}/ti-aosp-17
       $ source build/envsetup.sh
-      $ lunch am67a-bp2a-user
+      $ lunch am67a-cp2a-user
 
       $ export FACTORY_BUILD=true
       $ m -j$(nproc)                # OR nice -n19 build/soong/soong_ui.bash --make-mode -j$(nproc)
@@ -239,18 +224,6 @@ Reboot to U-Boot
    $ adb reboot bootloader
 
 Flash using the script: in a different terminal,
-
-.. ifconfig:: CONFIG_part_variant in ('AM62X')
-
-   change directory to ``out/target/product/am62x`` and run the ``flashall.sh`` script:
-
-   .. code-block:: console
-
-      # for AM62x SK EVM (GP)
-      $ sudo ./flashall.sh --board am62x-sk
-
-      # for AM62x SK EVM (HS-FS)
-      $ sudo ./flashall.sh --board am62x-sk --hsfs
 
 .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 

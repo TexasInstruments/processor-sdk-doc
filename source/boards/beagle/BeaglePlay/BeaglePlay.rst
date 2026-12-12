@@ -15,9 +15,5 @@ a low-cost, primarily community-supported development platform.
    * - Arago
      - `Scarthgap <https://git.yoctoproject.org/meta-ti/tree/meta-beagle/README?h=scarthgap>`__
 
-.. toctree::
-
-   android/Application_Notes_BeaglePlay
-
 For more information see
 `<https://docs.beagle.cc/boards/beagleplay/index.html>`__.
