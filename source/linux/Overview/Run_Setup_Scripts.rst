@@ -66,15 +66,6 @@ does the following things:
     Instructions on restoring the eMMC can be found
     `here <https://ladvien.com/restoring-angstrom-bbb/>`__.
 
-    .. rubric:: K2H/K2K, K2L, and K2E Users
-       :name: k2hk2k-k2l-and-k2e-users
-
-    For K2H/K2K, K2L, and K2E platforms, if u-boot has not been loaded
-    before or the previous u-boot is somehow corrupted, please first program
-    the EVMs following the instructions at `Program EVM User
-    Guide <http://processors.wiki.ti.com/index.php/Program_EVM_UG>`__. After
-    that, continue to follow the sections below to use the setup scripts.
-
 .. rubric:: How to run the setup script
    :name: how-to-run-the-setup-script
 
