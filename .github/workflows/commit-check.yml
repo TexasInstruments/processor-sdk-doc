@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
 
       - name: Check commit
-        uses: commit-check/commit-check-action@b6819c7bfd40f576d670a78712646a67f2659ff3  # v2.18.2
+        uses: commit-check/commit-check-action@f3e6e36243a52a4aff049d37212705bcde938cf4  # v2.26.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
