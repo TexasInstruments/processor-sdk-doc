@@ -71,6 +71,7 @@ What's new
   - PipeWire audio routing and mixing: Route and mix audio streams across Linux applications and audio devices for simultaneous playback and recording.
   - Second 2026 LTS Reference Release Including RT combined branch model
   - Important Bug Fixes on top of Processor SDK 12.00.00.07.04 Release.
+  - :ref:`AI-assisted development <ti-agentic-skills>`: explore SDK documentation, configure software, and debug workflows using AI coding assistants.
   - Review Issue Tracker Section for the new fixes.
 
 What's included
