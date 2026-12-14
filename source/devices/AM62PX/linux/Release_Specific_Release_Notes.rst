@@ -72,6 +72,7 @@ What's new
 
   - Third 2026 LTS Reference Release Including RT combined branch model
   - Important Bug Fixes on top of Processor SDK 12.01.00.05.03 Release
+  - :ref:`AI-assisted development <ti-agentic-skills>`: explore SDK documentation, configure software, and debug workflows using AI coding assistants.
   - Review Issue Tracker Section for the new fixes.
 
 **Key Release References:**
