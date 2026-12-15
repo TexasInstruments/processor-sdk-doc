@@ -151,9 +151,15 @@ EVM Setup
 
 #. Audio Connections
 
-   - Connect audio input source to J1 and J2 (PCM6240 ADC input).
+   - Connect audio input source to J2A (PCM6240 ADC input).
 
-   - Connect audio output to speakers/headphones via J3 and J4 (TAD5212 DAC output).
+   - Connect audio output to speakers/headphones via J3A (TAD5212 DAC output).
+
+      .. figure:: /images/audio_connectors.png
+         :height: 600
+         :width: 1000
+         :align: center
+
 
 *************************
 Steps to run Edge AI demo
