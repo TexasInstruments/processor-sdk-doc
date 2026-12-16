@@ -35,7 +35,8 @@ The following features have not been validated in this release:
 Building the bootloaders
 ************************
 
-The BeagleY-AI bootloaders need a U-Boot patch on top of the Android release.
+The BeagleY-AI bootloaders need a U-Boot patch and the BeagleY-AI board configuration
+on top of the Android release.
 See :ref:`android-download-bootloaders` to get the bootloader sources.
 
 Download the patch :download:`BeagleY-AI_u-boot.patch </android/patches/BeagleY-AI_u-boot.patch>`
@@ -47,6 +48,14 @@ and put it in the :file:`${YOUR_PATH}/ti-bootloader-aosp/u-boot` folder, then ap
    $ cd ${YOUR_PATH}/ti-bootloader-aosp/u-boot
    $ git apply --index BeagleY-AI_u-boot.patch
    $ git commit -m "board: beagley-ai: add Android 17 support"
+
+Enable the BeagleY-AI board configuration, and commit it as well:
+
+.. code-block:: console
+
+   $ cd ${YOUR_PATH}/ti-bootloader-aosp/build
+   $ git mv config/boards/am67a-beagley-ai.yaml.disabled config/boards/am67a-beagley-ai.yaml
+   $ git commit -m "config: enable am67a-beagley-ai"
 
 Build the BeagleY-AI bootloaders and copy them into the Android tree:
 
