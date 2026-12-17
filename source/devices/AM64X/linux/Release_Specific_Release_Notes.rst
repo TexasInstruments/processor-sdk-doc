@@ -47,14 +47,14 @@ found on the SDK download page or in the installed directory as indicated below.
 -  Linux Manifest:  :file:`<PSDK_PATH>/manifest/software_manifest.htm`
 -  Debian Manifest:
 
-   -  `AM64x SK non-RT 12.01.00.05.03
-      <https://dr-download.ti.com/software-development/software-development-kit-(sdk)/MD-yXgchBCk98/12.01.00.05.03/software_manifest_debian_sk-am64b_sk-am64b.htm>`__
-   -  `AM64x SK RT 12.01.00.05.03
-      <https://dr-download.ti.com/software-development/software-development-kit-(sdk)/MD-InmvA50mCw/12.01.00.05.03/software_manifest_debian_sk-am64b_sk-am64b-rt.htm>`__
-   -  `AM64x EVM non-RT 12.01.00.05.03
-      <https://dr-download.ti.com/software-development/software-development-kit-(sdk)/MD-yXgchBCk98/12.01.00.05.03/software_manifest_debian_tmds64evm_tmds64evm.htm>`__
-   -  `AM64x EVM RT 12.01.00.05.03
-      <https://dr-download.ti.com/software-development/software-development-kit-(sdk)/MD-InmvA50mCw/12.01.00.05.03/software_manifest_debian_tmds64evm_tmds64evm-rt.htm>`__
+   -  `AM64x SK non-RT 12.02.00.07.05
+      <https://dr-download.ti.com/software-development/software-development-kit-sdk/MD-yXgchBCk98/12.02.00.07.05/software_manifest_debian_sk-am64b.html>`__
+   -  `AM64x SK RT 12.02.00.07.05
+      <https://dr-download.ti.com/software-development/software-development-kit-sdk/MD-InmvA50mCw/12.02.00.07.05/software_manifest_debian_sk-am64b.html>`__
+   -  `AM64x EVM non-RT 12.02.00.07.05
+      <https://dr-download.ti.com/software-development/software-development-kit-sdk/MD-yXgchBCk98/12.02.00.07.05/software_manifest_debian_tmds64evm.html>`__
+   -  `AM64x EVM RT 12.02.00.07.05
+      <https://dr-download.ti.com/software-development/software-development-kit-sdk/MD-InmvA50mCw/12.02.00.07.05/software_manifest_debian_tmds64evm.html>`__
 
 Software Bill of Materials (SBOM)
 =================================
