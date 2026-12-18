@@ -546,6 +546,141 @@ UDP Ingress Throughput
     "1024","509.93","62","48.48"
     "1472","696.67","59","51.81"
 
+ICSSG XDP (AF_XDP) Throughput
+=============================
+
+XDP (AF_XDP) performance benchmarks measure userspace packet processing
+throughput using AF_XDP sockets, which bypass the kernel network stack.
+Tests use :command:`xdp-bench` from `xdp-tools <https://github.com/xdp-project/xdp-tools>`_.
+Traffic was generated from a Linux PC using :command:`packETHcli` sending
+unicast UDP packets at a fixed rate. CPU utilization was captured as the
+total percentage used across all cores on the device using
+:command:`mpstat -P ALL 1` during the test duration.
+
+Two copy modes are tested:
+
+- **copy**: Packets are copied between kernel and userspace buffers.
+- **zero-copy**: Packets are passed directly to userspace via shared memory,
+  bypassing the copy (requires driver support).
+
+Two operating points are measured:
+
+- **Best Performance**: Traffic is requested at 1000 Mbps. Reports
+  maximum achievable RX throughput at the generator's peak rate and
+  resulting packet loss.
+- **Zero Loss**: Binary search over bandwidth (100--1000 Mbps, up to 5
+  iterations, 5 Mbps convergence tolerance) to find the highest rate at
+  which no packets are dropped.
+
+Hairpinning tests use :command:`xdp-bench xsk-tx` mode, which receives
+packets on the AF_XDP socket and immediately retransmits them on the same
+interface.
+
+The following commands were used on the DUT to run XDP benchmarks:
+
+.. code-block:: console
+
+   # XDP RX-only (drop) benchmark:
+   xdp-bench xsk-drop -q 0 -C <copy|zero-copy> -i 1 --duration 60 <interface>
+
+   # XDP hairpinning (RX + TX loopback) benchmark:
+   xdp-bench xsk-tx -q 0 -C <copy|zero-copy> -i 1 --duration 60 <interface>
+
+Traffic was generated from the tester using :command:`packETHcli` in
+constant-rate mode:
+
+.. code-block:: console
+
+   packETHcli -m 2 -i <tester_interface> -f <udp_pcap> -t 60 -B <bandwidth_mbps>
+
+XDP Best Performance Throughput
+-------------------------------
+
+.. note::
+
+   The traffic generator (Linux PC) could not sustain 1000 Mbps due to
+   PC-side limitations. Actual send rates ranged from approximately
+   205 Mbps (64B packets) to 376 Mbps (1472B packets). For 256B and
+   larger packets, the generator's peak rate is within DUT capacity,
+   resulting in 0% loss — these results reflect the generator's maximum
+   throughput, not the DUT's forwarding limit. For 64B and 128B packets,
+   the generator slightly exceeds DUT capacity, producing small packet
+   loss (0.07% and 0.02% respectively). A higher-performance traffic
+   generator is required to fully characterize DUT throughput.
+
+.. csv-table:: ICSSG XDP Best Performance Throughput
+    :header: "Copy Mode","Packet Size (bytes)","PC TX (Mbits/sec)","am64xx-hsevm: RX (Mbits/sec)","am64xx-hsevm: CPU Load %"
+
+    "copy","64","204.72","204.58","88.4"
+    "copy","128","277.97","277.91","86.2"
+    "copy","256","327.62","327.62","82.9"
+    "copy","512","318.01","318.01","70.6"
+    "copy","1024","353.32","353.32","63.2"
+    "copy","1472","376.36","376.36","59.6"
+    "zero-copy","64","204.60","204.5","86.6"
+    "zero-copy","128","277.97","277.95","81.6"
+    "zero-copy","256","327.39","327.39","75.3"
+    "zero-copy","512","318.30","318.34","66.6"
+    "zero-copy","1024","352.67","352.67","62.5"
+    "zero-copy","1472","376.36","376.36","59.2"
+
+XDP Zero Loss Throughput
+------------------------
+
+.. csv-table:: ICSSG XDP Zero Loss Throughput
+    :header: "Copy Mode","Packet Size (bytes)","PC TX (Mbits/sec)","am64xx-hsevm: RX (Mbits/sec)","am64xx-hsevm: CPU Load %"
+
+    "copy","64","147.78","147.7","85.3"
+    "copy","128","208.12","208.12","82.7"
+    "copy","256","327.62","327.62","82.9"
+    "copy","512","318.01","318.01","70.6"
+    "copy","1024","353.32","353.32","63.2"
+    "copy","1472","376.36","376.36","59.6"
+    "zero-copy","64","147.91","147.91","79.3"
+    "zero-copy","128","277.97","277.95","81.6"
+    "zero-copy","256","327.39","327.39","75.3"
+    "zero-copy","512","318.30","318.34","66.6"
+    "zero-copy","1024","352.67","352.67","62.5"
+    "zero-copy","1472","376.36","376.36","59.2"
+
+XDP Hairpinning Best Performance Throughput
+-------------------------------------------
+
+.. csv-table:: ICSSG XDP Hairpinning Best Performance Throughput
+    :header: "Copy Mode","Packet Size (bytes)","PC TX (Mbits/sec)","am64xx-hsevm: RX (Mbits/sec)","am64xx-hsevm: TX (Mbits/sec)","am64xx-hsevm: CPU Load %"
+
+    "copy","64","175.88","40.22","40.22","81.1"
+    "copy","128","216.77","77.54","77.54","74.9"
+    "copy","256","181.37","180.65","180.65","70.4"
+    "copy","512","176.54","176.54","176.54","62.8"
+    "copy","1024","185.14","185.14","185.14","65.1"
+    "copy","1472","191.24","191.24","191.24","60.6"
+    "zero-copy","64","146.95","133.06","133.06","71.3"
+    "zero-copy","128","211.30","211.13","211.13","70.7"
+    "zero-copy","256","263.56","263.56","263.56","70.3"
+    "zero-copy","512","264.03","264.03","264.03","65.8"
+    "zero-copy","1024","293.19","293.19","293.19","59.8"
+    "zero-copy","1472","315.95","315.95","315.95","57.0"
+
+XDP Hairpinning Zero Loss Throughput
+------------------------------------
+
+.. csv-table:: ICSSG XDP Hairpinning Zero Loss Throughput
+    :header: "Copy Mode","Packet Size (bytes)","PC TX (Mbits/sec)","am64xx-hsevm: RX (Mbits/sec)","am64xx-hsevm: TX (Mbits/sec)","am64xx-hsevm: CPU Load %"
+
+    "copy","64","129.36","114.03","114.03","21.9"
+    "copy","128","154.85","84.22","84.22","74.0"
+    "copy","256","150.65","150.65","150.65","70.7"
+    "copy","512","176.54","176.54","176.54","62.8"
+    "copy","1024","185.14","185.14","185.14","65.1"
+    "copy","1472","191.24","191.24","191.24","60.6"
+    "zero-copy","64","119.35","119.18","119.18","72.2"
+    "zero-copy","128","148.30","148.29","148.29","66.5"
+    "zero-copy","256","263.56","263.56","263.56","70.3"
+    "zero-copy","512","264.03","264.03","264.03","65.8"
+    "zero-copy","1024","293.19","293.19","293.19","59.8"
+    "zero-copy","1472","315.95","315.95","315.95","57.0"
+
 ***********************
 Linux OSPI Flash Driver
 ***********************
