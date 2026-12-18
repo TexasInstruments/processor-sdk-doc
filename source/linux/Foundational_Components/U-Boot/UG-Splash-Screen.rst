@@ -539,6 +539,103 @@ Flicker free display across boot stages and Linux kernel
    For more on simple-framebuffer, see the `simple-framebuffer device-tree binding doc <https://github.com/torvalds/linux/blob/master/Documentation/devicetree/bindings/display/simple-framebuffer.yaml>`_.
    Even if a non-Linux boot loader shows the splash screen before moving to Linux, update the framebuffer data in the device-tree nodes listed earlier. This gives a flicker-free display during operating system boot and reduces memory use.
 
+Using simplefb overlays for display interfaces
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. ifconfig:: CONFIG_part_variant in ('AM62LX', 'AM62PX')
+
+   Use display-specific device tree overlays to enable flicker-free splash screen handoff for different display interfaces.
+
+   .. ifconfig:: CONFIG_part_variant in ('AM62LX')
+
+      **TMDS62LEVM Overlay Selection**
+
+      Load the appropriate simplefb overlay in U-Boot based on the display interface:
+
+      .. list-table::
+         :header-rows: 1
+         :widths: 20 40 40
+
+         * - Display
+           - Overlay File
+           - U-Boot Command
+         * - DSI
+           - ``k3-am62l3-evm-dsi-simplefb.dtbo``
+           - ``setenv name_overlays ti/k3-am62l3-evm-dsi-simplefb.dtbo``
+         * - HDMI
+           - ``k3-am62l3-evm-hdmi-simplefb.dtbo``
+           - ``setenv name_overlays ti/k3-am62l3-evm-hdmi-simplefb.dtbo``
+
+      **Example Usage**
+
+      To enable simplefb for DSI display, run the following in U-Boot:
+
+      .. code-block:: console
+
+         => setenv name_overlays ti/k3-am62l3-evm-dsi-simplefb.dtbo
+         => saveenv
+         => boot
+
+      Alternatively, add the overlay to the boot partition's :file:`uEnv.txt`:
+
+      .. code-block:: text
+
+         name_overlays=ti/k3-am62l3-evm-dsi-simplefb.dtbo
+
+   .. ifconfig:: CONFIG_part_variant in ('AM62PX')
+
+      **SK-AM62P-LP Overlay Selection**
+
+      AM62P5 has two DSS instances (DSS0 and DSS1). Select the correct overlay based on the display interface:
+
+      .. list-table::
+         :header-rows: 1
+         :widths: 20 30 20 30
+
+         * - Display
+           - Overlay File
+           - DSS Instance
+           - U-Boot Command
+         * - DSI
+           - ``k3-am62p5-sk-dsi-simplefb.dtbo``
+           - DSS1
+           - ``setenv name_overlays ti/k3-am62p5-sk-dsi-simplefb.dtbo``
+         * - HDMI
+           - ``k3-am62p5-sk-hdmi-simplefb.dtbo``
+           - DSS0
+           - ``setenv name_overlays ti/k3-am62p5-sk-hdmi-simplefb.dtbo``
+         * - OLDI
+           - ``k3-am62p5-sk-oldi-simplefb.dtbo``
+           - DSS0
+           - ``setenv name_overlays ti/k3-am62p5-sk-oldi-simplefb.dtbo``
+
+      **Example Usage**
+
+      To enable simplefb for DSI display, run the following in U-Boot:
+
+      .. code-block:: console
+
+         => setenv name_overlays ti/k3-am62p5-sk-dsi-simplefb.dtbo
+         => saveenv
+         => boot
+
+      To add Linux display node overlay alongside the simplefb overlay, use one of these approaches in :file:`uEnv.txt`:
+
+      **Approach 1: Override (replace existing overlays)**
+
+      .. code-block:: text
+
+         name_overlays=ti/k3-am62p5-sk-dsi-simplefb.dtbo ti/k3-am62p5-sk-rpi-dsi-panel.dtbo
+
+      **Approach 2: Append (keep existing overlays)**
+
+      .. code-block:: text
+
+         uenvcmd=setenv name_overlays "${name_overlays} ti/k3-am62p5-sk-microtips-mf101hie-panel.dtbo"
+
+      On SK-AM62P-LP, the simplefb overlay for OLDI is already included in the default ``.env`` configuration. To add the Linux display node overlay, use the append approach shown above to avoid removing the simplefb overlay.
+
+      Always verify the overlay matches the display type and DSS instance used by U-Boot to avoid screen corruption.
 
 Flicker free and persistent display until display server
 --------------------------------------------------------
