@@ -228,6 +228,79 @@ Supported Features
         - 4 Lane MIPI DSI output from the SoC directly.
         - The connector is compatible with 22 pin RPi DSI Connector.
 
+.. ifconfig:: CONFIG_part_variant in ('AM62X', 'AM62PX', 'AM62AX', 'AM62LX')
+
+    .. rubric:: Enabling display interfaces in Linux
+
+    Apply the overlays listed below to enable each display interface after the kernel boots. For steps to build and
+    apply overlays, refer to :ref:`howto_dt_overlays`. Interfaces marked as default need no overlay.
+
+    .. note::
+
+        To also show the splash screen in U-Boot on these displays and get a flicker-free transition to the kernel,
+        refer to :ref:`Uboot-splash-label`.
+
+.. ifconfig:: CONFIG_part_variant in ('AM62X')
+
+    .. list-table::
+        :header-rows: 1
+        :widths: 40 60
+
+        * - Interface
+          - Overlay to apply
+        * - HDMI
+          - None (default)
+        * - OLDI
+          -
+            - ``k3-am625-sk-microtips-mf101hie-panel.dtbo``, use this for Microtips MF-101HIEBCAF0 display on AM62 SK and AM62 SIP SK
+            - ``k3-am62-lp-sk-microtips-mf101hie-panel.dtbo``, use this for Microtips MF-101HIEBCAF0 display on AM62 LP SK
+            - ``k3-am62x-sk-microtips-mf103hie-lcd2.dtbo``, use this for Microtips MF-103HIEB0GA0 display
+
+.. ifconfig:: CONFIG_part_variant in ('AM62PX')
+
+    .. list-table::
+        :header-rows: 1
+        :widths: 40 60
+
+        * - Interface
+          - Overlay to apply
+        * - HDMI
+          - None (default)
+        * - OLDI
+          -
+            - ``k3-am62p5-sk-microtips-mf101hie-panel.dtbo``, use this for Microtips MF-101HIEBCAF0 display
+            - ``k3-am62p5-sk-microtips-mf103hie-lcd2.dtbo``, use this for Microtips MF-103HIEB0GA0 display
+        * - DSI
+          -
+            - ``k3-am62p5-sk-dsi-rpi-7inch-panel.dtbo``, use this for Raspberry Pi 7-inch DSI display
+            - ``k3-am62p5-sk-microtips-mf070zima-lcd3.dtbo``, use this for SK-LCD3 (Microtips MF-070ZIMA) display
+
+.. ifconfig:: CONFIG_part_variant in ('AM62AX')
+
+    .. list-table::
+        :header-rows: 1
+        :widths: 40 60
+
+        * - Interface
+          - Overlay to apply
+        * - HDMI
+          - None (default)
+
+.. ifconfig:: CONFIG_part_variant in ('AM62LX')
+
+    .. list-table::
+        :header-rows: 1
+        :widths: 40 60
+
+        * - Interface
+          - Overlay to apply
+        * - HDMI
+          - None (default)
+        * - DSI
+          -
+            - ``k3-am62l3-evm-dsi-rpi-7inch-panel.dtbo``, use this for Raspberry Pi 7-inch DSI display
+            - ``k3-am62l3-evm-microtips-mf070zima-lcd3.dtbo``, use this for SK-LCD3 (Microtips MF-070ZIMA) display
+
 Driver Architecture
 ===================
 
