@@ -24,7 +24,7 @@ status for all packages included in this release. The manifest can be
 found on the SDK download page.
 
 ****************
-Release 12.00.00
+Release 12.00.01
 ****************
 
 Released on December 2026
@@ -32,11 +32,15 @@ Released on December 2026
 What's new
 ==========
 
-This is the first release based on Android 17:
+This release is based on Android 17:
 
 * Android 17 and Android 17 Car
 * Linux kernel 6.18.32
 * U-Boot 2026.01
+
+Changes since 12.00.00:
+
+* Add the DP83867 Ethernet PHY driver to the kernel
 
 Release Features
 ================

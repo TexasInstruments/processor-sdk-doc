@@ -21,7 +21,7 @@ Fetching Bootloader, Kernel, and Android
 
       $ export YOUR_PATH=~/src/
       $ mkdir ${YOUR_PATH}/ti-bootloader-aosp/ && cd $_
-      $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00_Bootloader.xml
+      $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00_01_Bootloader.xml
       $ repo sync
 
 - Kernel:
@@ -29,7 +29,7 @@ Fetching Bootloader, Kernel, and Android
    .. code-block:: console
 
       $ mkdir ${YOUR_PATH}/ti-kernel-aosp/ && cd $_
-      $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00_Kernel.xml
+      $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00_01_Kernel.xml
       $ repo sync
 
 - Android:
@@ -38,7 +38,7 @@ Fetching Bootloader, Kernel, and Android
 
       $ export YOUR_PATH=~/src/
       $ mkdir ${YOUR_PATH}/ti-aosp-17 && cd $_
-      $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00.xml
+      $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00_01.xml
       $ repo sync
 
 Build Secure Bootloaders
