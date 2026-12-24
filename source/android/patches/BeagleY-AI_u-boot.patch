@@ -1,0 +1,130 @@
+diff --git a/arch/arm/dts/k3-am67a-beagley-ai-u-boot.dtsi b/arch/arm/dts/k3-am67a-beagley-ai-u-boot.dtsi
+index 0e810e7f..4017089d 100644
+--- a/arch/arm/dts/k3-am67a-beagley-ai-u-boot.dtsi
++++ b/arch/arm/dts/k3-am67a-beagley-ai-u-boot.dtsi
+@@ -38,6 +38,7 @@
+ 
+ &usbss0 {
+ 	bootph-pre-ram;
++	status = "okay";
+ };
+ 
+ &usb0 {
+diff --git a/board/beagle/beagley-ai/beagley-ai.env b/board/beagle/beagley-ai/beagley-ai.env
+index 70afbf97..1840c7c8 100644
+--- a/board/beagle/beagley-ai/beagley-ai.env
++++ b/board/beagle/beagley-ai/beagley-ai.env
+@@ -23,3 +23,35 @@ bootdir=/boot
+ rd_spec=-
+ 
+ rproc_fw_binaries= 0 /lib/firmware/j722s-mcu-r5f0_0-fw 2 /lib/firmware/j722s-main-r5f0_0-fw 3 /lib/firmware/j722s-c71_0-fw 4 /lib/firmware/j722s-c71_1-fw
++
++#if CONFIG_BOOTMETH_ANDROID
++partitions=name=bootloader,start=4M,size=8M,type=c12a7328-f81f-11d2-ba4b-00a0c93ec93b,bootable,uuid=${uuid_gpt_bootloader};
++partitions+=name=misc,start=22M,size=512K,uuid=${uuid_gpt_misc};
++partitions+=name=frp,size=512K,uuid=${uuid_gpt_frp};
++partitions+=name=boot_a,size=40M,uuid=${uuid_gpt_boot_a};
++partitions+=name=boot_b,size=40M,uuid=${uuid_gpt_boot_b};
++partitions+=name=vendor_boot_a,size=32M,uuid=${uuid_gpt_vendor_boot_a};
++partitions+=name=vendor_boot_b,size=32M,uuid=${uuid_gpt_vendor_boot_b};
++partitions+=name=init_boot_a,size=8M,uuid=${uuid_gpt_init_boot_a};
++partitions+=name=init_boot_b,size=8M,uuid=${uuid_gpt_init_boot_b};
++partitions+=name=dtbo_a,size=8M,uuid=${uuid_gpt_dtbo_a};
++partitions+=name=dtbo_b,size=8M,uuid=${uuid_gpt_dtbo_b};
++partitions+=name=vbmeta_a,size=64K,uuid=${uuid_gpt_vbmeta_a};
++partitions+=name=vbmeta_b,size=64K,uuid=${uuid_gpt_vbmeta_b};
++partitions+=name=vbmeta_vendor_dlkm_a,size=64K,uuid=${uuid_gpt_vbmeta_vendor_dlkm_a};
++partitions+=name=vbmeta_vendor_dlkm_b,size=64K,uuid=${uuid_gpt_vbmeta_vendor_dlkm_b};
++partitions+=name=vbmeta_system_dlkm_a,size=64K,uuid=${uuid_gpt_vbmeta_system_dlkm_a};
++partitions+=name=vbmeta_system_dlkm_b,size=64K,uuid=${uuid_gpt_vbmeta_system_dlkm_b};
++partitions+=name=super,size=4608M,uuid=${uuid_gpt_super};
++partitions+=name=metadata,size=64M,uuid=${uuid_gpt_metadata};
++partitions+=name=persist,size=32M,uuid=${uuid_gpt_persist};
++partitions+=name=userdata,size=-,uuid=${uuid_gpt_userdata}
++
++fastboot.partition-type:metadata=f2fs
++
++bootmeths=android
++vendor_boot_comp_addr_r=0xd0000000
++init_boot_comp_addr_r=0xd2000000
++bootcmd=bootflow scan -lb
++adtb_idx=2
++#endif
+diff --git a/configs/am67a_beagley_ai_a53_android.config b/configs/am67a_beagley_ai_a53_android.config
+new file mode 100644
+index 00000000..66af8492
+--- /dev/null
++++ b/configs/am67a_beagley_ai_a53_android.config
+@@ -0,0 +1,32 @@
++# Defconfig fragment for enabling Android boot flow
++# to apply on top of am62x_evm_a53_defconfig or am62x_lpsk_a53_defconfig
++# Enable fastboot
++CONFIG_USB_FUNCTION_FASTBOOT=y
++CONFIG_FASTBOOT_BUF_ADDR=0xC0000000
++CONFIG_FASTBOOT_BUF_SIZE=0x2F000000
++CONFIG_FASTBOOT_FLASH=y
++CONFIG_FASTBOOT_FLASH_MMC_DEV=1
++CONFIG_CMD_GPT=y # Needed for FASTBOOT_CMD_OEM_FORMAT
++CONFIG_CMD_GPT_RENAME=y
++CONFIG_RANDOM_UUID=y # Needed for FASTBOOT_CMD_OEM_FORMAT
++CONFIG_FASTBOOT_CMD_OEM_FORMAT=y
++# Enable Android boot flow
++CONFIG_BOOTMETH_ANDROID=y
++CONFIG_ANDROID_AB=y
++CONFIG_SYS_BOOTM_LEN=0x4000000
++CONFIG_SYS_MALLOC_LEN=0x08000000
++CONFIG_AVB_VERIFY=y
++CONFIG_LIBAVB=y
++CONFIG_CMD_ADTIMG=y
++CONFIG_CMD_ABOOTIMG=y
++CONFIG_CMD_AB_SELECT=y
++CONFIG_CMD_AVB=y
++# Disable OP-TEE AVB TA support
++# CONFIG_OPTEE_TA_AVB is not set
++# No persistent env storage - use default environment
++CONFIG_DEFAULT_ENV_IS_RW=y
++CONFIG_ENV_SIZE=0x20000
++CONFIG_ENV_IS_NOWHERE=y
++CONFIG_SPL_ENV_IS_NOWHERE=y
++# Disable splashscreen
++#include <configs/am62x_evm_prune_splashscreen.config>
+diff --git a/configs/am67a_beagley_ai_a53_defconfig b/configs/am67a_beagley_ai_a53_defconfig
+index db6a2ed4..d65c4fda 100644
+--- a/configs/am67a_beagley_ai_a53_defconfig
++++ b/configs/am67a_beagley_ai_a53_defconfig
+@@ -113,6 +113,7 @@ CONFIG_DM_REGULATOR_GPIO=y
+ CONFIG_SPL_DM_REGULATOR_GPIO=y
+ CONFIG_DM_REGULATOR_TPS65219=y
+ CONFIG_K3_SYSTEM_CONTROLLER=y
++CONFIG_REMOTEPROC_TI_K3_ARM64=y
+ CONFIG_RESET_TI_SCI=y
+ CONFIG_DM_SERIAL=y
+ CONFIG_SOC_DEVICE=y
+diff --git a/configs/am67a_beagley_ai_r5_defconfig b/configs/am67a_beagley_ai_r5_defconfig
+index ee3764bd..500073a9 100644
+--- a/configs/am67a_beagley_ai_r5_defconfig
++++ b/configs/am67a_beagley_ai_r5_defconfig
+@@ -44,6 +44,7 @@ CONFIG_SPL_DM_MAILBOX=y
+ CONFIG_SPL_DM_RESET=y
+ CONFIG_SPL_POWER_DOMAIN=y
+ CONFIG_SPL_RAM_DEVICE=y
++CONFIG_SPL_REMOTEPROC=y
+ CONFIG_SPL_THERMAL=y
+ CONFIG_SPL_YMODEM_SUPPORT=y
+ CONFIG_HUSH_PARSER=y
+@@ -51,6 +52,7 @@ CONFIG_CMD_ASKENV=y
+ CONFIG_CMD_DFU=y
+ CONFIG_CMD_GPT=y
+ CONFIG_CMD_MMC=y
++CONFIG_CMD_REMOTEPROC=y
+ # CONFIG_CMD_SETEXPR is not set
+ CONFIG_CMD_TIME=y
+ CONFIG_CMD_FAT=y
+@@ -90,6 +92,7 @@ CONFIG_PINCTRL_SINGLE=y
+ CONFIG_POWER_DOMAIN=y
+ CONFIG_TI_POWER_DOMAIN=y
+ CONFIG_K3_SYSTEM_CONTROLLER=y
++CONFIG_REMOTEPROC_TI_K3_ARM64=y
+ CONFIG_RESET_TI_SCI=y
+ CONFIG_SPECIFY_CONSOLE_INDEX=y
+ CONFIG_DM_SERIAL=y
