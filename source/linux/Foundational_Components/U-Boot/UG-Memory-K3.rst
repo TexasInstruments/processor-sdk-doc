@@ -775,12 +775,12 @@ Boot Linux from USB storage
 
 .. ifconfig:: CONFIG_part_family in ('AM62X_family')
 
-   To load the Linux kernel, Device Tree and the Root file system from USB Mass storage
-   device, the following changes are required to be done:
+   Loading the Linux kernel, Device Tree and the Root file system from USB Mass storage
+   device requires the following changes:
 
-   - U-Boot
+   - **U-Boot**
 
-      - In U-Boot the USB controller can be used in either host or peripheral mode. For
+      - In U-Boot, the USB controller can be used in either host or peripheral mode. For
         booting to Linux kernel from USB storage device, the USB port is to be set as host.
       - By default, on AM625-SK board the zero instance of USB connected to the Type C
         port, is set to peripheral mode and the first instance of USB connected to the Type
@@ -789,45 +789,135 @@ Boot Linux from USB storage
         are required to be built, if zeroth instance is used. Refer to note in section
         :ref:`uboot-configure-usb-in-host-mode`
 
-   - Linux
+   - **Linux**
 
-      - In Linux, by default the USB subsystem is built as modules. For booting from USB
-        mass storage device, USB subsytem is required to be built into the image. This can be
-        done by making the following changes in the configuration used for building kernel:
+      -  In Linux, by default the USB subsystem is built as modules. For booting from USB
+         mass storage device, USB subsytem is required to be built into the image. This can be
+         done by making the following changes in the configuration used for building kernel:
 
-      .. code-block:: Kconfig
+         .. code-block:: Kconfig
 
-         CONFIG_USB_COMMON=y
-         CONFIG_USB=y
-         CONFIG_USB_XHCI_HCD=y
-         CONFIG_USB_XHCI_PCI=y
-         CONFIG_USB_XHCI_PLATFORM=y
-         CONFIG_USB_STORAGE=y
-         CONFIG_USB_DWC3=y
-         CONFIG_USB_DWC3_AM62=y
-         CONFIG_USB_GADGET=y
-         CONFIG_TYPEC=y
-         CONFIG_TYPEC_TPS6598X=y
-         CONFIG_USB_ROLE_SWITCH=y
+            CONFIG_USB_COMMON=y
+            CONFIG_USB=y
+            CONFIG_USB_XHCI_HCD=y
+            CONFIG_USB_XHCI_PCI=y
+            CONFIG_USB_XHCI_PLATFORM=y
+            CONFIG_USB_STORAGE=y
+            CONFIG_USB_DWC3=y
+            CONFIG_USB_DWC3_AM62=y
+            CONFIG_USB_GADGET=y
+            CONFIG_TYPEC=y
+            CONFIG_TYPEC_TPS6598X=y
+            CONFIG_USB_ROLE_SWITCH=y
+
+      -  By default, the USB0 port (Type-C) is configured in peripheral mode in the Linux
+         device tree. To boot from a USB mass storage device connected to USB0, apply the
+         following device tree change so that USB0 operates as a USB 2.0 host port, and
+         rebuild the device tree blob:
+
+         .. code-block:: diff
+
+            diff --git a/arch/arm64/boot/dts/ti/k3-am62x-sk-common.dtsi b/arch/arm64/boot/dts/ti/k3-am62x-sk-common.dtsi
+            index 42afc3a52..4700aae4a 100644
+            --- a/arch/arm64/boot/dts/ti/k3-am62x-sk-common.dtsi
+            +++ b/arch/arm64/boot/dts/ti/k3-am62x-sk-common.dtsi
+            @@ -529,6 +529,7 @@ &usbss1 {
+             &usb0 {
+                     bootph-all;
+                     usb-role-switch;
+            +        dr_mode = "host";
+
+                     port {
+                             usb0_hs_ep: endpoint {
+
+         .. note::
+
+            This change must be applied to both the U-Boot device tree (see
+            `Configuring USB in Host Mode`_) and the Linux device tree. The two are
+            configured independently, and the U-Boot setting does not carry over to Linux.
 
    **Copying the images to USB storage device**
 
       - After making the required changes mentioned above, build the kernel, device tree
         file and modules.
       - The USB Mass storage device should have the rootfs as the second
-        partition with ext4 file system. The following images should be in /boot/ directory:
+        partition with ext4 file system. The following images should be in :file:`/boot` directory:
 
          #. Linux kernel **Image**
-         #. Device tree (dtb) file
+         #. Device tree blob (dtb) file
 
    **Run usbboot**
 
-      - During boot, cancel the autoboot at U-Boot and run the following command at u-boot
-        prompt:
+      By default, the U-Boot environment does not define a ``usbboot`` command.
+      Add the following environment variables to the board environment file
+      (:file:`board/ti/am62x/am62x.env`), rebuild and use the A53 U-Boot.
+
+      .. code-block:: diff
+
+         diff --git a/board/ti/am62x/am62x.env b/board/ti/am62x/am62x.env
+         index c80ad8e1..b7946243 100644
+         --- a/board/ti/am62x/am62x.env
+         +++ b/board/ti/am62x/am62x.env
+         @@ -30,3 +30,24 @@ splashsource=mmc
+          #include <env/ti/android.env>
+          adtb_idx=0
+          #endif
+         +
+         +args_usb=part uuid usb ${bootpart} uuid;
+         +	setenv bootargs console=${console} ${optargs} root=PARTUUID=${uuid} rw rootwait
+         +init_usb=run args_all args_usb
+         +get_fdt_usb=load usb ${bootpart} ${fdtaddr} ${bootdir}/dtb/${fdtfile}
+         +get_overlay_usb=
+         +	fdt address ${fdtaddr};
+         +	fdt resize 0x100000;
+         +	for overlay in $name_overlays;
+         +	do;
+         +	load usb ${bootpart} ${dtboaddr} ${bootdir}/dtb/${overlay} && fdt apply ${dtboaddr};
+         +	done;
+         +get_kern_usb=load usb ${bootpart} ${loadaddr} ${bootdir}/${name_kern}
+         +usbboot=setenv boot usb;
+         +	setenv bootpart 0:2;
+         +	usb start;
+         +	run init_usb;
+         +	run get_kern_usb;
+         +	run get_fdt_usb;
+         +	run get_overlay_usb;
+         +	run run_kern;
+
+      .. important::
+
+         Drop any variable from the patch that is already defined in your
+         environment (for example ``args_usb``), and adjust ``root=`` and
+         ``bootpart`` to match the partition layout of your USB drive.
+
+      During boot, cancel the autoboot at the U-Boot prompt and run the
+      following command:
 
          .. code-block:: console
 
             => run usbboot
+
+      **Manual steps (without modifying the environment)**
+
+      If the environment is not modified, the same boot can be performed manually
+      from the U-Boot prompt. The USB drive must use the same layout as the SDK
+      SD card image: a FAT boot partition (partition 1) and an ext4 root
+      filesystem partition (partition 2). The kernel ``Image`` and the device
+      tree blob are loaded from the ``/boot`` directory of the ext4 partition.
+
+         .. code-block:: console
+
+            => usb start
+            => usb storage
+            => ls usb 0:2 /boot
+            => load usb 0:2 ${loadaddr} /boot/Image
+            => load usb 0:2 ${fdtaddr} /boot/<board>.dtb
+            => setenv bootargs console=ttyS2,115200n8 root=/dev/sda2 rootwait
+            => booti ${loadaddr} - ${fdtaddr}
+
+      Replace ``<board>.dtb`` with the device tree for your board, and update
+      the console and root device to match your setup. For example, on the
+      AM625-SK use ``/boot/dtb/ti/k3-am625-sk.dtb``.
 
 .. ifconfig:: CONFIG_part_family in ('AM64X_family')
 
