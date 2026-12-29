@@ -28,7 +28,7 @@ Prerequisites
    Please be sure that you have the same version number
    for both Processor SDK RTOS and Linux.
 
-Please refer to `Understanding inter-processor communication (IPC) <https://software-dl.ti.com/mcu-plus-sdk/esd/AM62X/latest/exports/docs/api_guide_am62x/IPC_GUIDE.html>`__ section from MCU+ SDK documentation for M4F IPC architecture and builds.
+Please refer to `Understanding inter-processor communication (IPC) <https://software-dl.ti.com/mcu-plus-sdk/esd/AM62X/12_02_00_28/exports/docs/api_guide_am62x/developer_guides/ipc.html>`__ section from MCU+ SDK documentation for M4F IPC architecture and builds.
 
 Typical Boot Flow on AM62x for ARM Linux users
 ----------------------------------------------
