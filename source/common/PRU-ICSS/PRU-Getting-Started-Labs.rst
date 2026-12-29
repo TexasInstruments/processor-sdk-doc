@@ -46,7 +46,7 @@ The PRU Getting Started Labs demonstrate:
 
    #. Select "Download options" -> "Documentation". Click the link to the
       latest SDK documentation. (AM64x example for MCU+ SDK:
-      https://software-dl.ti.com/mcu-plus-sdk/esd/AM64X/latest/exports/docs/api_guide_am64x/index.html)
+      https://software-dl.ti.com/mcu-plus-sdk/esd/AM64X/12_02_00_29/exports/docs/api_guide_am64x/index.html)
 
    #. If using an SDK that is not the latest SDK, it is suggested to use that
       release's SDK documentation instead of the latest SDK documentation.

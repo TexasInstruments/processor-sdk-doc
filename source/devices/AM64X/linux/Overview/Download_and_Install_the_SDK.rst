@@ -89,11 +89,11 @@ Double click on the installer to begin installation.
 .. note::
    Processor SDK Linux AM64x contains only the Linux specific source and application intended
    to runs on A53/Linux core. For R5F and RTOS/NO-RTOS side source and applications, refer **MCU+ SDK**
-   package `[Use Link] <https://software-dl.ti.com/mcu-plus-sdk/esd/AM64X/latest/exports/docs/api_guide_am64x/index.html>`__.
+   package `[Use Link] <https://software-dl.ti.com/mcu-plus-sdk/esd/AM64X/12_02_00_29/exports/docs/api_guide_am64x/index.html>`__.
 
 **Instructions to set-up CCS**
 
--  Refer `[Use Link] <https://software-dl.ti.com/mcu-plus-sdk/esd/AM64X/latest/exports/docs/api_guide_am64x/CCS_SETUP_PAGE.html>`__
+-  Refer `[Use Link] <https://software-dl.ti.com/mcu-plus-sdk/esd/AM64X/12_02_00_29/exports/docs/api_guide_am64x/CCS_SETUP_PAGE.html>`__
 
 Latest AM64x development downloads – CI/CD
 -------------------------------------------

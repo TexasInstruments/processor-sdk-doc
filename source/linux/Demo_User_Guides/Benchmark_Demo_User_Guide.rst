@@ -169,9 +169,9 @@ will then be displayed on the GUI every second.
 Build Baremetal Demos and Update SD card
 ========================================
 
-#. Install MCU+ SDK `[Use Link] <https://software-dl.ti.com/mcu-plus-sdk/esd/AM64X/latest/exports/docs/api_guide_am64x/SDK_DOWNLOAD_PAGE.html>`__.
+#. Install MCU+ SDK `[Use Link] <https://software-dl.ti.com/mcu-plus-sdk/esd/AM64X/12_02_00_29/exports/docs/api_guide_am64x/SDK_DOWNLOAD_PAGE.html>`__.
    Refer MCU+ SDK benchmark demo user guide
-   `[Use Link] <https://software-dl.ti.com/mcu-plus-sdk/esd/AM64X/latest/exports/docs/api_guide_am64x/EXAMPLE_BENCHMARKDEMO.html>`__
+   `[Use Link] <https://software-dl.ti.com/mcu-plus-sdk/esd/AM64X/12_02_00_29/exports/docs/api_guide_am64x/EXAMPLE_BENCHMARKDEMO.html>`__
    on how to build demos.
 
 #. Once the R5F binaries are available, copy them to Linux file system in folder :file:`/lib/firmware/mcusdk-benchmark_demo/`.
