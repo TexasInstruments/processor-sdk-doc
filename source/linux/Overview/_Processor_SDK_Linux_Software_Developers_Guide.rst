@@ -6,6 +6,11 @@ available, embedded Linux. We are always striving to improve this
 product. Please let us know if you have ideas or
 suggestions at `E2E <https://e2e.ti.com/>`__.
 
+.. rubric:: AI-assisted development
+   :name: ti-agentic-skills
+
+Use AI coding assistants to move from Linux SDK setup to a working, customized application faster. TI Agentic Skills brings Processor SDK Linux guidance into your development workflow, helping you find the right documentation, build and customize kernel, U-Boot, and Yocto software, and troubleshoot your target. Use the repository tag that matches your Processor SDK release, then get started at the `TI Agentic Skills repository <https://github.com/TexasInstruments/ti-agentic-skills>`__. Review generated changes and validate them on your hardware.
+
 .. ifconfig:: CONFIG_sdk in ('SITARA')
 
    .. list-table::

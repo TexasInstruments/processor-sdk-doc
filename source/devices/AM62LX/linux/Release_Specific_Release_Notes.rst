@@ -47,10 +47,10 @@ found on the SDK download page or in the installed directory as indicated below.
 -  Linux Manifest:  :file:`<PSDK_PATH>/manifest/software_manifest.htm`
 -  Debian Manifest:
 
-   -  `AM62Lx non-RT 12.01.00.05.03
-      <https://dr-download.ti.com/software-development/software-development-kit-(sdk)/MD-YjEeNKJJjt/12.01.00.05.03/software_manifest_debian_tmds62levm_tmds62levm.htm>`__
-   -  `AM62Lx RT 12.01.00.05.03
-      <https://dr-download.ti.com/software-development/software-development-kit-(sdk)/MD-pksc0x1Akk/12.01.00.05.03/software_manifest_debian_tmds62levm_tmds62levm-rt.htm>`__
+   -  `AM62Lx non-RT 12.02.00.07.05
+      <https://dr-download.ti.com/software-development/software-development-kit-sdk/MD-YjEeNKJJjt/12.02.00.07.05/software_manifest_debian_tmds62levm.html>`__
+   -  `AM62Lx RT 12.02.00.07.05
+      <https://dr-download.ti.com/software-development/software-development-kit-sdk/MD-pksc0x1Akk/12.02.00.07.05/software_manifest_debian_tmds62levm.html>`__
 
 Software Bill of Materials (SBOM)
 =================================
@@ -72,6 +72,7 @@ What's new
 
   - Third 2026 LTS Reference Release Including RT combined branch model
   - Important Bug Fixes on top of Processor SDK 12.01.00.05.03 Release.
+  - :ref:`AI-assisted development <ti-agentic-skills>`: explore SDK documentation, configure software, and debug workflows using AI coding assistants.
   - Review Issue Tracker Section for the new fixes.
   - Support for multiple Linux distributions, such as Yocto, Debian and Buildroot
   - Security: Full Secure Boot Chain on HS-SE

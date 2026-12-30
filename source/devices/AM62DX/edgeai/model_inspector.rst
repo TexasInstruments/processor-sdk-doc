@@ -9,8 +9,9 @@ open in a web browser. It shows the parts of your model that run on the C7x™ N
 Processing Unit (NPU), how much accuracy the compiled model keeps, and where its
 time and memory go. It runs on the
 x86 PC, uses the same edgeai-tidlrunner installation described in
-:ref:`Setup <edgeai-am62d-setup>`, and is created by the same commands you use to
-:ref:`compile and evaluate <edgeai_compile_evaluate>` a model.
+:ref:`Setup <edgeai-am62d-setup>`, and is created by the same
+:ref:`edgeai-tidlrunner commands <edgeai_tidlrunner>` you use to compile and
+evaluate a model.
 
 ********
 Overview

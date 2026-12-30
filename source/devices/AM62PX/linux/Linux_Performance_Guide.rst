@@ -773,3 +773,87 @@ Listed for each algorithm are the code snippets used to run each
 .. code-block:: console
 
     time -v openssl speed -elapsed -evp aes-128-cbc
+
+*********************
+Low Power Performance
+*********************
+
+Power Performance
+=================
+
+.. csv-table:: I/O Only + DDR Power Performance
+   :header: "Rail name","Rail voltage(V)","Power (mW)"
+
+   "vdd_core","0.85","0.00"
+   "vddr_core","0.85","0.00"
+   "soc_dvdd_3v3","3.30","2.33"
+   "soc_dvdd_1v8","1.80","8.25"
+   "vdda_1v8","1.80","0.11"
+   "vdd_lpddr4","1.10","3.73"
+   "Total"," ","14.41"
+
+.. csv-table:: DeepSleep Power Performance
+   :header: "Rail name","Rail voltage(V)","Power (mW)"
+
+   "vdd_core","0.85","16.85"
+   "vddr_core","0.85","1.42"
+   "soc_dvdd_3v3","3.30","6.43"
+   "soc_dvdd_1v8","1.80","2.79"
+   "vdda_1v8","1.80","2.68"
+   "vdd_lpddr4","1.10","3.71"
+   "Total"," ","33.88"
+
+.. csv-table:: MCU Only Power Performance
+   :header: "Rail name","Rail voltage(V)","Power (mW)"
+
+   "vdd_core","0.85","154.68"
+   "vddr_core","0.85","2.04"
+   "soc_dvdd_3v3","3.30","8.82"
+   "soc_dvdd_1v8","1.80","2.79"
+   "vdda_1v8","1.80","10.75"
+   "vdd_lpddr4","1.10","3.23"
+   "Total"," ","182.33"
+
+Partial I/O Data
+- All voltage rails were measured to be near 0V
+
+.. note::
+
+   The power consumption on the vdda_1v8 rail does not include an
+   oscillator on the rail that has significant current consumption.
+
+.. note::
+
+   The measurements shown are from an AM62Px SK rev E1-1. Results may vary based off of the board revision being used.
+   For the most accurate power measurements, use the latest TIVA firmware.
+
+Further optimizations are possible for these low power modes. Please refer to the AM62x Power Consumption App Note (https://www.ti.com/lit/pdf/spradg1)
+
+Resume Latency Performance
+==========================
+
+.. csv-table:: LPM Resume Latency Performance
+   :header: "Low Power Mode","Total Resume Latency (ms)"
+
+   "I/O Only + DDR", "770"
+   "DeepSleep", "164"
+   "MCU Only", "103"
+
+The performance numbers are measured without the Linux printk logs. To remove the
+Linux printk logs, run the following commands in the terminal:
+
+.. code:: console
+
+   # Detach kernel serial console
+   consoles=$(find /sys/bus/platform/devices/*.serial/ -name console)
+   for console in ${consoles}; do
+        echo -n N > ${console}
+   done
+
+
+.. note::
+
+   The measurements shown are from an AM62Px SK rev E1-1 using the default SDK
+   with no extra optimizations.
+
+Further optimizations are possible for these low power modes. Please refer to the AM62x Power Consumption App Note (https://www.ti.com/lit/pdf/spradg1)

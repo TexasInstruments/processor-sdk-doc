@@ -235,8 +235,7 @@ which you can start development.
 
    .. ifconfig:: CONFIG_sdk in ('SITARA')
 
-       Use the :doc:`Create SD Card <Processor_SDK_Linux_create_SD_card>`,
-       or **One-time Program EVM for K2H/K2K, K2E, and K2L** - following directions for :doc:`Program EVM User Guide <Program_EVM>`
+       Use the :doc:`Create SD Card <Processor_SDK_Linux_create_SD_card>`.
 
    .. ifconfig:: CONFIG_sdk in ('JACINTO','j7_foundational')
 
@@ -257,14 +256,6 @@ which you can start development.
       If using a virtual machine as your Linux host, you may need to import
       the SD Card reader into your virtual machine (disconnect it from the
       host and connect it to the VM so that the Linux VM can see it).
-
-   .. ifconfig:: CONFIG_sdk in ('SITARA')
-
-       .. note::
-          For K2H/K2K, K2E, and K2L platforms which are not using SD card,
-          one-time EVM programming is needed if u-boot has not been loaded
-          before or the previous u-boot is somehow corrupted. Please see
-          details at `Program EVM User Guide <Program_EVM.html>`__.
 
 #. **Configure your development environment**
 
@@ -287,13 +278,6 @@ which you can start development.
 
 #. **Use the SD Card to boot the target board** properly connected for
    your development environment.
-
-   .. ifconfig:: CONFIG_sdk in ('SITARA')
-
-       .. note::
-          This is not applicable to K2H/K2K, K2E, and K2L platforms. For those
-          platforms, power up the EVM and stop at the U-boot prompt as
-          described in `Program EVM User Guide <Program_EVM.html>`__
 
 #. **Run the Setup Script**
 

@@ -164,6 +164,8 @@ I/O Only Plus DDR
          root@<machine>:~# echo disabled > /sys/devices/platform/bus@f0000/f900000.dwc3-usb/power/wakeup
          root@<machine>:~# echo disabled > /sys/devices/platform/bus@f0000/f910000.dwc3-usb/power/wakeup
 
+      Then, configure PMIC register bit to turn off only selected rails for this mode.
+
    .. ifconfig:: CONFIG_part_variant in ('AM62PX')
 
       .. code-block:: console
@@ -174,8 +176,6 @@ I/O Only Plus DDR
          root@<machine>:~# echo disabled > /sys/devices/platform/bus@f0000/f900000.usb/power/wakeup
          root@<machine>:~# echo disabled > /sys/devices/platform/bus@f0000/f910000.usb/power/wakeup
 
-   .. rubric:: Then, configure PMIC register bit to turn off only selected rails for this mode.
-
    .. ifconfig:: CONFIG_part_variant in ('AM62AX')
 
       .. code-block:: console
@@ -184,11 +184,13 @@ I/O Only Plus DDR
 
       The register write has been done to enable PMIC to enter `PMIC S2R <https://www.ti.com/lit/ug/slvucm3/slvucm3.pdf>`_ .
 
-   .. ifconfig:: CONFIG_part_variant in ('AM62D')
+   .. ifconfig:: CONFIG_part_variant in ('AM62DX')
 
       .. code-block:: console
 
          root@<machine>:~# i2cset -f -y -m 0xFF -r -a 0 0x48 0x86 0x2
+
+      The register write has been done to enable PMIC to enter `PMIC S2R <https://www.ti.com/lit/ug/slvucm3/slvucm3.pdf>`_ .
 
    .. rubric:: Now, the SoC can be suspended using the following command:
 

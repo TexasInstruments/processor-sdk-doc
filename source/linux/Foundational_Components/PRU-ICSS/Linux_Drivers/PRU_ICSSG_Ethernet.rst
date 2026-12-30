@@ -44,7 +44,7 @@ Features supported
 - Different MII modes for Real-Time Ethernet ports (MII_G_RT1 and MII_G_RT2) on different PRU_ICSSG instances. For example, MII on a PRU_ICSSG1 port, and RGMII on a PRU_ICSSG2 port, is supported.
 - IRQ Coalescing also known as interrupt pacing.
 - Multi-cast HW filtering
-- XDP Native Mode and XDP Generic Mode
+- XDP Native Mode, XDP Generic Mode and Zero-copy mode
 - Cut Through forwarding
 - PHY Interrupt mode for ICSSG2
 - Multicast filtering support for VLAN interfaces
@@ -54,7 +54,6 @@ Features supported
 - VLAN HW filtering
 - All-multi mode is always enabled
 - Different MII modes for Real-Time Ethernet ports (MII_G_RT1 and MII_G_RT2) on a single PRU_ICSSG instance. For example, MII_G_RT1=MII and MII_G_RT2=RGMII.
-- XDP with Zero-copy mode
 
 Driver Configuration
 ####################
@@ -713,8 +712,8 @@ To turn off PPS,
 XDP
 ###
 
-The PRU_ICSSG Ethernet driver supports Native XDP as well as Generic XDP. XDP with Zero-copy mode is not supported yet.
-For detailed setup and how to test XDP please refer to :ref:`pru_icssg_xdp`.
+The PRU_ICSSG Ethernet driver supports Native XDP, Generic XDP, and Zero-copy mode.
+Refer to :ref:`kernel_xdp` for more details.
 
 
 Tips
@@ -990,3 +989,82 @@ Starting from Processor SDK v11.01, the ICSSG PRUETH driver reads firmware names
 
 For more details, refer to the upstream commit:
 https://patch.msgid.link/20250613064547.44394-1-danishanwar@ti.com
+
+RX Network Flow Classification (Multi-RX Flow Support)
+#######################################################
+
+The ICSSG driver supports multiple independent RX flows per EMAC with dynamic
+packet steering based on EtherType patterns. Up to 8 RX flows are available on
+AM64X, each with dedicated NAPI polling and interrupt handling.
+
+**Configure Multiple RX Flows**
+
+By default, a single RX flow is used. To enable multiple RX flows:
+
+.. code-block:: console
+
+   ip link set eth1 down
+   ethtool -L eth1 rx 8
+   ip link set eth1 up
+   ip addr add 192.168.1.100/24 dev eth1
+
+Verify configuration:
+
+.. code-block:: console
+
+   ethtool -l eth1
+   Channel parameters for eth1:
+   Pre-set maximums:
+   RX:         8
+   TX:         4
+   Other:      n/a
+   Combined:   n/a
+   Current hardware settings:
+   RX:         8
+   TX:         1
+   Other:      n/a
+   Combined:   n/a
+
+**Add RX Flow Classification Rules**
+
+Steer packets to specific RX flows based on EtherType. Syntax:
+
+.. code-block:: console
+
+   ethtool -N <dev> flow-type ether proto 0x<ethertype> action <flow>
+
+Where:
+
+- ``proto 0x<ethertype>`` - 16-bit EtherType (hex): IPv4 (0x0800), ARP (0x0806), IPv6 (0x86DD), VLAN (0x8100)
+- ``action <flow>`` - Target RX flow (0-7) or -1 to drop
+
+**Examples**
+
+Route IPv4 traffic to RX flow 2:
+
+.. code-block:: console
+
+   ethtool -N eth1 flow-type ether proto 0x0800 action 2
+
+**View, Modify, and Delete Rules**
+
+Display active rules:
+
+.. code-block:: console
+
+   # ethtool -n eth1
+   1 RX flow classifications:
+   [0]: flow-type ether proto 0x0800 action 2
+
+Delete a rule by index:
+
+.. code-block:: console
+
+   ethtool -N eth1 delete 0
+
+**Limitations**
+
+- Maximum 15 rules per EMAC (using FT3 filter slots 0-13, 15; slot 14 reserved)
+- EtherType matching only (no IP address, port, or protocol-level filtering)
+- Packets not matching any rule are delivered to RX flow 0 (default)
+

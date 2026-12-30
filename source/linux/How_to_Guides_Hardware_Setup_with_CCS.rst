@@ -10,9 +10,6 @@ Hardware EVM Setup
    ../../common/How_to_Guides/TMDX654_EVM_Hardware_Setup
    ../../common/How_to_Guides/AM572x_GP_EVM_Hardware_Setup
    ../../common/How_to_Guides/TMDXIDK5728_Hardware_Setup
-   ../../common/How_to_Guides/EVMK2H_Hardware_Setup
-   ../../common/How_to_Guides/ICE_AM335x_Hardware_Setup
-   ../../common/How_to_Guides/ICE_AMIC110_EVM_Hardware_Setup
    ../../common/How_to_Guides/J721E_EVM_Hardware_Setup
    ../../common/How_to_Guides/J7200_EVM_Hardware_Setup
    ../../common/How_to_Guides/J721S2_EVM_Hardware_Setup

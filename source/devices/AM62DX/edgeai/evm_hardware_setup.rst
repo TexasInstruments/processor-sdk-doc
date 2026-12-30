@@ -59,8 +59,15 @@ Set the BOOTMODE switches to SD card boot mode before powering on:
 Audio Connectors
 ----------------
 
-- Connect audio input source to J1 and J2 TRS 3.5mm Jacks (PCM6240 ADC input) (Refer Fig: 2.1)
-- Connect audio output to speakers/headphones via J3 and J4 TRS 3.5mm Jacks (TAD5212 DAC output)
+- Connect audio input source to J2A TRS 3.5mm Jacks (PCM6240 ADC input) (Refer Fig: 2.3)
+- Connect audio output to speakers/headphones via J3A TRS 3.5mm Jacks (TAD5212 DAC output)
+
+.. figure:: /images/audio_connectors.png
+   :height: 500
+   :width: 500
+   :align: center
+
+   AM62D EVM Audio Connectors (J2A Input and J3A Output)
 
 Software setup
 ==============

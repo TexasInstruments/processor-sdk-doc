@@ -31,7 +31,7 @@ Fetch the code using ``repo``:
 .. code-block:: console
 
    $ mkdir ${YOUR_PATH}/ti-bootloader-aosp/ && cd $_
-   $ repo init -u https://git.ti.com/git/android/manifest.git -b android16-release -m releases/RLS_11_00_01_Bootloader.xml
+   $ repo init -u https://git.ti.com/git/android/manifest.git -b android17-release -m releases/RLS_12_00_Bootloader.xml
    $ repo sync
 
 For more information about ``repo``, visit `Android's official
@@ -65,7 +65,7 @@ Build Instructions
           └── u-boot-release.img
 
    These binaries are valid for an AM62X SoC.
-   To build for other boards, look at :file:`build/config/boards`.
+   To build for other boards, check the ``build/config/boards`` folder.
    We can see the following valid combinations:
 
    .. ifconfig:: CONFIG_part_variant in ('AM62X')
@@ -108,9 +108,9 @@ Build Instructions
          * - am62p-sk.yaml
            - AM62Px board (regular eMMC boot)
 
-#. From :file:`out/am62x-sk/release`, copy the :file:`tiboot3.bin`, :file:`tispl.bin`
+#. From :file:`out/<board>/release`, copy the :file:`tiboot3.bin`, :file:`tispl.bin`
    and :file:`u-boot.img` generated to
-   :file:`${YOUR_PATH}/ti-aosp-16/vendor/ti/am62x/bootloader`.
+   ``${YOUR_PATH}/ti-aosp-17/vendor/ti/am62x/bootloader``.
 
    If not copied, the prebuilt bootloader binaries already present
    in :file:`vendor/ti/am62x/bootloader` will get used by :file:`flashall.sh` flashing script.
@@ -134,7 +134,7 @@ Build Instructions
 Release Instructions
 ********************
 
-In addition to building and copying manually to :file:`${YOUR_PATH}/ti-aosp-16`,
+In addition to building and copying manually to :file:`${YOUR_PATH}/ti-aosp-17`,
 it's also possible to automatically build **all supported variants** and copy them to Android.
 
 Assuming Android has already been downloaded following
@@ -143,7 +143,7 @@ Assuming Android has already been downloaded following
 .. code-block:: console
 
    $ cd ${YOUR_PATH}/ti-bootloader-aosp/
-   $ ./build/release_android.sh --aosp=${YOUR_PATH}/ti-aosp-16 --commit
+   $ ./build/release_android.sh --aosp=${YOUR_PATH}/ti-aosp-17 --commit
    # [...] lots of build logs later
 
 After that, rebuild Android by following :ref:`android-build-aosp` to use the new bootloaders.
@@ -151,3 +151,26 @@ After that, rebuild Android by following :ref:`android-build-aosp` to use the ne
 .. tip::
 
    To only release for a particular board, pass the ``--config`` option to :file:`release_android.sh`.
+
+.. ifconfig:: CONFIG_part_variant in ('AM62PX', 'AM67A')
+
+   .. rubric:: High-security enforced devices
+
+   The Android build outputs the HS-SE ``tiboot3`` (:file:`tiboot3-<board>-hs.bin`) and its
+   ``snagrecover`` configuration (:file:`<board>-hsse.yaml`), so you do not need a boot loader patch.
+
+   To flash an HS-SE device, use the ``-hsse.yaml`` file with ``snagrecover`` and pass the ``--hsse`` argument to :file:`flashall.sh` (see :ref:`android-flashing`):
+
+   .. ifconfig:: CONFIG_part_variant in ('AM62PX')
+
+      .. code-block:: console
+
+         $ snagrecover -s am625 -f ./am62px-sk-evm-hsse.yaml
+         $ sudo ./flashall.sh --board am62px-sk --hsse
+
+   .. ifconfig:: CONFIG_part_variant in ('AM67A')
+
+      .. code-block:: console
+
+         $ snagrecover -s am62p5 -f ./am67a-evm-hsse.yaml
+         $ sudo ./flashall.sh --board am67a-evm --hsse

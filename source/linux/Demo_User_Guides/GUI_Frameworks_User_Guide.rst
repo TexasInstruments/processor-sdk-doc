@@ -4,90 +4,107 @@
 GUI Frameworks
 ##############
 
-This document provides an overview of how to develop with different GUI frameworks on
-the |__PART_FAMILY_NAME__| platform. The SDK supports many GUI frameworks, including
-QT, Flutter and Slint. Use these frameworks to create rich graphical user interfaces
-for embedded applications.
+.. ifconfig:: CONFIG_part_variant in ('AM62X', 'AM62PX')
 
-See the :ref:`TI-Apps-Launcher-User-Guide-label` documentation for more information about Qt-based demos.
-This guide provides a brief overview of Flutter and Slint, along with instructions on how to build and run demos for each.
+   This document provides an overview of how to develop with different GUI frameworks on
+   the |__PART_FAMILY_NAME__| platform. The SDK supports many GUI frameworks, including
+   QT, Flutter and Slint. Use these frameworks to create rich graphical user interfaces
+   for embedded applications.
+
+   See the :ref:`TI-Apps-Launcher-User-Guide-label` documentation for more information about Qt-based demos.
+   This guide provides a brief overview of Flutter and Slint, along with instructions on how to build and run demos for each.
+
+.. ifconfig:: CONFIG_part_variant in ('AM62LX')
+
+   This document provides an overview of how to develop with Slint on the |__PART_FAMILY_NAME__| platform.
+   Slint is a lightweight GUI framework for embedded applications.
+   |__PART_FAMILY_NAME__| has no GPU, so Slint renders with the Skia software renderer.
+
+   For another GUI option on this platform, see the :ref:`TI-LVGL-Demo-User-Guide-label` documentation.
 
 ***************************
 How to Develop With Flutter
 ***************************
 
-About Flutter
-=============
-
-The `Flutter <https://flutter.dev/>`__ software development kit from Google is a popular
-open source framework for building natively compiled, multi-platform applications from a
-single codebase. It offers fast development cycles, expressive GUI, and excellent performance.
-
-Building with Flutter
-=====================
-
-Developers who want to use Flutter to build applications on TI embedded platforms,
-can follow the process described in the following steps:
-
-#. **Prepare your Yocto environment:**
-   Complete the one-time setup prerequisites listed in the |__SDK_FULL_NAME__| documentation at :ref:`building-the-sdk-with-yocto`.
-
-#. **Configure and build the SDK:**
-   The following commands will set up the necessary flutter layers(`meta-flutter <https://layers.openembedded.org/layerindex/branch/master/layer/meta-flutter/>`__) and build the image.
-
-   .. code-block:: console
-
-      # Set up the base SDK layers
-      git clone https://git.ti.com/git/arago-project/oe-layersetup.git tisdk
-      cd tisdk
-
-      # Replace <oeconfig-file> with the default oe-config file for the release
-      # uncomment the meta-flutter layer configuration in the selected <oeconfig-file>
-      ./oe-layertool-setup.sh -f configs/processor-sdk/<oeconfig-file>
-      cd build
-
-      # Add the flutter example demo package to the image
-      echo 'IMAGE_INSTALL:append = " flutter-wayland-client flutter-samples-material-3-demo"' >> conf/local.conf
-
-      # Source the environment and build the image
-      . conf/setenv
-      MACHINE=<machine> bitbake -k tisdk-default-image
+.. ifconfig:: CONFIG_part_variant in ('AM62LX')
 
    .. note::
 
-      See the :ref:`Yocto Layer Configuration <yocto-layer-configuration>` guide to find the
-      correct :file:`<oeconfig-file>` for the SDK release. Set the ``<machine>`` variable
-      to your target device as in :ref:`Build_Options`.
+      Flutter is not tested or supported on |__PART_FAMILY_NAME__|. For Flutter instructions,
+      refer to the GUI Frameworks guide of the AM62x or AM62Px Linux SDK documentation.
 
-#. **Flash the SD Card:**
-   Once the build is complete, flash the generated image at :file:`build/deploy-ti/images/<machine>/tisdk-default-image-<machine>.wic.xz`
-   on to a SD card. See :ref:`Flash an SD card <processor-sdk-linux-create-sd-card>` for instructions.
+.. ifconfig:: CONFIG_part_variant in ('AM62X', 'AM62PX')
 
-Running the Demo
-================
+   .. rubric:: About Flutter
 
-After booting the board with the new image, the following :file:`flutter-samples-material-3-demo` shows on the Wayland display after running the following commands:
+   The `Flutter <https://flutter.dev/>`__ software development kit from Google is a popular
+   open source framework for building natively compiled, multi-platform applications from a
+   single codebase. It offers fast development cycles, expressive GUI, and excellent performance.
 
-.. code-block:: console
+   .. rubric:: Building with Flutter
 
-   systemctl stop ti-apps-launcher
-   # Run the demo as weston user
-   su weston
-   WAYLAND_DISPLAY=/run/user/1000/wayland-1 LD_LIBRARY_PATH=/usr/share/flutter/flutter-samples-material-3-demo/3.38.3/release/lib flutter-client --bundle=/usr/share/flutter/flutter-samples-material-3-demo/3.38.3/release
+   Developers who want to use Flutter to build applications on TI embedded platforms,
+   can follow the process described in the following steps:
 
-.. image:: /images/flutter-samples-material-3-demo.png
-   :width: 50%
-   :align: center
-   :alt: Flutter Samples Material 3 Demo
+   #. **Prepare your Yocto environment:**
+      Complete the one-time setup prerequisites listed in the |__SDK_FULL_NAME__| documentation at :ref:`building-the-sdk-with-yocto`.
 
-For application specific performance imporvements, refer this `App note <https://www.ti.com/lit/po/sprt761a/sprt761a.pdf>`__.
+   #. **Configure and build the SDK:**
+      The following commands will set up the necessary flutter layers(`meta-flutter <https://layers.openembedded.org/layerindex/branch/master/layer/meta-flutter/>`__) and build the image.
+
+      .. code-block:: console
+
+         # Set up the base SDK layers
+         git clone https://git.ti.com/git/arago-project/oe-layersetup.git tisdk
+         cd tisdk
+
+         # Replace <oeconfig-file> with the default oe-config file for the release
+         # uncomment the meta-flutter layer configuration in the selected <oeconfig-file>
+         ./oe-layertool-setup.sh -f configs/processor-sdk/<oeconfig-file>
+         cd build
+
+         # Add the flutter example demo package to the image
+         echo 'IMAGE_INSTALL:append = " flutter-wayland-client flutter-samples-material-3-demo"' >> conf/local.conf
+
+         # Source the environment and build the image
+         . conf/setenv
+         MACHINE=<machine> bitbake -k tisdk-default-image
+
+      .. note::
+
+         See the :ref:`Yocto Layer Configuration <yocto-layer-configuration>` guide to find the
+         correct :file:`<oeconfig-file>` for the SDK release. Set the ``<machine>`` variable
+         to your target device as in :ref:`Build_Options`.
+
+   #. **Flash the SD Card:**
+      Once the build is complete, flash the generated image at :file:`build/deploy-ti/images/<machine>/tisdk-default-image-<machine>.wic.xz`
+      on to a SD card. See :ref:`Flash an SD card <processor-sdk-linux-create-sd-card>` for instructions.
+
+   .. rubric:: Running the Demo
+
+   After booting the board with the new image, the following :file:`flutter-samples-material-3-demo` shows on the Wayland display after running the following commands:
+
+   .. code-block:: console
+
+      systemctl stop ti-apps-launcher
+      # Run the demo as weston user
+      su weston
+      # The bundle path contains the Flutter version
+      BUNDLE=$(echo /usr/share/flutter/flutter-samples-material-3-demo/*/release)
+      WAYLAND_DISPLAY=/run/user/1000/wayland-1 LD_LIBRARY_PATH=$BUNDLE/lib flutter-client --bundle=$BUNDLE
+
+   .. image:: /images/flutter-samples-material-3-demo.png
+      :width: 50%
+      :align: center
+      :alt: Flutter Samples Material 3 Demo
+
+   For application specific performance imporvements, refer this `App note <https://www.ti.com/lit/po/sprt761a/sprt761a.pdf>`__.
 
 *************************
 How to Develop With Slint
 *************************
 
-About Slint
-===========
+.. rubric:: About Slint
 
 `Slint <https://slint.dev/>`_ is a declarative GUI toolkit to build native user interfaces
 for embedded systems and desktop applications. It is designed to be lightweight and efficient,
@@ -98,12 +115,17 @@ by ``PACKAGECONFIG`` in ``meta-slint``. See the `meta-slint features documentati
 <https://github.com/slint-ui/meta-slint#features>`__ for the full list of available
 renderers and backends and how to configure them.
 
-On |__PART_FAMILY_NAME__|, the image adapts to the board's graphics stack.
-Devices with a GPU render through the hardware-accelerated Skia renderer.
-GPU-less devices fall back to the Skia software renderer.
+.. ifconfig:: CONFIG_part_variant in ('AM62X', 'AM62PX')
 
-Building with Slint
-===================
+   On |__PART_FAMILY_NAME__|, the image adapts to the board's graphics stack.
+   Devices with a GPU render through the hardware-accelerated Skia renderer.
+   GPU-less devices fall back to the Skia software renderer.
+
+.. ifconfig:: CONFIG_part_variant in ('AM62LX')
+
+   |__PART_FAMILY_NAME__| has no GPU, so the image uses the Skia software renderer.
+
+.. rubric:: Building with Slint
 
 When ``meta-slint`` is included in the Yocto layer configuration, two image targets are available:
 
@@ -122,7 +144,7 @@ When ``meta-slint`` is included in the Yocto layer configuration, two image targ
 **Download a pre-built image**
 
 - **TI SDK image:** Download :file:`tisdk-default-image` from |__SDK_DOWNLOAD_URL__|.
-- **Slint demo image:** Download from the
+- **Slint demo image:** Download the latest build from the
   `meta-slint releases page <https://github.com/slint-ui/meta-slint/releases/tag/demo-images>`__
   (based on :file:`ti-image-slint-demos`, includes the demo launcher).
 
@@ -145,8 +167,7 @@ correct oe-config file for the release.
 Flash the generated image at :file:`build/deploy-ti/images/<machine>/<image>-<machine>.wic.xz`
 onto a SD card. See :ref:`Flash an SD card <processor-sdk-linux-create-sd-card>` for instructions.
 
-Running the Demos
-=================
+.. rubric:: Running the Demos
 
 The following Slint demo binaries are available in :file:`/usr/bin` on both image types:
 
@@ -161,23 +182,33 @@ The following Slint demo binaries are available in :file:`/usr/bin` on both imag
 **With ti-image-slint-demos (or Slint pre-built image):** :command:`slint-launcher` starts automatically on boot.
 Select and start any demo from the graphical list.
 
-**With tisdk-default-image:** Run demos manually. Stop the ti-apps-launcher first before starting any demo.
-For example, to run the :command:`home-automation` demo on a Wayland display:
+.. ifconfig:: CONFIG_part_variant in ('AM62X', 'AM62PX')
 
-.. code-block:: console
+   **With tisdk-default-image:** Run demos manually. Stop the ti-apps-launcher first before starting any demo.
+   For example, to run the :command:`home-automation` demo on a Wayland display:
 
-   systemctl stop ti-apps-launcher
-   # Run the demo as weston user
-   su weston
-   WAYLAND_DISPLAY=/run/user/1000/wayland-1 /usr/bin/home-automation
+   .. code-block:: console
 
+      systemctl stop ti-apps-launcher
+      # Run the demo as weston user
+      su weston
+      WAYLAND_DISPLAY=/run/user/1000/wayland-1 /usr/bin/home-automation
+
+.. ifconfig:: CONFIG_part_variant in ('AM62LX')
+
+   **With tisdk-default-image:** Run demos manually. Stop the TI LVGL demo, which starts on boot, before starting any demo.
+   For example, to run the :command:`home-automation` demo directly on the display with the Slint's Skia software renderer:
+
+   .. code-block:: console
+
+      systemctl stop ti-lvgl-demo
+      SLINT_BACKEND=linuxkms-skia-software /usr/bin/home-automation
 
 .. image:: /images/slint_home_automation.png
    :width: 50%
    :alt: Slint Home Automation Demo
 
-Slint Viewer
-------------
+.. rubric:: Slint Viewer
 
 The images now include :command:`slint-viewer`, a tool for previewing :file:`.slint` UI files directly
 on the board. Run it in remote mode to connect from your development machine and push live UI updates

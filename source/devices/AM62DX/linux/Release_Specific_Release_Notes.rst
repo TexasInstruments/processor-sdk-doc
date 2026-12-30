@@ -71,6 +71,7 @@ What's new
   - PipeWire audio routing and mixing: Route and mix audio streams across Linux applications and audio devices for simultaneous playback and recording.
   - Second 2026 LTS Reference Release Including RT combined branch model
   - Important Bug Fixes on top of Processor SDK 12.00.00.07.04 Release.
+  - :ref:`AI-assisted development <ti-agentic-skills>`: explore SDK documentation, configure software, and debug workflows using AI coding assistants.
   - Review Issue Tracker Section for the new fixes.
 
 What's included
@@ -153,7 +154,7 @@ Arago (Yocto/OE)
      -
    * - meta-tisdk
      - `wrynose <https://git.ti.com/cgit/ti-sdk-linux/meta-tisdk/log/?h=wrynose>`__
-     - `12.02.00.07.05 <https://git.ti.com/cgit/ti-sdk-linux/meta-tisdk/tag/?h=12.02.00.07.04>`__
+     - `12.02.00.07.05 <https://git.ti.com/cgit/ti-sdk-linux/meta-tisdk/tag/?h=12.02.00.07.05>`__
      -
    * - meta-edgeai
      - `wrynose <https://git.ti.com/cgit/edgeai/meta-edgeai/log/?h=wrynose>`__

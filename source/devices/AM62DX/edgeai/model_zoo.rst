@@ -11,10 +11,9 @@ directly on the |__PART_FAMILY_NAME__| target. Each reference model ships as an
 `ONNX <https://onnx.ai/>`__ graph plus, where applicable, a pre-compiled
 TVM-RT + TIDL artifact, so you can reproduce these examples on the AM62D without
 compiling anything yourself. Two demo front-ends are provided: standalone
-Python inference scripts and Jupyter notebooks. The same on-target runtime hosts
-your own compiled artifacts once you build them through the x86 flow. This
-section runs entirely **on the target**; the x86 compile-and-evaluate flow is covered
-in :ref:`Model Compile and Evaluate <edgeai_compile_evaluate>`.
+Python inference scripts and Jupyter notebooks. This section runs entirely
+**on the target**. To see how these artifacts are built, see
+:ref:`TVM based Compiler and Runtime Framework <edgeai-tvm-tidl>`.
 
 .. note::
 
@@ -67,7 +66,7 @@ offloads to the C7\ |trade| NPU as a single TIDL subgraph, with no layers left
 for TVM code generation. The encoder and decoder layers are quantized to 16 bits.
 The LSTM layers run in FP32: TIDL runs an LSTM in fixed point only when both its
 hidden size and its input size are greater than 64, and each of the 16 LSTM
-groups has size 64. :ref:`Model Compile and Evaluate <edgeai_compile_evaluate>`
+groups has size 64. :ref:`edgeai-tidlrunner <edgeai_tidlrunner>`
 also covers GCRN-mod-g8, whose 8 wider LSTM groups are quantized to 16 bits.
 
 Model cards

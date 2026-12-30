@@ -22,6 +22,12 @@ Replacement Variables
 '__EDGEAI_SDK_VERSION__'         : '12.2'
 '__TIDL_VERSION__'               : '11_02_18_00'
 '__TIDL_TOOLS_VERSION__'         : '11.2.x'
+'__TVM_VERSION__'                : '3.0.0'
+'__TVM_WHEEL_FILENAME__'         : '``ti_tvm_am62x-3.0.0-cp310-cp310-linux_x86_64.whl``'
+'__TVM_WHEEL_URL__'              : 'https://software-dl.ti.com/mctools/esd/tvm/c7x/ti_tvm_am62x-3.0.0-cp310-cp310-linux_x86_64.whl'
+'__TVM_DOCS__'                   : '`TI TVM Developer Guide <https://software-dl.ti.com/mctools/nnc/c7x/users_guide/>`__'
+'__TVM_BYOM__'                   : '`Bring Your Own Model <https://software-dl.ti.com/mctools/nnc/c7x/users_guide/bring_your_own_model.html>`__'
+'__TVM_OPERATORS__'              : '`Supported Operators <https://software-dl.ti.com/mctools/nnc/c7x/users_guide/supported-operators.html>`__'
 
 Configuration Values
 --------------------

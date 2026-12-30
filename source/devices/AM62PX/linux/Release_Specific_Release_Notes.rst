@@ -47,10 +47,10 @@ found on the SDK download page or in the installed directory as indicated below.
 -  Linux Manifest:  :file:`<PSDK_PATH>/manifest/software_manifest.htm`
 -  Debian Manifest:
 
-   -  `AM62Px non-RT 12.01.00.05.03
-      <https://dr-download.ti.com/software-development/software-development-kit-(sdk)/MD-9ti3Ig9hNi/12.01.00.05.03/software_manifest_debian_sk-am62p_sk-am62p.htm>`__
-   -  `AM62Px RT 12.01.00.05.03
-      <https://dr-download.ti.com/software-development/software-development-kit-(sdk)/MD-uoDYmH2Zkb/12.01.00.05.03/software_manifest_debian_sk-am62p_sk-am62p-rt.htm>`__
+   -  `AM62Px non-RT 12.02.00.07.05
+      <https://dr-download.ti.com/software-development/software-development-kit-sdk/MD-9ti3Ig9hNi/12.02.00.07.05/software_manifest_debian_sk-am62p.html>`__
+   -  `AM62Px RT 12.02.00.07.05
+      <https://dr-download.ti.com/software-development/software-development-kit-sdk/MD-uoDYmH2Zkb/12.02.00.07.05/software_manifest_debian_sk-am62p.html>`__
 
 Software Bill of Materials (SBOM)
 =================================
@@ -72,6 +72,7 @@ What's new
 
   - Third 2026 LTS Reference Release Including RT combined branch model
   - Important Bug Fixes on top of Processor SDK 12.01.00.05.03 Release
+  - :ref:`AI-assisted development <ti-agentic-skills>`: explore SDK documentation, configure software, and debug workflows using AI coding assistants.
   - Review Issue Tracker Section for the new fixes.
 
 **Key Release References:**

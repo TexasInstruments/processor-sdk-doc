@@ -80,6 +80,7 @@ What's new
   - ARM Analytics AI stack enabled in the filesystem
   - LVGL (Light and Versatile Graphics Library) based interactive demo as out-of-the-box (OOB) on display
   - Added support for McASP async mode: independent transmit (playback) and receive (capture) clocking
+  - :ref:`AI-assisted development <ti-agentic-skills>`: explore SDK documentation, configure software, and debug workflows using AI coding assistants.
   - Review Issue Tracker Section for the new fixes.
 
 **Key Release References:**
