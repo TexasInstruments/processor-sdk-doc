@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
 
       - name: yamllint
-        uses: reviewdog/action-yamllint@072d1a6ca6f5a03de10f492f6119fcbc8d47302b  # v1.25.4
+        uses: reviewdog/action-yamllint@884438037f62a3a1f821cb725a50a08e1e1af9b0  # v1.26.4
         with:
           fail_level: any
           filter_mode: nofilter
